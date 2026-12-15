@@ -6,7 +6,7 @@
 - Created the project roadmap, draft protocol, documentation and research records.
 - Implemented the simulator-independent episode engine, seven methods, conformal band, checkpoint selection, robot-only rewind, failure-aware ranking and bounded abort logic.
 - Added Wilson intervals, paired bootstrap, exact McNemar and Holm utilities.
-- Passed the original 19 tests in Windows and Linux; four archive-transfer safety checks bring the current total to 23.
+- Passed the original 19 tests in Windows and Linux; metadata and data preparation checks bring the current total to 33.
 - Ran 175 synthetic integration episodes, explicitly separated from robot benchmark results.
 - Installed modern robosuite 1.5.1 / MuJoCo 3.3.7 in Ubuntu WSL and recorded the resolved dependencies.
 - Completed 100 control steps per task with two cameras on Can/Square. Using grip-site orientation corrected the earlier body/site mismatch; both tasks passed the 1 cm pose-hold threshold.
@@ -20,9 +20,9 @@ Dataset content download, SHA-256/schema verification and 160/40 trajectory spli
 
 ## Next concrete step
 
-Run the English [Kaggle preflight notebook](notebooks/00_kaggle_preflight.ipynb) in a private CPU notebook. Record the actual container, packages and available storage before preparing the cloud simulator and GPU pilot. See [Kaggle plan](docs/KAGGLE_PLAN.md) and [training readiness](docs/TRAINING_READINESS.md).
+Run the English [data preparation notebook](notebooks/01_prepare_dataset.ipynb) in a private Kaggle CPU notebook with Internet enabled. Save the output version, inspect the preparation manifest and create a private Dataset from the `sg-recover-dataset` directory after a passing audit. The earlier [preflight notebook](notebooks/00_kaggle_preflight.ipynb) remains available for a lightweight runtime/metadata check. See [data preparation](docs/DATA_PREPARATION.md).
 
-No Kaggle dataset, notebook session or training job has been created by this project yet. The current notebook is a runtime/metadata preflight, not a training notebook.
+No Kaggle Dataset or training job has been created by this project yet. The data-preparation code passed offline fixtures and a bounded live header probe; a full Kaggle download/audit is still pending. Neither notebook performs model training.
 
 The local C: drive had approximately 6.17 GB free at inspection; data, CUDA dependencies, caches and checkpoints exceed that working budget. Large downloads have not been started locally.
 

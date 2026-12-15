@@ -59,3 +59,13 @@ Propose GitHub for code/small reports, private Kaggle Datasets for demonstration
 Standardize authored repository text in English and rename the status/roadmap documents. Add a standalone English Kaggle preflight notebook and import guide. Preserve test results, numerical records, camera frames and captured scripts. Record narrative translation and machine-path redaction in audit manifests; keep original drafts in a private local backup.
 
 At the owner's explicit request, prepare a clean initial release with author and committer display name Gonca, replacing the earlier draft history on main. This release records real setup checks and remaining work; it does not claim learned-policy results or completed cloud execution.
+
+## 2026-12-15 / 08 - Actual demonstration preparation workflow
+
+**Request:** explain where the demonstrations are stored and how to obtain them on Kaggle.
+
+**Implementation:** add a bounded HTTP Range ZIP source, streaming extraction of only the two PH absolute-action members, CRC/length verification, computed SHA-256, free-space checks and completed-file reuse. Preserve invalid existing final files. Audit task metadata, all trajectory action/observation shapes and success reward evidence. Write deterministic 160/40 trajectory lists only after a passing audit; do not alter the HDF5 data or masks.
+
+**Kaggle artifact:** add a self-contained English CPU notebook that prepares `/kaggle/working/sg-recover-dataset`, records implementation provenance and explains saved-output-to-private-Dataset creation. GPU work and model training are absent. The implementation is regenerated from the library using `scripts/build_data_notebook.py`.
+
+**Validation:** 33 tests passed, including streaming selection, no full-response consumption, CRC rejection, existing-file preservation, disk guard, task/schema checks, split separation and verified restart reuse. A live probe transferred 12,389 bytes and checked 64-byte HDF5 headers for both real members. Full-file extraction and schema validation on Kaggle remain pending.

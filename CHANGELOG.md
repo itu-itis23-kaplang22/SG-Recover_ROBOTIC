@@ -4,6 +4,9 @@ This file summarizes release-level changes. Detailed work history is in `docs/WO
 
 ## Unreleased
 
+- Add bounded selective download of the two PH absolute-action datasets, integrity/HDF5 audits and immutable whole-trajectory splits.
+- Add a standalone English CPU data-preparation notebook, restart checks and source-header probe evidence; the current suite has 33 passing tests.
+
 - Standardize repository-authored documentation, report narratives and command messages in English.
 - Rename the status and roadmap documents to `STATUS.md` and `PROJECT_PLAN.md` and update references.
 - Add a standalone English Kaggle CPU/runtime preflight notebook and import guide.

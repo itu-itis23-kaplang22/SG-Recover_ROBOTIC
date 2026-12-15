@@ -21,7 +21,7 @@ Use attached `/kaggle/input` data rather than repeatedly copying it into `/kaggl
 2. Import [00_kaggle_preflight.ipynb](../notebooks/00_kaggle_preflight.ipynb) and run all cells.
 3. Check the runtime/package report and bounded official ZIP metadata result. This notebook does not install the training stack or download demonstrations.
 4. Save the notebook/output version. Inspect any missing packages and prepare a separate simulator/model compatibility pilot.
-5. After compatibility passes, implement selective download of only the two PH absolute-action files, validate HDF5/SHA-256, and create a private versioned Dataset. The current archive inspector reads metadata only.
+5. Use [01_prepare_dataset.ipynb](../notebooks/01_prepare_dataset.ipynb) to stream only the two PH absolute-action files, audit HDF5/integrity and generate split lists. This CPU data preparation can proceed independently; simulator/model compatibility must pass before training. Create a private versioned Dataset from the saved output.
 6. Attach that exact Dataset version to a short Can GPU pilot. Measure memory, training time, checkpoint size and resume correctness using a small batch and few optimizer steps.
 7. If the pilot passes, train the Can policy and then fit-only logpZO/RND. Repeat the validated workflow for Square with distinct run/config IDs.
 8. Keep calibration and main evaluation separate. Choose their execution platform from measured throughput and remaining quota.

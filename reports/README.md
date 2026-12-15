@@ -11,5 +11,6 @@ Reports state their purpose, commands, versions/config, actual result, limits an
 | `2026-12-15-simulator-validation/` | Real Can/Square physics/camera/hold checks and failures | No |
 | `2026-12-15-training-readiness/` | Dataset metadata, disk/training requirements and 23 tests | No |
 | `2026-12-15-language-migration/` | English narrative migration and evidence-integrity audit | No |
+| `2026-12-15-data-preparation/` | Selective extraction fixtures, 33 tests and bounded live header probe | No |
 
 Authored narratives use English. Raw logs, captured scripts, original error output and numerical records retain their bytes. The English migration audit distinguishes translated narratives from unchanged experimental evidence. Remote CI artifacts are subject to service retention; milestone evidence is stored here as well.

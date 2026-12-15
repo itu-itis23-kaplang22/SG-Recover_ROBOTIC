@@ -16,6 +16,7 @@ Repository: [itu-itis23-kaplang22/SG-Recover_ROBOTIC](https://github.com/itu-iti
 | [Training readiness](docs/TRAINING_READINESS.md) | Dataset sizes, hardware and outstanding training requirements |
 | [Kaggle plan](docs/KAGGLE_PLAN.md) | Proposed cloud storage, preflight and resumable training workflow |
 | [Kaggle notebook guide](notebooks/README.md) | The first notebook to import and run |
+| [Data preparation](docs/DATA_PREPARATION.md) | Stream the required Can/Square data and create a private Kaggle Dataset |
 | [Simulator setup](docs/SIMULATOR_SETUP.md) | Reproduce the modern physics/camera smoke check |
 | [Upstream audit](docs/UPSTREAM_AUDIT.md) | Pinned FAIL-Detect source and compatibility findings |
 | [Work log](docs/WORK_LOG.md) | Development history, failures and decisions |
@@ -25,7 +26,7 @@ Repository: [itu-itis23-kaplang22/SG-Recover_ROBOTIC](https://github.com/itu-iti
 
 ## Verified so far
 
-- **23 tests pass:** 19 recovery/statistics/integration checks and four bounded HTTP archive-inspection checks. The original 19 also passed in Linux/Python 3.12.
+- **33 tests pass:** 19 recovery/statistics/integration checks, four bounded metadata-transfer checks and ten data preparation/integrity/schema/restart checks. The original 19 also passed in Linux/Python 3.12.
 - **175 synthetic episode checks** cover seven methods, five conditions and five seeds. These use a software fixture, not robot physics or trained models.
 - **Can and Square physics/camera checks** each completed 100 control steps with two 84x84 cameras and a maximum pose-hold error below 1 cm after correcting the orientation frame. The renderer was Mesa llvmpipe through EGL.
 - Failed setup attempts, a native OSMesa crash and the earlier body-frame control error are preserved in the [simulator validation report](reports/2026-12-15-simulator-validation/README.md).
@@ -41,6 +42,7 @@ These results validate software and environment setup. They do not establish lea
 | `configs/protocol.json` | Draft experiment protocol and disjoint seed ranges |
 | `scripts/` | Setup, validation, packaging and archive-inspection utilities |
 | `notebooks/` | English Kaggle preflight notebook and instructions |
+| `src/sg_recover/data.py` | Bounded selective ZIP extraction, HDF5 audits and trajectory splits |
 | `environments/` | Requested and resolved simulator dependencies |
 | `docs/` | Architecture, decisions and research records |
 | `reports/` | Small, versioned milestone evidence |

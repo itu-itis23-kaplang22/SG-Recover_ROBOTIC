@@ -1,0 +1,29 @@
+{
+  "kind": "live_small_prefix_probe",
+  "archive_bytes": 84754919326,
+  "http_payload_bytes_received": 12389,
+  "requests": 12,
+  "files": [
+    {
+      "task": "can",
+      "member": "robomimic/datasets/can/ph/image_abs.hdf5",
+      "file_bytes": 2010694944,
+      "compressed_bytes": 575876716,
+      "prefix_bytes_read": 64,
+      "hdf5_signature_matches": true,
+      "whole_file_downloaded": false,
+      "full_crc_checked": false
+    },
+    {
+      "task": "square",
+      "member": "robomimic/datasets/square/ph/image_abs.hdf5",
+      "file_bytes": 2603429840,
+      "compressed_bytes": 490572463,
+      "prefix_bytes_read": 64,
+      "hdf5_signature_matches": true,
+      "whole_file_downloaded": false,
+      "full_crc_checked": false
+    }
+  ],
+  "full_dataset_preparation_verified": false
+}
