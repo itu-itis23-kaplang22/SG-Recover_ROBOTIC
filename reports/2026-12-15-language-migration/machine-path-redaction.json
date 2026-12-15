@@ -1,0 +1,139 @@
+{
+  "kind": "public_report_machine_path_export",
+  "recorded_at_utc": "2026-12-15T19:56:14.083656+00:00",
+  "aliases": [
+    "<project>",
+    "<home>",
+    "<temporary-dir>"
+  ],
+  "originals_retained_in_private_local_backup": true,
+  "numeric_fields_preserved": true,
+  "changed_text_exports": [
+    {
+      "path": "reports/2026-12-15-core-validation/tests.log",
+      "original_sha256": "52aa2f84b909c0e314b0d07fb0f46157ce576e4aea196ebaea282c9424f470f1",
+      "published_sha256": "94cc4231a5f22b8ff6f27919afd3602dd1638aff4300ce75659a5512d738207f"
+    },
+    {
+      "path": "reports/2026-12-15-language-migration/tests.log",
+      "original_sha256": "908bc461fecc8810f16999de67ed7dd324abdfdba342e76a7d3dc9aea62f50d0",
+      "published_sha256": "420049a0942cf70b151ae561229da6e65e5ac5efcad93b9aacdd84fe990b884b"
+    },
+    {
+      "path": "reports/2026-12-15-simulator-setup/install-packages-ext4-attempt1.log",
+      "original_sha256": "62a14afadb8a6c80a90134352217cbdef7d1918ddbd973f091e7ded87bc07b3d",
+      "published_sha256": "717c181047267e5bd3d34fcda55e8c0284b7b1fd9d53c107fb0e861b24d02d54"
+    },
+    {
+      "path": "reports/2026-12-15-simulator-setup/install-packages-ext4-attempt2.log",
+      "original_sha256": "ed82eed0aa18708444ccc3ec3317e4f356a61e5331197786b4f61e37624318c1",
+      "published_sha256": "604d81ca44ab508f824ef2004ffb661d5a48a33f737b8a2ab0d613441d522ce2"
+    },
+    {
+      "path": "reports/2026-12-15-simulator-setup/install-packages-ext4.log",
+      "original_sha256": "ed82eed0aa18708444ccc3ec3317e4f356a61e5331197786b4f61e37624318c1",
+      "published_sha256": "604d81ca44ab508f824ef2004ffb661d5a48a33f737b8a2ab0d613441d522ce2"
+    },
+    {
+      "path": "reports/2026-12-15-simulator-setup/pip-install.log",
+      "original_sha256": "c83280f93e0b7cbb9af2d6f5cc45f70aec6cf1a71c357253f3cebcc17ff862db",
+      "published_sha256": "052d1a6656bbb8bc3f7ce28d70a872b987e61cf7c9d1f2df7a1b9690f4f2557b"
+    },
+    {
+      "path": "reports/2026-12-15-simulator-setup/resolve.log",
+      "original_sha256": "45ea06c390228e299634e3f75ca9db63083410526dca4d099e0e48d9590bfa32",
+      "published_sha256": "cd1d63c57f4054b430e53fa00653dbe279a869a216eacc0de6f90349a2495497"
+    },
+    {
+      "path": "reports/2026-12-15-simulator-setup/setup-attempt1.json",
+      "original_sha256": "a0f45f2d85cfeb77531fe65df82ec67c538688ee4beb839ffa3ec2c0e191ee0e",
+      "published_sha256": "8c8c40209a7822ea9fdcf44382b483c19a892f6b380000d85b7efab4ceb33d7a"
+    },
+    {
+      "path": "reports/2026-12-15-simulator-setup/setup-attempt2.json",
+      "original_sha256": "354976d2b219402f48b21da1a67fa6929361c6978ebe5905d8f62d4960bd4e1a",
+      "published_sha256": "170659e723cf4eb006deb354762d23bf66e086b9f5a15ffa93e2795c382161cb"
+    },
+    {
+      "path": "reports/2026-12-15-simulator-setup/setup-manifest.json",
+      "original_sha256": "354976d2b219402f48b21da1a67fa6929361c6978ebe5905d8f62d4960bd4e1a",
+      "published_sha256": "170659e723cf4eb006deb354762d23bf66e086b9f5a15ffa93e2795c382161cb"
+    },
+    {
+      "path": "reports/2026-12-15-simulator-setup/smoke-attempt1.log",
+      "original_sha256": "3468ba5b9b86d1e69fb7926d8fb5a9f83a641eabc57c6bc55e90f44d06f38869",
+      "published_sha256": "2212f00b87b8a5aad926e2927618a542440e06eeada24056c1ed69d8bf430a7f"
+    },
+    {
+      "path": "reports/2026-12-15-simulator-setup/smoke-attempt2.log",
+      "original_sha256": "0de6e2a56234d69509d60d403ba1dfe7f0f11123040f132517bc4fbb0e99f2a4",
+      "published_sha256": "15e6424a7f1b178e4073c25fe160e7bde345b0d96cd4bbbae9e9780b72e8daff"
+    },
+    {
+      "path": "reports/2026-12-15-simulator-setup/smoke-attempt3-egl.log",
+      "original_sha256": "a0e51a5268353aeedd0b3523ab034062344ab5ec29e80e352597de3d2063b444",
+      "published_sha256": "3e0421720ea514809ecc8d233a174f830f81ef5f0b36edbf76ae9d09c81297aa"
+    },
+    {
+      "path": "reports/2026-12-15-simulator-setup/smoke-attempt4-site-frame.log",
+      "original_sha256": "5670796a3dce6a45e2ec62ff262ae5d6007836e4b83a28f93c9a71627aed6596",
+      "published_sha256": "144bd027558277c9e759e6932e5cec004f3deabdf96e46c89bf0a701fce6da5b"
+    },
+    {
+      "path": "reports/2026-12-15-simulator-setup/final-install/install-packages-ext4.log",
+      "original_sha256": "898a2990b23df9b4299de0e29db2eb142c9c1e9f0549576bb83abb000c8f1883",
+      "published_sha256": "1063535032641fe4ca8a9c8472b0b4730a22a5e87c1011a547a22f5e94de5c10"
+    },
+    {
+      "path": "reports/2026-12-15-simulator-setup/final-install/resolved-packages.txt",
+      "original_sha256": "2c093b32cf57a2ddbd0c61f94ce15cd30b1189d711ddb71476e0c57025fcecee",
+      "published_sha256": "9f00c9d358f56934de307a7cd423660ae7070d339e8947d073ddc610425e812b"
+    },
+    {
+      "path": "reports/2026-12-15-simulator-setup/final-install/setup-manifest.json",
+      "original_sha256": "75b190b6a8a44241be378b758002526f4560118552e108f10f1044703b38cd5f",
+      "published_sha256": "e43c3077f7f65a7348ce032d7b050ee10662134f07637cfe28b551c23ea36295"
+    },
+    {
+      "path": "reports/2026-12-15-simulator-validation/smoke-attempt1.log",
+      "original_sha256": "3468ba5b9b86d1e69fb7926d8fb5a9f83a641eabc57c6bc55e90f44d06f38869",
+      "published_sha256": "2212f00b87b8a5aad926e2927618a542440e06eeada24056c1ed69d8bf430a7f"
+    },
+    {
+      "path": "reports/2026-12-15-simulator-validation/smoke-attempt3-egl.log",
+      "original_sha256": "a0e51a5268353aeedd0b3523ab034062344ab5ec29e80e352597de3d2063b444",
+      "published_sha256": "3e0421720ea514809ecc8d233a174f830f81ef5f0b36edbf76ae9d09c81297aa"
+    },
+    {
+      "path": "reports/2026-12-15-simulator-validation/smoke-attempt4-site-frame.log",
+      "original_sha256": "5670796a3dce6a45e2ec62ff262ae5d6007836e4b83a28f93c9a71627aed6596",
+      "published_sha256": "144bd027558277c9e759e6932e5cec004f3deabdf96e46c89bf0a701fce6da5b"
+    },
+    {
+      "path": "reports/2026-12-15-simulator-validation/attempt1-seed-api/manifest.json",
+      "original_sha256": "9f19b5ca0aa76860e37ca60b161585256a662bcfe1f84995298cc512e486f116",
+      "published_sha256": "77068309924ed238ca60cfaa61b6d9bb87cf670aa984119949bd2d9128b02992"
+    },
+    {
+      "path": "reports/2026-12-15-simulator-validation/attempt2-native-crash/stderr.log",
+      "original_sha256": "0de6e2a56234d69509d60d403ba1dfe7f0f11123040f132517bc4fbb0e99f2a4",
+      "published_sha256": "15e6424a7f1b178e4073c25fe160e7bde345b0d96cd4bbbae9e9780b72e8daff"
+    },
+    {
+      "path": "reports/2026-12-15-training-readiness/core-and-metadata-tests/tests.log",
+      "original_sha256": "593180f3d79d88a5c5a388740eb8a0e40d116803b97b079704b40fa5ab719dee",
+      "published_sha256": "bf052f64d46bb8d17b1ccd731697c1f73c366b8698659cde3cfd5e1b8ef752ca"
+    },
+    {
+      "path": "docs/SIMULATOR_SETUP.md",
+      "original_sha256": "e205bff6d705cc39b5aaf036ef10cbd189cbd885b4d7add0e827193bf1358c27",
+      "published_sha256": "b3f6b6333540dad68de5cae099931d5f01576004c527755df307318a6c8159ae"
+    },
+    {
+      "path": "environments/simulator-linux-resolved.txt",
+      "original_sha256": "2c093b32cf57a2ddbd0c61f94ce15cd30b1189d711ddb71476e0c57025fcecee",
+      "published_sha256": "9ffbf5d3eb4aa15f63a000f0212efce1b8c6d6097dcc4b4e511982383f2a7dc3",
+      "change": "Replace machine-local wheel references with equivalent pinned versions; retain verified hashes separately."
+    }
+  ]
+}

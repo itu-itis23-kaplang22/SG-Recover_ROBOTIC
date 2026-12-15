@@ -1,0 +1,42 @@
+{
+  "llvmlite": {
+    "version": "0.44.0",
+    "wheel": "llvmlite-0.44.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "sha256": "c0143a5ef336da14deaa8ec26c5449ad5b6a2b564df82fcef4be040b9cacfea9"
+  },
+  "mujoco": {
+    "version": "3.3.7",
+    "wheel": "mujoco-3.3.7-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "1afdf8880badccc6fdbef33e09967b6d8feeed3b951da881c4cc41addd1ecde9"
+  },
+  "numba": {
+    "version": "0.61.2",
+    "wheel": "numba-0.61.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "sha256": "5b1bb509d01f23d70325d3a5a0e237cbc9544dd50e50588bc581ba860c213546"
+  },
+  "numpy": {
+    "version": "1.26.4",
+    "wheel": "numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "sha256": "675d61ffbfa78604709862923189bad94014bef562cc35cf61d3a07bba02a7ed"
+  },
+  "opencv-python": {
+    "version": "4.11.0.86",
+    "wheel": "opencv_python-4.11.0.86-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "sha256": "6b02611523803495003bd87362db3e1d2a0454a6a63025dc6658a9830570aa0d"
+  },
+  "pillow": {
+    "version": "11.3.0",
+    "wheel": "pillow-11.3.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "sha256": "67172f2944ebba3d4a7b54f2e95c786a3a50c21b88456329314caaa28cda70f6"
+  },
+  "robosuite": {
+    "version": "1.5.1",
+    "wheel": "robosuite-1.5.1-py3-none-any.whl",
+    "sha256": "39810a9e9f193455fcb13a9b4846424abef77481ac3091892c2077c88dcdc153"
+  },
+  "scipy": {
+    "version": "1.15.3",
+    "wheel": "scipy-1.15.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "sha256": "271e3713e645149ea5ea3e97b57fdab61ce61333f97cfae392c28ba786f9bb49"
+  }
+}

@@ -1,0 +1,25 @@
+test_run_provenance_and_missing_pairs (test_core.ArtifactTests.test_run_provenance_and_missing_pairs) ... ok
+test_finite_sample_quantile (test_core.CalibrationTests.test_finite_sample_quantile) ... ok
+test_invalid_inputs (test_core.CalibrationTests.test_invalid_inputs) ... ok
+test_simultaneous_max_and_round_trip (test_core.CalibrationTests.test_simultaneous_max_and_round_trip) ... ok
+test_small_calibration_is_unbounded (test_core.CalibrationTests.test_small_calibration_is_unbounded) ... ok
+test_abort_requires_two_checks (test_core.EngineTests.test_abort_requires_two_checks) ... ok
+test_budget_truncates_rewind (test_core.EngineTests.test_budget_truncates_rewind) ... ok
+test_compute_matched_and_deterministic (test_core.EngineTests.test_compute_matched_and_deterministic) ... ok
+test_execution_uses_policy_aligned_slice (test_core.EngineTests.test_execution_uses_policy_aligned_slice) ... ok
+test_failure_memory_is_consumed_after_checkpoint_rewind (test_core.EngineTests.test_failure_memory_is_consumed_after_checkpoint_rewind) ... ok
+test_history_cleared_after_every_completed_rewind (test_core.EngineTests.test_history_cleared_after_every_completed_rewind) ... ok
+test_no_checkpoint_and_retry_limits (test_core.EngineTests.test_no_checkpoint_and_retry_limits) ... ok
+test_policy_ignores_alarm_and_stop_stops (test_core.EngineTests.test_policy_ignores_alarm_and_stop_stops) ... ok
+test_rewind_never_resets_object_or_disturbance (test_core.EngineTests.test_rewind_never_resets_object_or_disturbance) ... ok
+test_single_high_post_rewind_check_does_not_abort (test_core.EngineTests.test_single_high_post_rewind_check_does_not_abort) ... ok
+test_failure_penalty_changes_choice (test_core.RankingTests.test_failure_penalty_changes_choice) ... ok
+test_ties_and_nonfinite (test_core.RankingTests.test_ties_and_nonfinite) ... ok
+test_lift_quaternion_and_gripper (test_core.RewindTests.test_lift_quaternion_and_gripper) ... ok
+test_known_values (test_core.StatisticsTests.test_known_values) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.603s
+
+OK
+35 synthetic software checks saved to /tmp/tmp8bs4s73x/run

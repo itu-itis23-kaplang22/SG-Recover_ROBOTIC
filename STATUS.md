@@ -1,0 +1,38 @@
+# Project status - December 15, 2026
+
+## Completed
+
+- Preserved the original proposal and pinned the official FAIL-Detect source.
+- Created the project roadmap, draft protocol, documentation and research records.
+- Implemented the simulator-independent episode engine, seven methods, conformal band, checkpoint selection, robot-only rewind, failure-aware ranking and bounded abort logic.
+- Added Wilson intervals, paired bootstrap, exact McNemar and Holm utilities.
+- Passed the original 19 tests in Windows and Linux; four archive-transfer safety checks bring the current total to 23.
+- Ran 175 synthetic integration episodes, explicitly separated from robot benchmark results.
+- Installed modern robosuite 1.5.1 / MuJoCo 3.3.7 in Ubuntu WSL and recorded the resolved dependencies.
+- Completed 100 control steps per task with two cameras on Can/Square. Using grip-site orientation corrected the earlier body/site mismatch; both tasks passed the 1 cm pose-hold threshold.
+- Preserved failed setup attempts, the OSMesa native crash, diagnostic runs, camera frames and evidence hashes.
+- Inspected the official dataset archive using only 3,998 transferred metadata bytes. Required absolute-action files total 4.61 GB uncompressed.
+- Prepared a clean English repository release with Gonca as the commit author/committer, as requested by the owner. Earlier drafts are backed up privately.
+
+## Pending
+
+Dataset content download, SHA-256/schema verification and 160/40 trajectory split; legacy/modern scene compatibility; actual policy/score adapters; CUDA training setup; policy/logpZO/RND training; successful-rollout calibration; throughput pilot; paired main experiments; final analysis, report, presentation and videos.
+
+## Next concrete step
+
+Run the English [Kaggle preflight notebook](notebooks/00_kaggle_preflight.ipynb) in a private CPU notebook. Record the actual container, packages and available storage before preparing the cloud simulator and GPU pilot. See [Kaggle plan](docs/KAGGLE_PLAN.md) and [training readiness](docs/TRAINING_READINESS.md).
+
+No Kaggle dataset, notebook session or training job has been created by this project yet. The current notebook is a runtime/metadata preflight, not a training notebook.
+
+The local C: drive had approximately 6.17 GB free at inspection; data, CUDA dependencies, caches and checkpoints exceed that working budget. Large downloads have not been started locally.
+
+## Environments and scope
+
+The Windows core environment and Linux simulator environment are separate. The latter lives at `/home/burak/.local/share/sg-recover/venv-sim`. NVIDIA is visible in WSL, but the verified EGL renderer was Mesa llvmpipe on CPU. Torch/CUDA training is not yet verified.
+
+```powershell
+.\scripts\run.ps1 test
+.\scripts\run.ps1 smoke
+```
+
+Repository-authored content now uses English. Numerical evidence and camera files are preserved. Published machine-specific paths use documented aliases; originals are retained privately. Chat language does not determine repository language.

@@ -1,0 +1,7 @@
+{
+  "status": "native_crash",
+  "signal": "SIGSEGV",
+  "tool_exit_code": 1,
+  "backend": "osmesa",
+  "description": "Shell reported segmentation fault (core dumped); no completed manifest."
+}

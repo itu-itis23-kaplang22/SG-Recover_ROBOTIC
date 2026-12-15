@@ -1,0 +1,39 @@
+{
+  "environment": "<home>/.local/share/sg-recover/venv-sim",
+  "platform": "linux",
+  "started_utc": "2026-12-15T18:14:08.107714+00:00",
+  "requirements_sha256": "31b271eb635f394dfcab7294174d924c4419e2463a1443b50fcb572235697da2",
+  "steps": [
+    {
+      "name": "create-venv",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "venv",
+        "<home>/.local/share/sg-recover/venv-sim"
+      ],
+      "exit_code": 0,
+      "log": "create-venv-ext4.log"
+    },
+    {
+      "name": "install-packages",
+      "command": [
+        "<home>/.local/share/sg-recover/venv-sim/bin/python",
+        "-m",
+        "pip",
+        "--disable-pip-version-check",
+        "--cache-dir",
+        "<home>/.local/share/sg-recover/pip-cache",
+        "install",
+        "--timeout",
+        "30",
+        "--retries",
+        "1",
+        "-r",
+        "<project>/environments/simulator-linux.txt"
+      ],
+      "exit_code": -15,
+      "log": "install-packages-ext4.log"
+    }
+  ]
+}

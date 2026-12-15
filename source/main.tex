@@ -1,0 +1,246 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\Ddet}{D_{\mathrm{det}}}
+\newcommand{\Dsel}{D_{\mathrm{sel}}}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+\begin{document}
+
+\title{Score-Guided Recovery for Generative Robot Policies\\[2pt]
+{\large YZV406E Robotics Term Project Proposal, Fall 2026}}
+
+\author{\IEEEauthorblockN{B\"{u}\c{s}ra \c{S}ahin (150220309) and Gonca Kaplan (150220324)}
+\IEEEauthorblockA{Department of Artificial Intelligence and Data Engineering\\
+Istanbul Technical University, Istanbul, T\"{u}rkiye\\
+sahinbus22@itu.edu.tr, kaplang22@itu.edu.tr}}
+
+\maketitle
+
+\begin{abstract}
+When a robot gets a poor grip on an object, an alarm tells it something is wrong. The question is what to try next. We study this on the Can and Square tasks in simulation. When FAIL-Detect raises an alarm, SG-Recover moves the robot back to a saved pose with a low anomaly score, while objects stay where they are. The policy samples several short action sequences and tries the one that scores lowest against successful demonstrations. A failure-aware variant also avoids candidates that resemble the attempt that just failed, using that single failed attempt as online evidence rather than a failure dataset. We compare this approach with blind retry and random selection using the same step and retry limits. We also measure how often stopping after repeated alarms saves retries or ends an attempt that would otherwise have succeeded. Training and calibration use only successful examples.
+\end{abstract}
+
+\begin{IEEEkeywords}
+imitation learning, failure detection, robot recovery, action selection
+\end{IEEEkeywords}
+
+% ======================================================================
+\section{Problem Description and Primary Reference Paper}
+
+Generative policies can produce several plausible actions for the same observation~\cite{chi2023diffusion,lipman2023flow}. During manipulation, an imperfect grasp or an unexpected disturbance can move execution away from demonstrated behavior. Detecting this departure does not specify which action to try next. Our problem is to turn a failure alarm into a useful recovery decision without collecting a separate failure dataset or learning a recovery controller. It connects execution monitoring~\cite{inceoglu2024multimodal} with the broader goal of failure prevention~\cite{ak2023learning}. The problem matters because an alarm without a response still ends in a stopped robot and a human intervention.
+
+Our primary reference is FAIL-Detect by Xu \textit{et al.}~\cite{xu2025faildetect}, published at RSS 2025. The method learns scalar scores from successful demonstrations and calibrates a time-varying alarm threshold on successful policy rollouts. The authors report average best balanced detection accuracy of approximately 78\% in simulation and 72\% on robot hardware across candidate scores. Its public implementation~\cite{faildetect_code} provides the alarm and the action-dependent score needed for our experiments. Later studies~\cite{agia2024sentinel,romer2025fiper,gu2025safe,zheng2026rewind} explore monitoring and recovery, and FIPER~\cite{romer2025fiper} and Rewind-IL~\cite{zheng2026rewind} specifically discuss or evaluate FAIL-Detect. The paper has been cited 118 times (Google Scholar, November 2026), and Rewind-IL uses it as its strongest detection baseline, which shows its impact on this research line.
+
+% ======================================================================
+\section{Environment, Benchmark, and Dataset}
+
+We will use robomimic~\cite{mandlekar2021matters} with robosuite~\cite{zhu2020robosuite} and MuJoCo. Can tests short-horizon pick-and-place, while Square requires precise nut placement. Their proficient-human datasets provide 200 successful demonstrations per task. We will use image observations and absolute end-effector actions from the Diffusion Policy release~\cite{chi2023diffusion}, verify the downloaded files, and record dataset hashes, action conventions and simulator versions. The inputs are agentview and wrist images resized to $84\times84$ pixels, together with proprioception. This is the simulation setting of~\cite{xu2025faildetect}, so we can reproduce the detector before building on it, and fixed seeds let every method face identical initial states and disturbances.
+
+% ======================================================================
+\section{Challenges, Limitations, and Related Work}
+
+\subsection{Limitations of FAIL-Detect}
+FAIL-Detect~\cite{xu2025faildetect} uses conformal calibration~\cite{diquigiovanni2025band} to identify when to intervene. The system still needs to choose a state to return to and an action to try next. Our analysis of the paper points to four limitations:
+\begin{enumerate}
+\item The method ends at the alarm. Without a response, detection cannot raise task success.
+\item Its action-dependent scores, such as RND, are used only to monitor the action already chosen, never to choose among alternatives.
+\item Its conformal guarantee controls false alarms on successful rollouts of the original policy; once recovery changes the rollout distribution, the guarantee no longer transfers unchanged.
+\item Its scores are anchored to a frozen reference distribution, so persistent or benign shifts can keep the score high; Rewind-IL~\cite{zheng2026rewind} reports such misclassification of benign feature drift.
+\end{enumerate}
+These limitations matter because any recovery built on the detector inherits them: a robot that retries blindly may repeat the same failure, and a robot facing a persistent shift may retry without benefit.
+
+\subsection{Related Work and Research Gap}
+Sentinel~\cite{agia2024sentinel} and FIPER~\cite{romer2025fiper} study complementary monitoring signals, while SAFE~\cite{gu2025safe} learns from both successful and failed rollouts. RACER~\cite{dai2025racer} uses recovery-augmented training and language guidance, and Code-as-Monitor~\cite{zhou2025cam} monitors constraints. Rewind-IL~\cite{zheng2026rewind} combines action consistency with checkpoints identified offline by a vision-language model (VLM), and physically moves the robot back to them. It also evaluates FAIL-Detect paired with checkpoint rewind, but in all of its variants the same policy is simply restarted, so what to execute after the rewind is left open. Value guidance~\cite{nakamoto2024steering}, bidirectional decoding~\cite{liu2025bid} and RND-based anti-exploration~\cite{nikulin2023anti} study action selection or OOD penalties. These differ from our setting: value guidance needs a learned value function, bidirectional decoding selects for temporal coherence during normal execution, and anti-exploration uses an RND penalty to train an offline reinforcement learning policy with a reward signal. None of them ranks actions at test time, with a frozen imitation policy and no reward, after a calibrated failure alarm. We bring action ranking into a recovery experiment that holds the detector and rewind procedure fixed.
+
+% ======================================================================
+\section{Proposed Method and Novel Contributions}
+
+\begin{enumerate}
+\item We extend FAIL-Detect from alarm generation to recovery by moving the robot back to poses selected with its observation score. Only the arm and gripper are rewound and objects stay where they are, so the recovery could be deployed on a real robot. The checkpoint rule uses the center of the calibration band, so no VLM is needed to choose checkpoints, unlike Rewind-IL~\cite{zheng2026rewind}.
+\item We use an action-dependent RND score learned from successful demonstrations to rank fresh action chunks after a rewind. A separate early-abort variant tests whether repeated alarms justify stopping.
+\item We propose failure-aware ranking, which penalizes candidates that resemble the chunks executed in the attempt that just failed. It uses this single failed attempt as online evidence, so the system learns from its own failure without a failure dataset.
+\item We isolate the effect of ranking by comparing it with blind retry and a compute-matched random choice under identical step and retry limits.
+\end{enumerate}
+Compared with FAIL-Detect, which only reports that a failure is happening, SG-Recover uses the same calibrated band to choose where to restart and the same learned scores to choose what to do next. If ranking helps, success-only monitors become recovery tools at no extra training cost; if it does not, the study shows where OOD scores stop being useful for choosing actions. Fig.~\ref{fig:pipeline} shows the recovery sequence.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_pipeline.pdf}
+\caption{SG-Recover after an alarm. The episode stops if no checkpoint is eligible, a budget is exhausted, or the early-abort rule fires.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Policy Scores and Calibration}
+Let $O_t$ denote observation features and $A_t$ an action chunk of $H$ steps, sampled from a frozen flow-matching policy $g(A_t \mid O_t)$. We execute its first $H'$ steps before replanning, with $H=16$ and $H'=8$ as in~\cite{chi2023diffusion,xu2025faildetect}. $O_t$ concatenates ResNet image features, trained jointly with the policy, with proprioception for the latest two time steps. FAIL-Detect~\cite{xu2025faildetect} turns these inputs into scalar scores trained on demonstration data only, where a higher score means less resemblance to successful behavior.
+
+The observation score $\Ddet(O_t)$ is logpZO. A flow-matching network $f_\theta$ learns to map demonstration observations to Gaussian noise. For a new observation, one network step gives the noise estimate $Z = O_t + f_\theta(O_t, 0)$, and the score is $\lVert Z \rVert_2^2$. An in-distribution observation maps close to a standard Gaussian sample, so a large norm indicates an unlikely observation. logpZO uses observations only, and it was the most consistent detector in~\cite{xu2025faildetect}.
+
+The selection score $\Dsel(O_t, A_t)$ is random network distillation (RND)~\cite{burda2019rnd}. A randomly initialized target network $f_T$ is frozen, and a predictor $f_\phi$ is trained on demonstration pairs to reproduce its output, so $\Dsel(O_t, A_t) = \lVert f_T(O_t, A_t) - f_\phi(O_t, A_t) \rVert_2^2$. The predictor matches the target only where it has seen data, so a large error marks an observation--action pair unlike the demonstrations. Because RND takes the action as input, it can compare several candidate chunks for the same observation, which logpZO cannot. It was the second-best score in~\cite{xu2025faildetect}.
+
+The alarm threshold is a functional conformal prediction (CP) band~\cite{diquigiovanni2025band}. Each successful calibration rollout gives a score curve $\Ddet(t)$. The first half of the rollouts gives the mean curve $\mu_t$. For each rollout $j$ in the second half, we compute its largest normalized excess over the mean, $D_j = \max_t \big(\Ddet^{j}(t) - \mu_t\big)/s(t)$, where the modulation $s(t)$, estimated from the first half, sets how the band width changes over time~\cite{xu2025faildetect}. With $h$ the $(1-\alpha)$-quantile of $\{D_j\}$, the band is $\eta_t = \mu_t + h_t$ with $h_t = h\,s(t)$. Because the excess is maximized over the whole rollout, a new successful rollout stays below $\eta_t$ at every time step with probability at least $1-\alpha$. We use $\alpha = 0.05$ as in~\cite{xu2025faildetect}, and we raise an alarm at the first replanning step with $\Ddet(O_t) > \eta_t$. The band is one-sided because only high scores indicate failure, and time-varying because scores change naturally during a task, for example when the gripper closes. Policy and score fitting use demonstration data only; CP calibration uses fresh successful executions, separate from testing.
+
+\subsection{Checkpoint Selection and Robot-Only Rewind}
+We rewind only the robot. Restoring the full simulator state would also move objects back, so a dropped can would return to the gripper, which a real robot cannot do; it would also undo one-time disturbances and turn the retry into an undisturbed run. At replanning steps with $\Ddet(O_t) \le \mu_t$, where the observation is at least as typical as an average successful rollout at that time, we store a checkpoint: the end-effector pose, the gripper command and the task time. On an alarm, we select the latest checkpoint at least two replanning intervals earlier, so that the robot returns to a pose before the drift that raised the score. Following the physical respawning of Rewind-IL~\cite{zheng2026rewind}, the controller then sends interpolated absolute-pose commands: it first lifts the end effector by 5\,cm to avoid hitting objects, then moves to the checkpoint pose. The gripper keeps its current command during this motion, so a held object is not dropped. Objects stay wherever they are. Monitoring is paused during the motion, and its steps count toward the cumulative execution budget. We then clear queued actions, rebuild the observation history from new observations, and index the band by the checkpoint's task time, since the robot is back at that phase of the task. Each attempt uses fresh policy randomness.
+
+\subsection{Action Ranking During Recovery}
+For $M = 5$ replanning steps after a rewind, we sample $K = 8$ chunks in a batch and execute the candidate with the smallest $\Dsel(O_t, A_t)$. $K = 8$ fits in one batched policy call, and $M = 5$ replanning steps (40 control steps) cover the re-approach after a rewind; both are ablated. Outside recovery we draw one chunk and continue monitoring and storing checkpoints. The policy and score networks remain frozen throughout execution.
+
+\subsection{Failure-Aware Ranking}
+During every attempt we log the executed chunks. Let $\bar{A}_j$ be the chunk executed at the $j$-th replanning step after the same checkpoint in a previous, failed attempt. At the $j$-th replanning step after a rewind, the failure-aware variant executes
+\begin{equation}
+A_t^{*} = \argmin_{k} \Big[ z\big(\Dsel(O_t, A_t^{k})\big) - \lambda\, z\big(\min_{\bar{A}_j} \lVert A_t^{k} - \bar{A}_j \rVert\big) \Big],
+\end{equation}
+where $z(\cdot)$ standardizes a quantity over the $K$ candidates and $\lambda = 1$ is fixed before testing. The first term prefers familiar actions; the second term prefers actions that differ from what already failed from this state. Because objects are not reset, $\bar{A}_j$ is evidence of what did not work from this pose rather than an exact replay. When no failed counterpart exists for step $j$, the rule reduces to RND ranking. The variant adds only distance computations between already sampled chunks.
+
+\subsection{Bounded Recovery and Abort Decision}
+After each rewind, all recovery variants record scores at the first two replanning steps before allowing another rewind. The early-abort variant stops if both scores exceed the alarm threshold, because a robot that is back at a nominal pose but still sees an anomalous observation is likely facing a change in the scene rather than in its own motion. Other variants resume ordinary alarm handling after the two-step check. Each episode allows up to two rewinds, which bounds the time spent on one failure, and ends if it exhausts the control-step budget or another rewind is needed with no eligible checkpoint or retry remaining.
+
+% ======================================================================
+\section{Research Questions and Evaluation Plan}
+
+\subsection{Questions and Hypotheses}
+RQ1 asks whether recovery improves overall task success relative to the unmodified policy and detect-and-stop. RQ2 asks whether RND ranking outperforms blind retry and random selection with the same retry and execution limits, and whether failure-aware ranking improves on RND ranking alone. RQ3 asks whether early abort reduces repeated interventions under persistent disturbances without discarding too many successful recoveries. We expect a positive paired success-rate difference for ranking, with 10 percentage points as a target effect rather than a promised outcome, and we expect the failure-aware penalty to help most under one-time disturbances, where the failed attempt is informative. Any inconclusive or negative finding will be reported.
+
+\subsection{Perturbations and Execution Budgets}
+Each task will be evaluated in five conditions: nominal operation; a one-time mid-rollout object displacement; an initial pose outside the training range; a brief unintended gripper opening; and a persistent 10\,cm upward agentview camera shift. Magnitudes, onset rules and physically valid pose ranges will be fixed in the configuration before testing. Initial pose shift and camera shift persist after a rewind. One-time displacements and actuation faults follow cumulative executed time, so rewinding cannot trigger the same event again, but their effects remain: because only the robot is rewound, a displaced or dropped object stays where it is, and every retry starts from the disturbed scene. A persistent shift is not automatically classified as unrecoverable.
+
+Every method receives the same initial states and external disturbance schedule, and a separate policy random stream is indexed by episode and attempt. The standard task horizon is the common cumulative control-step budget, counting all executed retries and rewind motions. Rewinding cannot replenish it. Wall-clock costs include the rewind motion, rendering and inference. The simulator state is used only to apply disturbances and to record outcomes, never to reset objects.
+
+\subsection{Baselines}
+Table~\ref{tab:baselines} lists the seven methods. Recovery variants share the detector, checkpoint rule, rewind motion and retry limit. Uniform random choice among independent samples has the same marginal action distribution as drawing one sample; its role is compute matching. Ranking versus random choice will also match score-evaluation work, so timing differences can be interpreted fairly.
+
+\begin{table}[t]
+\caption{Evaluation Baselines and Recovery Variants}
+\label{tab:baselines}
+\centering
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.42\columnwidth}>{\raggedright\arraybackslash}p{0.52\columnwidth}@{}}
+\toprule
+\textbf{Method} & \textbf{Purpose} \\
+\midrule
+Policy only & Reference success rate without intervention \\
+FAIL-Detect and stop & Effect of stopping at an alarm \\
+Blind rewind and retry & Shared detector and checkpoint rule, $K=1$ \\
+Random choice from $K$ chunks & Control for sampling budget \\
+SG-Recover without early abort & Primary method for isolating score ranking \\
+SG-Recover, failure-aware & Effect of penalizing the failed attempt \\
+SG-Recover with early abort & Effect of the bounded anomaly rule \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Metrics and Statistical Analysis}
+The primary outcome is success over all episodes. We also report cumulative steps, abort rate, retries, unnecessary rewinds, and median and 95th-percentile wall-clock latency. Recovery success among alarmed episodes is secondary because interventions can change which episodes enter that subset. Persistent-shift abort precision and recall describe scenario recognition, not ground-truth irrecoverability. Paired no-early-abort runs estimate successes discarded by early abort. We log whether each alarm follows the disturbance onset, so that recoveries from disturbance-caused failures are analyzed separately from ordinary policy failures. Detector TPR, TNR, balanced accuracy and detection time are measured on unmodified rollouts to avoid intervention-dependent labels.
+
+We target 100 paired evaluation seeds per task and condition, yielding 7,000 main episodes across seven methods, two tasks and five conditions. Wilson intervals summarize success rates, and paired bootstrap intervals summarize differences. Exact McNemar tests compare ranking without early abort against blind retry and random choice, and failure-aware ranking against RND ranking, in each perturbed task condition. Holm correction covers all 24 tests. We will lock the sample size and seed list after a throughput pilot and before evaluating the main episodes. Snyder \textit{et al.}~\cite{snyder2025policy} describe an alternative sequential design for policy comparison.
+
+\subsection{Calibration, Ablations, and Reproducibility}
+Per task, we target 200 fresh successful rollouts, split equally between band-shape estimation and conformal quantile calibration. Their collection cost will be reported separately. Demonstrations are split into 160 fitting and 40 validation trajectories; evaluation seeds are held out. $K \in \{1, 4, 8, 16\}$, $\lambda \in \{0, 0.5, 1, 2\}$, early abort on/off and rewind depth are separate prespecified ablations. We will not fit models or tune thresholds on failed rollouts. One policy training seed per task is the core budget, limiting claims across training runs; a second seed is optional. Code, configurations, hashes, seeds, checkpoints, paired outcomes and videos will be released.
+
+\subsection{Limitations}
+Low OOD scores indicate resemblance to the demonstrations, and familiar actions can still fail. Functional conformal prediction~\cite{diquigiovanni2025band} provides false-alarm control under its calibration assumptions. We evaluate the threshold empirically after recovery changes the rollout distribution. The rewind motion is scripted and may still touch objects; such cases count as part of the method's outcome. A recurring alarm signals an unresolved anomaly, and paired trials estimate how often stopping gives up a successful recovery. A single training seed per task limits generalization across trained policies. The confidence intervals will show how precisely we can estimate the 10-point target effect.
+
+% ======================================================================
+\section{Team Roles, Feasibility, and Schedule}
+
+B\"{u}\c{s}ra \c{S}ahin will own policy and score training, CP calibration, candidate ranking, failure-aware ranking and the ranking ablations. Gonca Kaplan will own perturbations, the rewind motion, abort logic, baseline implementations and the evaluation harness. Both will review the statistical analysis and prepare the report and presentation. Table~\ref{tab:schedule} lists the project milestones. Commits and a contribution table will document individual work.
+
+\begin{table}[t]
+\caption{Project Schedule and Responsibilities}
+\label{tab:schedule}
+\centering
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\columnwidth}>{\raggedright\arraybackslash}p{0.34\columnwidth}>{\raggedright\arraybackslash}p{0.34\columnwidth}@{}}
+\toprule
+\textbf{Dates in 2026} & \textbf{B\"{u}\c{s}ra \c{S}ahin} & \textbf{Gonca Kaplan} \\
+\midrule
+Nov 5--10 & Finalize methods and references & Check scope and submit one group proposal \\
+Nov 11--22 & Train policies and score models & Validate perturbations and rewind motion \\
+Nov 23--Dec 6 & Calibrate detector and implement ranking & Implement baselines and budget accounting \\
+Dec 7--20 & Run main experiments and ranking ablations & Run paired evaluation and abort analysis \\
+Dec 21--29 & Analyze results and write report & Prepare videos and verify reproducibility \\
+Dec 30 & Joint presentation & Joint presentation \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Compute Feasibility}
+We will pin dependencies from the official implementation~\cite{faildetect_code}, validate rendering on Can, and benchmark both tasks in Colab Pro. A pilot on separate seeds will measure episodes per hour with the intended parallel environments. We will budget separately for collecting 400 successful calibration episodes and for the main comparisons. If the pilot forecast exceeds available GPU time, we will defer optional ablations first, then use 50 paired seeds per task and condition (3,500 main episodes) if needed. All seven methods will use the same fixed seed count within each task and condition.
+
+% ======================================================================
+\begin{thebibliography}{20}
+
+\bibitem{chi2023diffusion}
+C.~Chi, S.~Feng, Y.~Du, Z.~Xu, E.~Cousineau, B.~C.~M. Burchfiel, and S.~Song, ``Diffusion policy: Visuomotor policy learning via action diffusion,'' in \textit{Proc. Robotics: Science and Systems (RSS)}, 2023. doi: 10.15607/RSS.2023.XIX.026.
+
+\bibitem{lipman2023flow}
+Y.~Lipman, R.~T.~Q. Chen, H.~Ben-Hamu, M.~Nickel, and M.~Le, ``Flow matching for generative modeling,'' in \textit{Proc. Int. Conf. Learning Representations (ICLR)}, 2023.
+
+\bibitem{inceoglu2024multimodal}
+A.~Inceoglu, E.~E. Aksoy, and S.~Sariel, ``Multimodal detection and classification of robot manipulation failures,'' \textit{IEEE Robot. Autom. Lett.}, vol.~9, no.~2, pp. 1396--1403, 2024. doi: 10.1109/LRA.2023.3346270.
+
+\bibitem{ak2023learning}
+A.~C. Ak, E.~E. Aksoy, and S.~Sariel, ``Learning failure prevention skills for safe robot manipulation,'' \textit{IEEE Robot. Autom. Lett.}, vol.~8, no.~12, pp. 7994--8001, 2023. doi: 10.1109/LRA.2023.3324587.
+
+\bibitem{xu2025faildetect}
+C.~Xu, T.~K. Nguyen, E.~Dixon, C.~Rodriguez, P.~Miller, R.~Lee, P.~Shah, R.~A. Ambrus, H.~Nishimura, and M.~Itkina, ``Can we detect failures without failure data? Uncertainty-aware runtime failure detection for imitation learning policies,'' in \textit{Proc. RSS}, 2025. doi: 10.15607/RSS.2025.XXI.073.
+
+\bibitem{faildetect_code}
+C.~Xu \textit{et al.}, ``FAIL-Detect,'' GitHub repository. [Online]. Available: \url{https://github.com/CXU-TRI/FAIL-Detect}. Accessed: Nov. 9, 2026.
+
+\bibitem{agia2024sentinel}
+C.~Agia, R.~Sinha, J.~Yang, Z.~Cao, R.~Antonova, M.~Pavone, and J.~Bohg, ``Unpacking failure modes of generative policies: Runtime monitoring of consistency and progress,'' in \textit{Proc. 8th Conf. Robot Learning (CoRL 2024)}, PMLR, vol.~270, pp. 689--723, 2025.
+
+\bibitem{romer2025fiper}
+R.~R\"{o}mer, A.~Kobras, L.~Worbis, and A.~P. Schoellig, ``Failure prediction at runtime for generative robot policies,'' in \textit{Adv. Neural Inf. Process. Syst.}, vol.~38, 2025. doi: 10.52202/085713-0260.
+
+\bibitem{gu2025safe}
+Q.~Gu, Y.~Ju, S.~Sun, I.~Gilitschenski, H.~Nishimura, M.~Itkina, and F.~Shkurti, ``SAFE: Multitask failure detection for vision-language-action models,'' in \textit{Adv. Neural Inf. Process. Syst.}, vol.~38, 2025. doi: 10.52202/085713-1337.
+
+\bibitem{zheng2026rewind}
+G.~Zheng, S.~Seenivasan, M.~Johnson-Roberson, and W.~Zhi, ``Rewind-IL: Online failure detection and state respawning for imitation learning,'' \textit{IEEE Robot. Autom. Lett.}, vol.~11, no.~11, pp. 13327--13334, Nov. 2026. doi: 10.1109/LRA.2026.3734897.
+
+\bibitem{mandlekar2021matters}
+A.~Mandlekar, D.~Xu, J.~Wong, S.~Nasiriany, C.~Wang, R.~Kulkarni, L.~Fei-Fei, S.~Savarese, Y.~Zhu, and R.~Mart\'{i}n-Mart\'{i}n, ``What matters in learning from offline human demonstrations for robot manipulation,'' in \textit{Proc. 5th Conf. Robot Learning (CoRL 2021)}, PMLR, vol.~164, pp. 1678--1690, 2022.
+
+\bibitem{zhu2020robosuite}
+Y.~Zhu, J.~Wong, A.~Mandlekar, R.~Mart\'{i}n-Mart\'{i}n, A.~Joshi, S.~Nasiriany, and Y.~Zhu, ``robosuite: A modular simulation framework and benchmark for robot learning,'' arXiv:2009.12293, version 2, 2022.
+
+\bibitem{diquigiovanni2025band}
+J.~Diquigiovanni, M.~Fontana, and S.~Vantini, ``The importance of being a band: Finite-sample exact distribution-free prediction sets for functional data,'' \textit{Statistica Sinica}, vol.~35, no.~2, pp. 853--871, 2025. doi: 10.5705/ss.202022.0087.
+
+\bibitem{dai2025racer}
+Y.~Dai, J.~Lee, N.~Fazeli, and J.~Chai, ``RACER: Rich language-guided failure recovery policies for imitation learning,'' in \textit{Proc. IEEE Int. Conf. Robotics and Automation (ICRA)}, pp. 15657--15664, 2025. doi: 10.1109/ICRA55743.2025.11127799.
+
+\bibitem{zhou2025cam}
+E.~Zhou, Q.~Su, C.~Chi, Z.~Zhang, Z.~Wang, T.~Huang, L.~Sheng, and H.~Wang, ``Code-as-Monitor: Constraint-aware visual programming for reactive and proactive robotic failure detection,'' in \textit{Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)}, pp. 6919--6929, 2025.
+
+\bibitem{nakamoto2024steering}
+M.~Nakamoto, O.~Mees, A.~Kumar, and S.~Levine, ``Steering your generalists: Improving robotic foundation models via value guidance,'' in \textit{Proc. 8th Conf. Robot Learning (CoRL 2024)}, PMLR, vol.~270, pp. 4996--5013, 2025.
+
+\bibitem{liu2025bid}
+Y.~Liu, J.~I. Hamid, A.~Xie, Y.~Lee, M.~Du, and C.~Finn, ``Bidirectional decoding: Improving action chunking via guided test-time sampling,'' in \textit{Proc. ICLR}, 2025.
+
+\bibitem{nikulin2023anti}
+A.~Nikulin, V.~Kurenkov, D.~Tarasov, and S.~Kolesnikov, ``Anti-exploration by random network distillation,'' in \textit{Proc. Int. Conf. Machine Learning (ICML)}, PMLR, vol.~202, pp. 26228--26244, 2023.
+
+\bibitem{burda2019rnd}
+Y.~Burda, H.~Edwards, A.~Storkey, and O.~Klimov, ``Exploration by random network distillation,'' in \textit{Proc. ICLR}, 2019.
+
+\bibitem{snyder2025policy}
+D.~Snyder, A.~J. Hancock, A.~Badithela, E.~Dixon, P.~Miller, R.~A. Ambrus, A.~Majumdar, M.~Itkina, and H.~Nishimura, ``Is your imitation learning policy better than mine? Policy comparison with near-optimal stopping,'' in \textit{Proc. RSS}, 2025. doi: 10.15607/RSS.2025.XXI.077.
+
+\end{thebibliography}
+
+\end{document}

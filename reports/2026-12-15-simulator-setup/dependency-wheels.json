@@ -1,0 +1,72 @@
+[
+  {
+    "filename": "numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "size": 17950613,
+    "url": "https://files.pythonhosted.org/packages/0f/50/de23fde84e45f5c4fda2488c759b69990fd4512387a8632860f3ac9cd225/numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "digests": {
+      "blake2b_256": "0f50de23fde84e45f5c4fda2488c759b69990fd4512387a8632860f3ac9cd225",
+      "md5": "1ceb224096686831ad731e472b65e96a",
+      "sha256": "675d61ffbfa78604709862923189bad94014bef562cc35cf61d3a07bba02a7ed"
+    }
+  },
+  {
+    "filename": "scipy-1.15.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "size": 37309455,
+    "url": "https://files.pythonhosted.org/packages/0b/1f/03f52c282437a168ee2c7c14a1a0d0781a9a4a8962d84ac05c06b4c5b555/scipy-1.15.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "digests": {
+      "blake2b_256": "0b1f03f52c282437a168ee2c7c14a1a0d0781a9a4a8962d84ac05c06b4c5b555",
+      "md5": "f3e2694430304abeb02e7f0da6434ed7",
+      "sha256": "271e3713e645149ea5ea3e97b57fdab61ce61333f97cfae392c28ba786f9bb49"
+    }
+  },
+  {
+    "filename": "numba-0.61.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "size": 3885928,
+    "url": "https://files.pythonhosted.org/packages/9a/2d/e518df036feab381c23a624dac47f8445ac55686ec7f11083655eb707da3/numba-0.61.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "digests": {
+      "blake2b_256": "9a2de518df036feab381c23a624dac47f8445ac55686ec7f11083655eb707da3",
+      "md5": "312c34f2fc9e6f873f62cea26b3fecd0",
+      "sha256": "5b1bb509d01f23d70325d3a5a0e237cbc9544dd50e50588bc581ba860c213546"
+    }
+  },
+  {
+    "filename": "llvmlite-0.44.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "size": 42361901,
+    "url": "https://files.pythonhosted.org/packages/cb/da/8341fd3056419441286c8e26bf436923021005ece0bff5f41906476ae514/llvmlite-0.44.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "digests": {
+      "blake2b_256": "cbda8341fd3056419441286c8e26bf436923021005ece0bff5f41906476ae514",
+      "md5": "7b8b56e033b7d05ffba1ea7f24331613",
+      "sha256": "c0143a5ef336da14deaa8ec26c5449ad5b6a2b564df82fcef4be040b9cacfea9"
+    }
+  },
+  {
+    "filename": "mujoco-3.3.7-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "size": 6853281,
+    "url": "https://files.pythonhosted.org/packages/27/45/f59df4d11130799bbded258ead963d7d58c93430b90ad93fc4b109e90179/mujoco-3.3.7-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "digests": {
+      "blake2b_256": "2745f59df4d11130799bbded258ead963d7d58c93430b90ad93fc4b109e90179",
+      "md5": "8b6760ab60b43c96d401ec39bc21d60c",
+      "sha256": "1afdf8880badccc6fdbef33e09967b6d8feeed3b951da881c4cc41addd1ecde9"
+    }
+  },
+  {
+    "filename": "pillow-11.3.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "size": 7644652,
+    "url": "https://files.pythonhosted.org/packages/8d/33/e9200d2bd7ba00dc3ddb78df1198a6e80d7669cce6c2bdbeb2530a74ec58/pillow-11.3.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "digests": {
+      "blake2b_256": "8d33e9200d2bd7ba00dc3ddb78df1198a6e80d7669cce6c2bdbeb2530a74ec58",
+      "md5": "37a62c0a58010ac03f8d3fd55b161fa4",
+      "sha256": "67172f2944ebba3d4a7b54f2e95c786a3a50c21b88456329314caaa28cda70f6"
+    }
+  },
+  {
+    "filename": "opencv_python-4.11.0.86-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "size": 62986597,
+    "url": "https://files.pythonhosted.org/packages/2c/8b/90eb44a40476fa0e71e05a0283947cfd74a5d36121a11d926ad6f3193cc4/opencv_python-4.11.0.86-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "digests": {
+      "blake2b_256": "2c8b90eb44a40476fa0e71e05a0283947cfd74a5d36121a11d926ad6f3193cc4",
+      "md5": "df39754b3dde0d8f85e31b1ec1b77224",
+      "sha256": "6b02611523803495003bd87362db3e1d2a0454a6a63025dc6658a9830570aa0d"
+    }
+  }
+]

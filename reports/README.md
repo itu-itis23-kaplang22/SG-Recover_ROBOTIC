@@ -1,0 +1,15 @@
+# Validation and experiment reports
+
+This directory contains small, persistent evidence intended for Git. Raw working runs are additionally retained under the ignored `runs/` directory.
+
+Reports state their purpose, commands, versions/config, actual result, limits and next step. Synthetic checks, physical setup validation and learned-policy benchmarks are separate categories.
+
+| Report | Type | Learned-policy benchmark result? |
+|---|---|---|
+| `2026-12-15-core-validation/` | Original core tests and 175 synthetic episodes | No |
+| `2026-12-15-simulator-setup/` | Environment, hardware, install attempts and versions | No |
+| `2026-12-15-simulator-validation/` | Real Can/Square physics/camera/hold checks and failures | No |
+| `2026-12-15-training-readiness/` | Dataset metadata, disk/training requirements and 23 tests | No |
+| `2026-12-15-language-migration/` | English narrative migration and evidence-integrity audit | No |
+
+Authored narratives use English. Raw logs, captured scripts, original error output and numerical records retain their bytes. The English migration audit distinguishes translated narratives from unchanged experimental evidence. Remote CI artifacts are subject to service retention; milestone evidence is stored here as well.

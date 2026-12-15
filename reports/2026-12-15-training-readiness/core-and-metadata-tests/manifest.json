@@ -1,0 +1,39 @@
+{
+  "backend": "synthetic_contract_fixture",
+  "benchmark_results": false,
+  "description": "Software integration check only. No learned models or robot physics.",
+  "timestamp_utc": "2026-12-15T17:59:49.355438+00:00",
+  "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+  "numpy": "2.2.6",
+  "config": {
+    "budget": 160,
+    "horizon": 16,
+    "execute": 8,
+    "action_start": 1,
+    "candidates": 8,
+    "recovery_replans": 5,
+    "max_rewinds": 2,
+    "checkpoint_age": 16,
+    "penalty": 1.0,
+    "lift": 0.05,
+    "steps_per_leg": 10
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "source_sha256": {
+    "configs\\protocol.json": "283c16e206500b264b97747c4173183db060b294033a60527b3a95b7eb32b28e",
+    "src\\sg_recover\\__init__.py": "3303fea8aef3c16a1feec20d626338ef97fc6dd32012e07422028e9afccfe63c",
+    "src\\sg_recover\\calibration.py": "a700824a5d6fb51968422fdbb0172201efcde04d62b3d1025cbdef69a6a7128f",
+    "src\\sg_recover\\cli.py": "e3fe062f2eb1514f8e5326b1794fac588712a1af5d8c28512d86df0dccb80211",
+    "src\\sg_recover\\engine.py": "953673301eb06a0fd88945f60d0b18a0e59125d08204298016c0a6d452c1a6ed",
+    "src\\sg_recover\\ranking.py": "fcc945af0626e43706dc9774231d606a5df4bafdf424ac6bfb990dca53e1819b",
+    "src\\sg_recover\\rewind.py": "f5daa3c452d6b423cdd78d6a4dc7ed93359282478a4097284e549bc1cf5a4f49",
+    "src\\sg_recover\\statistics.py": "c82ef234470b518123918a578a84a7a4fd0be3dc41b2b535cc74d671e0cbee69",
+    "src\\sg_recover\\synthetic.py": "4ecd931dc6e9910577667289231b9fae90904cf605cf8e8f621ebc52d40ffe5a"
+  }
+}

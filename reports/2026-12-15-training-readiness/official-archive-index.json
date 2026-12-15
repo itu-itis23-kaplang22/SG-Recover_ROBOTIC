@@ -1,0 +1,37 @@
+{
+  "inspected_at_utc": "2026-12-15T19:16:45.635772+00:00",
+  "source_url": "https://diffusion-policy.cs.columbia.edu/data/training/robomimic_image.zip",
+  "archive_bytes": 84754919326,
+  "metadata_bytes_downloaded": 3998,
+  "dataset_contents_downloaded": false,
+  "selected_entries": [
+    {
+      "name": "robomimic/datasets/square/ph/image_abs.hdf5",
+      "file_bytes": 2603429840,
+      "compressed_bytes": 490572463,
+      "zip_crc32": "2714901e",
+      "full_sha256_verified": false
+    },
+    {
+      "name": "robomimic/datasets/square/ph/image.hdf5",
+      "file_bytes": 2603429840,
+      "compressed_bytes": 489934295,
+      "zip_crc32": "d0d01f88",
+      "full_sha256_verified": false
+    },
+    {
+      "name": "robomimic/datasets/can/ph/image_abs.hdf5",
+      "file_bytes": 2010694944,
+      "compressed_bytes": 575876716,
+      "zip_crc32": "551be90b",
+      "full_sha256_verified": false
+    },
+    {
+      "name": "robomimic/datasets/can/ph/image.hdf5",
+      "file_bytes": 2010694944,
+      "compressed_bytes": 575420006,
+      "zip_crc32": "74b01242",
+      "full_sha256_verified": false
+    }
+  ]
+}

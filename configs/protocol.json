@@ -1,0 +1,21 @@
+{
+  "protocol_version": 1,
+  "status": "draft_before_throughput_pilot",
+  "tasks": ["can", "square"],
+  "conditions": ["nominal", "object_displacement", "initial_pose_shift", "gripper_open", "camera_shift"],
+  "methods": ["policy", "detect_stop", "blind_retry", "random_k", "sg_recover", "failure_aware", "early_abort"],
+  "policy": {"type": "flow", "horizon": 16, "execute": 8, "action_start": 1, "observation_history": 2, "image_size": 84, "training_seed": 1103},
+  "recovery": {"candidates": 8, "replans": 5, "max_rewinds": 2, "minimum_checkpoint_age_control_steps": 16, "penalty": 1.0, "lift_m": 0.05, "steps_per_leg": 10},
+  "calibration": {"alpha": 0.05, "successful_shape_rollouts": 100, "successful_quantile_rollouts": 100, "phase_unit": "control_step", "variable_length_alignment": "UNRESOLVED: select and validate before calibration", "scale_estimator": "sample_std_floor_1e-6; validate against official CP implementation"},
+  "demonstrations": {"fit_trajectories": 160, "validation_trajectories": 40, "split_seed": 1103},
+  "seeds": {"pilot": {"start": 10000, "count": 10}, "calibration_collection": {"start": 20000, "count": 10000}, "evaluation": {"start": 50000, "count": 100}},
+  "sample_size": {"target_per_task_condition": 100, "fallback_before_main_only": 50, "main_episode_target": 7000},
+  "perturbations": {
+    "camera_shift": {"agentview_up_m": 0.1, "persistent": true},
+    "object_displacement": {"onset_cumulative_step": null, "translation_m": null, "once": true},
+    "initial_pose_shift": {"valid_ranges": null, "persistent": true},
+    "gripper_open": {"onset_cumulative_step": null, "duration_steps": null, "once": true}
+  },
+  "task_budgets": {"can": 400, "square": 400},
+  "analysis": {"success_ci": "Wilson 95%", "difference_ci": "paired percentile bootstrap 10000", "tests": "exact McNemar", "multiplicity": "Holm across all 24 primary perturbed task comparisons", "comparisons": [["sg_recover", "blind_retry"], ["sg_recover", "random_k"], ["failure_aware", "sg_recover"]]}
+}

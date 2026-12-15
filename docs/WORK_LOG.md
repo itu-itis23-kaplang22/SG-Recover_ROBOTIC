@@ -1,0 +1,61 @@
+# Research and development work log
+
+Dates use the Europe/Istanbul project calendar. This log records completed work; planned tasks are identified explicitly. Actual commits, raw outputs and evidence inventories supplement these narratives.
+
+## 2026-12-15 / 01 - From proposal to a working core
+
+**Starting state:** the desktop project contained a proposal PDF and a LaTeX ZIP, without implementation code or trained models.
+
+**Work:** preserve the source, define a 12-stage roadmap and draft protocol, pin official FAIL-Detect, and implement the finite-sample-corrected band, seven methods, checkpoint/rewind logic, failure-aware selection and statistics. Correct action execution to the upstream `[1:9]` slice.
+
+**Validation:** 19 tests passed in both the development and desktop copies. A 175-episode synthetic run covered five conditions, five seeds and seven methods. The desktop snapshot matched its file hashes.
+
+**Limits/failures:** the fixture is not MuJoCo; real logpZO/RND models are not connected. An early desktop test ran before environment creation finished and could not import NumPy; all tests passed once setup completed. No research success claim was drawn from synthetic outcomes.
+
+**Source:** official commit `b758e55f7c0c988188f2e4876ffc03ae8a3c30ed`; details in `UPSTREAM_AUDIT.md`.
+
+## 2026-12-15 / 02 - Persistent records and Git preparation
+
+**Request:** preserve project work with explanations, reports and README files for GitHub.
+
+**Work:** add changelog, contribution/recording rules, technical decisions, CI and line-ending attributes. Separate small versioned evidence from large local artifacts. Initially suggest `sg-recover` as a name; the user later selects `SG-Recover_ROBOTIC` for GitHub.
+
+**Environment findings:** Docker's Linux engine was not running. The sandbox WSL query was denied; an authorized retry found an installed Ubuntu-24.04 distribution. No GitHub upload was claimed at this stage.
+
+## 2026-12-15 / 03 - Linux simulator setup
+
+**Findings:** WSL exposed Python 3.12.3 and the RTX 4070 Laptop GPU. Initial venv creation failed because ensurepip was missing. Install `python3.12-venv`, `libosmesa6` and `libglfw3`, preserving apt logs. Add compiler/Python headers for the evdev build.
+
+**Environment choice:** venv creation on `/mnt/c` was slow. Stop that attempt and use `~/.local/share/sg-recover/venv-sim` on ext4. Record commands, exit codes, package versions and requirement/wheel hashes. Modern compatibility checks are not an exact legacy reproduction.
+
+**Download diagnostics:** the 152 MB robosuite wheel was slow on one connection; a 1 MB probe took about 21 seconds. Stop duplicated installer/dry-run downloads, retain logs, and implement parallel ranges with official size/SHA-256 verification. Download the large NumPy/SciPy/LLVM/OpenCV/MuJoCo/Pillow dependencies using the same records. Passing local wheel paths directly avoids repeated index transfers.
+
+**Added:** setup scripts, pinned/resolved dependencies and the real Can/Square camera/physics smoke utility. No learned policy was executed.
+
+## 2026-12-15 / 04 - Linux validation and pose-frame correction
+
+**Setup result:** the modern simulator environment installed successfully; the resolved package list is saved. All original 19 core tests passed in Linux/Python 3.12/NumPy 1.26.4.
+
+**Attempts:** task constructors rejected the seed keyword. After correcting seeding, OSMesa terminated with native SIGSEGV; its exact native cause remains unresolved. EGL completed 100 steps and two cameras/task, but the initial body-frame orientation target produced approximately 9.1 cm hold drift.
+
+**Fix:** upstream robot sensor source documented the body/site inconsistency between legacy `eef_quat` and `eef_pos`. Use `eef_quat_site` for the controller target. Policy proprioception was not changed; no policy was connected.
+
+**Result:** the corrected EGL/site-frame check passed 100 steps and the 1 cm criterion in both tasks. Camera PNGs were visually inspected. The executed source snapshot matched its manifest SHA-256. OpenGL reported Mesa llvmpipe; GPU rendering was not claimed.
+
+**Evidence:** `reports/2026-12-15-simulator-validation` initially contained 34 evidence files and an inventory, including unsuccessful/diagnostic attempts. This was physical setup validation, not learned-policy performance.
+
+## 2026-12-15 / 05 - Dataset and training readiness
+
+Inspect only 3,998 bytes from the official 84.75-billion-byte ZIP directory. Required Can/Square PH absolute-action files total 4.61 GB uncompressed. Dataset contents and SHA-256 are not yet verified. Approximately 6.17 GB local free space does not cover the full data/CUDA/cache/checkpoint budget.
+
+Add four bounded HTTP-transfer checks for 23 passing tests. Record the actual file sizes, resource limitations and pending model integration in the training-readiness report.
+
+## 2026-12-15 / 06 - Cloud execution proposal
+
+Propose GitHub for code/small reports, private Kaggle Datasets for demonstrations and saved outputs for resumable training states. Review the official session/output/GPU guidance without claiming account-specific availability. Begin with CPU runtime/metadata checks and a small single-GPU Can pilot after simulator/model compatibility passes. No cloud training has started.
+
+## 2026-12-15 / 07 - Clean English release
+
+Standardize authored repository text in English and rename the status/roadmap documents. Add a standalone English Kaggle preflight notebook and import guide. Preserve test results, numerical records, camera frames and captured scripts. Record narrative translation and machine-path redaction in audit manifests; keep original drafts in a private local backup.
+
+At the owner's explicit request, prepare a clean initial release with author and committer display name Gonca, replacing the earlier draft history on main. This release records real setup checks and remaining work; it does not claim learned-policy results or completed cloud execution.

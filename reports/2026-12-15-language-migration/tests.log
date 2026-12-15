@@ -1,0 +1,29 @@
+test_run_provenance_and_missing_pairs (test_core.ArtifactTests) ... ok
+test_finite_sample_quantile (test_core.CalibrationTests) ... ok
+test_invalid_inputs (test_core.CalibrationTests) ... ok
+test_simultaneous_max_and_round_trip (test_core.CalibrationTests) ... ok
+test_small_calibration_is_unbounded (test_core.CalibrationTests) ... ok
+test_abort_requires_two_checks (test_core.EngineTests) ... ok
+test_budget_truncates_rewind (test_core.EngineTests) ... ok
+test_compute_matched_and_deterministic (test_core.EngineTests) ... ok
+test_execution_uses_policy_aligned_slice (test_core.EngineTests) ... ok
+test_failure_memory_is_consumed_after_checkpoint_rewind (test_core.EngineTests) ... ok
+test_history_cleared_after_every_completed_rewind (test_core.EngineTests) ... ok
+test_no_checkpoint_and_retry_limits (test_core.EngineTests) ... ok
+test_policy_ignores_alarm_and_stop_stops (test_core.EngineTests) ... ok
+test_rewind_never_resets_object_or_disturbance (test_core.EngineTests) ... ok
+test_single_high_post_rewind_check_does_not_abort (test_core.EngineTests) ... ok
+test_failure_penalty_changes_choice (test_core.RankingTests) ... ok
+test_ties_and_nonfinite (test_core.RankingTests) ... ok
+test_lift_quaternion_and_gripper (test_core.RewindTests) ... ok
+test_known_values (test_core.StatisticsTests) ... ok
+test_cumulative_transfer_cap (test_dataset_metadata.RemoteMetadataTests) ... ok
+test_server_ignoring_range_is_not_consumed (test_dataset_metadata.RemoteMetadataTests) ... ok
+test_tail_read_is_exact_range (test_dataset_metadata.RemoteMetadataTests) ... ok
+test_whole_large_archive_read_is_blocked_before_request (test_dataset_metadata.RemoteMetadataTests) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 1.282s
+
+OK
+35 synthetic software checks saved to <temporary-dir>\run

@@ -1,0 +1,22 @@
+{
+  "recorded_at": "2026-12-15T21:10:26.320169+03:00",
+  "test_command": [
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "test_exit_code": 0,
+  "synthetic_source_run": "synthetic-20261215-205945",
+  "benchmark_results": false,
+  "evidence_sha256": {
+    "episodes.jsonl": "e365b8e22fdf83bdfde718bfff8807bac6aa446ba25f4c87c4cad1d1e8a69b97",
+    "manifest.json": "6ae2a1bf9ad586ef7b5c75948c60b4c08a5b4db1d3e26dbe1bc341f0dc75cb8b",
+    "report.md": "f66874a19bb060aab50fc152f97fb1747b5d9d6f6f43a6b171dcd212938d7c11",
+    "summary.json": "be551f3410c80154618adf4803ac0c229e5a072783e31eac55ab822c1b56fbb5",
+    "tests.log": "94cc4231a5f22b8ff6f27919afd3602dd1638aff4300ce75659a5512d738207f"
+  }
+}
