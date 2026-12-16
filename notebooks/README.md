@@ -1,5 +1,9 @@
 # Kaggle notebooks
 
+## Execute saved policies in simulation
+
+After the initial Can/Square training stages complete, use [05_policy_rollout_pilot.ipynb](05_policy_rollout_pilot.ipynb) with GPU/Internet enabled. Attach both the prepared Dataset and the saved training notebook output containing the actual best.pt files. It verifies identities, performs a combined-runtime pose-hold gate, runs three frozen-policy episodes per task, records per-step outcomes and exports metrics, images and two videos in one small report ZIP. No local weight download or retraining is required. The GPU rollout workflow has not yet executed; see [pilot details and limits](../docs/POLICY_ROLLOUT_PILOT.md).
+
 ## Start here
 
 Import [00_kaggle_preflight.ipynb](00_kaggle_preflight.ipynb) into a new private Kaggle notebook. Start with GPU disabled and Internet enabled, then run all cells.

@@ -2,6 +2,14 @@
 
 Dates use the Europe/Istanbul project calendar. This log records completed work; planned tasks are identified explicitly. Actual commits, raw outputs and evidence inventories supplement these narratives.
 
+## 2026-12-16 / Saved-policy rollout pilot prepared
+
+Added notebook 05 to consume the prepared Dataset and saved training output directly, without downloading or copying large model files. It preserves the original source manifest/license, verifies both best checkpoint digests and training data identities, and loads frozen policies after a separate combined-runtime camera/controller pose-hold gate.
+
+Implemented a live two-observation history, upstream-aligned eight-action execution, bounded episode loop, success/termination recording, incremental action/plan logs, controller/renderer records, descriptive tables/intervals and sample videos. Tests cover history timing, execution indices, budgets, success mid-chunk, invalid inputs, controller configuration, missing actual weights and partial-run denominators. The codebase graph does not index this project; relevant source files were inspected directly.
+
+The modern GPU/NumPy simulator combination and actual policy rollouts have not yet executed. This is a prepared operational pilot, not measured robot success or recovery performance.
+
 ## 2026-12-16 / Initial training completed for Can and Square
 
 Imported the latest 103-file report archive. Verified both 1,000-row canonical training histories, completed-stage manifests, exact serialized continuation digest matches and executed source identities. Preserved 18 PNG and eight SVG outputs with original/published inventories. Actual checkpoint weights are excluded from the report ZIP; recorded metadata lists four files totaling approximately 11.12 GB. These must remain in durable saved cloud outputs, outside Git. Closed-loop manipulation success has not yet been evaluated.

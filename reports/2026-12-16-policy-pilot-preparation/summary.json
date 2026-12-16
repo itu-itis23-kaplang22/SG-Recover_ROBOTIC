@@ -1,0 +1,17 @@
+{
+  "kind": "offline_policy_pilot_preparation",
+  "tests_run": 51,
+  "failures": 0,
+  "errors": 0,
+  "python": "3.10.11",
+  "embedded_source_matches": true,
+  "actual_weights_loaded": false,
+  "gpu_simulator_pilot_executed": false,
+  "files": {
+    "src/sg_recover/policy_pilot.py": "fcaee77d373d6721925a77d1f952899138d21d1160823cc4da556c7685a5fdda",
+    "scripts/evaluate_policy_pilot.py": "d7b8772bc3e232bde9a1872b3559c033908011b99fb5120bba0c8bce9e00c12f",
+    "scripts/build_policy_pilot_notebook.py": "313e8b0482b8c06069c33b432a5c93f5b3e17bfdc977fefe64a39035247023eb",
+    "notebooks/05_policy_rollout_pilot.ipynb": "ce2bf9b8d0c345010a63ec9e734cdb1771bdf86f7a280ca2e0b050a2ee2688ba",
+    "tests/test_policy_pilot.py": "bc29a04cc99fd0db0d5eb6ff096aafa5e39d9909e135593a0eb50a8c6a8b3aac"
+  }
+}
