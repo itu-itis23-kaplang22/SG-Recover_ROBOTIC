@@ -2,6 +2,8 @@
 
 ## Latest verified progress
 
+The owner supplied a later executed notebook: Can completed its 1,000-step initial stage; Square reached 250 steps and stopped at an atomic-checkpoint free-space guard. The unchanged notebook, 17 extracted PNG outputs and displayed summaries are retained in `reports/2026-12-16-kaggle-training-attempt-02`. Can's best displayed held-out EMA flow MSE is 0.12138653 on eight fixed windows. No robot task-success rate is available. Actual trained checkpoint files and the later full report ZIP have not been supplied. Overall scope is roughly 40% complete as an estimate; see `docs/PROJECT_OVERVIEW.md`. Earlier failed-attempt statements below are historical.
+
 The first full-policy GPU attempt reached CUDA training on Tesla T4: the 278M-parameter model completed a retained first optimizer step, but the serialized continuation gate failed because the upstream normalizer loader recreated CPU parameters. Square training did not start. Evidence is retained in `reports/2026-12-16-kaggle-training-attempt-01`. The wrapper now remaps the complete policy/EMA after restore and checks placement; its corrected GPU continuation remains pending. This supersedes earlier statements that the full model had never executed on GPU.
 
 The supplied real training-input audit also passed: Can has 17,470 fit / 4,337 validation windows; Square has 22,974 / 5,780. Maximum physical rotation roundtrip error is below 1.7e-7 rad. Original input-audit evidence and normalizers are preserved in `reports/2026-12-16-kaggle-training-inputs`.

@@ -1,0 +1,85 @@
+{
+  "status": "failed",
+  "tasks": [
+    {
+      "task": "can",
+      "status": "completed_stage",
+      "completed_steps": 1000,
+      "device": "Tesla T4",
+      "parameter_count": 278006344,
+      "identity": {
+        "python": "3.13.16",
+        "packages": {
+          "torch": "2.11.0+cu130",
+          "torchvision": "0.26.0+cu130",
+          "numpy": "2.1.3",
+          "scipy": "1.16.3",
+          "h5py": "3.14.0",
+          "robomimic": "0.2.0",
+          "diffusers": "0.35.1",
+          "einops": "0.8.1",
+          "zarr": "2.18.7"
+        },
+        "torch_cuda": "13.0",
+        "gpu": "Tesla T4",
+        "device_count": 2,
+        "source_manifest_sha256": "c5a374841f67858f2cb84c0f9946dbaef7bceed61946d81e453110fe56467430",
+        "trainer_sha256": "36e913d171101276d667e35030bf3c5b41ac1b48ba9161bef610a4ac6c00c82e",
+        "input_implementation_sha256": "ec319941869c9c0d731b8322a0e8d20f8b24e2746ec5cf1273db342f6c8cbf75",
+        "records_implementation_sha256": "10c58ad2ddf529f22f12e384c55fff533c537226f5313764bfc9f487ace40d6e",
+        "task": "can",
+        "source_data_sha256": "6eb74b811a47c94a4409aa6f8f070b172dd8bd2d5190d020209b515b97573e03",
+        "split_sha256": "e31c85edc47d99e601411f1170505008ab934a1fb7cbc2722f4caee7cb28371a",
+        "config_sha256": "f23e0d4efa8b250796ef685019324769b6279d1ff586234fd975b6b05c237869",
+        "normalizer_sha256": "c77ad570d9bd2087fc23c0355a31e6eee56da6ce3d80767d5e912f537cc165e1"
+      },
+      "training_started": true,
+      "rollout_success_measured": false,
+      "best_ema_flow_mse": 0.12138652801513672,
+      "elapsed_seconds": 1336.830571943
+    },
+    {
+      "task": "square",
+      "status": "failed",
+      "completed_steps": 250,
+      "device": "Tesla T4",
+      "parameter_count": 278006344,
+      "identity": {
+        "python": "3.13.16",
+        "packages": {
+          "torch": "2.11.0+cu130",
+          "torchvision": "0.26.0+cu130",
+          "numpy": "2.1.3",
+          "scipy": "1.16.3",
+          "h5py": "3.14.0",
+          "robomimic": "0.2.0",
+          "diffusers": "0.35.1",
+          "einops": "0.8.1",
+          "zarr": "2.18.7"
+        },
+        "torch_cuda": "13.0",
+        "gpu": "Tesla T4",
+        "device_count": 2,
+        "source_manifest_sha256": "c5a374841f67858f2cb84c0f9946dbaef7bceed61946d81e453110fe56467430",
+        "trainer_sha256": "36e913d171101276d667e35030bf3c5b41ac1b48ba9161bef610a4ac6c00c82e",
+        "input_implementation_sha256": "ec319941869c9c0d731b8322a0e8d20f8b24e2746ec5cf1273db342f6c8cbf75",
+        "records_implementation_sha256": "10c58ad2ddf529f22f12e384c55fff533c537226f5313764bfc9f487ace40d6e",
+        "task": "square",
+        "source_data_sha256": "08aa2d987061ed6e30da20e64ad8f56c0b8524bf55b516181754b22c271d4f1e",
+        "split_sha256": "164e848ac846dd9e60db288763d9afa0a612307daf39efd665f8269a726582da",
+        "config_sha256": "f23e0d4efa8b250796ef685019324769b6279d1ff586234fd975b6b05c237869",
+        "normalizer_sha256": "4569a0d05539a0718734ef10ebae66828fa86ecc2c269c88da7a9559506bb38f"
+      },
+      "training_started": true,
+      "rollout_success_measured": false,
+      "error": "OSError: Insufficient space for an atomic checkpoint plus 1 GiB reserve",
+      "traceback": "Traceback (most recent call last):\n  File \"/kaggle/working/sg-recover-training/20261216T113803327818Z/runtime-code/train_image_policy.py\", line 420, in main\n    trainer.checkpoint('last')\n    ~~~~~~~~~~~~~~~~~~^^^^^^^^\n  File \"/kaggle/working/sg-recover-training/20261216T113803327818Z/runtime-code/train_image_policy.py\", line 242, in checkpoint\n    raise OSError('Insufficient space for an atomic checkpoint plus 1 GiB reserve')\nOSError: Insufficient space for an atomic checkpoint plus 1 GiB reserve\n",
+      "elapsed_seconds": 367.24779009899976
+    }
+  ],
+  "training_started": true,
+  "full_file_hashes_verified_before_training": true,
+  "error": "OSError: Insufficient space for an atomic checkpoint plus 1 GiB reserve",
+  "traceback": "Traceback (most recent call last):\n  File \"/kaggle/working/sg-recover-training/20261216T113803327818Z/runtime-code/train_image_policy.py\", line 420, in main\n    trainer.checkpoint('last')\n    ~~~~~~~~~~~~~~~~~~^^^^^^^^\n  File \"/kaggle/working/sg-recover-training/20261216T113803327818Z/runtime-code/train_image_policy.py\", line 242, in checkpoint\n    raise OSError('Insufficient space for an atomic checkpoint plus 1 GiB reserve')\nOSError: Insufficient space for an atomic checkpoint plus 1 GiB reserve\n",
+  "elapsed_seconds": 1734.354389734
+}

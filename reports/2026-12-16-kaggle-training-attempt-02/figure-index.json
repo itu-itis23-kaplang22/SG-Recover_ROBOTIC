@@ -1,0 +1,121 @@
+[
+  {
+    "file": "notebook-figures/can-01.png",
+    "cell_index": 7,
+    "output_index": 8,
+    "task": "can",
+    "sha256": "d1ead8c441ee4bcd62d22c8744875fb9e7461f85231463a4a55f7cc0b838a280"
+  },
+  {
+    "file": "notebook-figures/can-02.png",
+    "cell_index": 7,
+    "output_index": 9,
+    "task": "can",
+    "sha256": "9d22a2cd3395732a9bd26ac8a608465093c14393257a30e6f99c520ff0ddb681"
+  },
+  {
+    "file": "notebook-figures/can-03.png",
+    "cell_index": 7,
+    "output_index": 10,
+    "task": "can",
+    "sha256": "725838fd00e5cc0c83b557585a8e1ad8ab49a67affa89d8b43cc6abb7b4712d7"
+  },
+  {
+    "file": "notebook-figures/can-04.png",
+    "cell_index": 7,
+    "output_index": 11,
+    "task": "can",
+    "sha256": "0924cde17b0f26f171183412c765a8a79b02beec9cb343623d7ad9ad980f8357"
+  },
+  {
+    "file": "notebook-figures/can-05.png",
+    "cell_index": 7,
+    "output_index": 12,
+    "task": "can",
+    "sha256": "a19ee1dcf3cb7364bc4ed89645dfd9dc40a8a2143ea72b980cd438f6afc8954b"
+  },
+  {
+    "file": "notebook-figures/can-06.png",
+    "cell_index": 7,
+    "output_index": 13,
+    "task": "can",
+    "sha256": "397fcdce4efa2543d0bf1aad9742be3f2769f691dc81b89a665444e51a3bed66"
+  },
+  {
+    "file": "notebook-figures/can-07.png",
+    "cell_index": 7,
+    "output_index": 14,
+    "task": "can",
+    "sha256": "cbb39295186c5f836bbffc013fe0aa58bb0132a4f089154bd56be59604f9cd2a"
+  },
+  {
+    "file": "notebook-figures/can-08.png",
+    "cell_index": 7,
+    "output_index": 15,
+    "task": "can",
+    "sha256": "fbf7de00b380869849292bf754d2704aae81fbf246bee5fd0276c1cad85096a3"
+  },
+  {
+    "file": "notebook-figures/can-09.png",
+    "cell_index": 7,
+    "output_index": 16,
+    "task": "can",
+    "sha256": "c63faa9119fd65bcab460139182480253ace17958901f66956368b5a55bac384"
+  },
+  {
+    "file": "notebook-figures/square-10.png",
+    "cell_index": 7,
+    "output_index": 23,
+    "task": "square",
+    "sha256": "09afc203a6bcc85694bc40f6ff4e004c7247516c1891bbe5a9b4929a455ef94a"
+  },
+  {
+    "file": "notebook-figures/square-11.png",
+    "cell_index": 7,
+    "output_index": 24,
+    "task": "square",
+    "sha256": "5749c0360d4060be6b193cb8add7c437135695ec0e99ec9c59b0bf1b118574fe"
+  },
+  {
+    "file": "notebook-figures/square-12.png",
+    "cell_index": 7,
+    "output_index": 25,
+    "task": "square",
+    "sha256": "88e0cffa11b2d024f55b3ff72a2bd6da7d44aebf30f0e5cceac76f06056a8959"
+  },
+  {
+    "file": "notebook-figures/square-13.png",
+    "cell_index": 7,
+    "output_index": 26,
+    "task": "square",
+    "sha256": "7ada8f6dafe00d40bbabbf03571a8b23183e5e2f79b95b4cce2235d0423744c5"
+  },
+  {
+    "file": "notebook-figures/square-14.png",
+    "cell_index": 7,
+    "output_index": 27,
+    "task": "square",
+    "sha256": "d0182298a97e2b18640b1998fc7617e74fbdd22b88b9472d2bb8f4800bd139ba"
+  },
+  {
+    "file": "notebook-figures/square-15.png",
+    "cell_index": 7,
+    "output_index": 28,
+    "task": "square",
+    "sha256": "da192a9ecbabeec775c570d898463250fb7868312e439499d2865cde32b02c58"
+  },
+  {
+    "file": "notebook-figures/square-16.png",
+    "cell_index": 7,
+    "output_index": 29,
+    "task": "square",
+    "sha256": "97877ce6124986a008e6fce8d545222633d64daad8bce48bc6c225270518fa4f"
+  },
+  {
+    "file": "notebook-figures/square-17.png",
+    "cell_index": 7,
+    "output_index": 30,
+    "task": "square",
+    "sha256": "c0cb44bb9153f04e60da3000e56dbbedffc48d48499906e5014ba0b0633e4c89"
+  }
+]

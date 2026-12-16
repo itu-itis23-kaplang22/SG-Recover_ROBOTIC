@@ -2,6 +2,12 @@
 
 Dates use the Europe/Istanbul project calendar. This log records completed work; planned tasks are identified explicitly. Actual commits, raw outputs and evidence inventories supplement these narratives.
 
+## 2026-12-16 / Executed notebook evidence and project overview
+
+Preserved the supplied 2.32 MB executed notebook byte-for-byte, extracted its 17 PNG outputs without modifying image bytes and recorded per-file provenance. The displayed later run completed Can's initial 1,000-step stage and stopped Square at step 250 due to checkpoint storage requirements. The earlier report ZIP belongs to a different failed run; documented differences between notebook displays, complete metric artifacts and actual model weights.
+
+Added an English overview of the research question, generative-policy/scoring/calibration/recovery pipeline, approximately 40% scope estimate, remaining validation and experiment stages. No task-success rate or recovery benefit is inferred from offline flow loss. Trained weights and the later full report remain external artifacts to locate and verify.
+
 ## 2026-12-16 / First GPU attempt and restore-device correction
 
 Imported the supplied 61-file training report, including five PNG figures and one SVG. Verified pinned upstream source hashes, executed project source snapshots and Dataset identities. Kept the complete raw archive privately and documented the publication filtering of unrelated host-package-list lines in two logs.

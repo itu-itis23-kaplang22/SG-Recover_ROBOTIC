@@ -1,0 +1,17 @@
+{
+  "notebook_run": "20261216T113803327818Z",
+  "prior_zip_run": "20261216T112539445850Z",
+  "same_run": false,
+  "notebook_png_images": 17,
+  "prior_zip_png_images": 5,
+  "prior_zip_files": 61,
+  "exact_png_matches_with_prior_zip": 3,
+  "notebook_has_model_weight_files": false,
+  "prior_report_zip_has_model_weight_files": false,
+  "notes": [
+    "Notebook displays only selected rows and progress messages, not full metric files.",
+    "Prior ZIP retains standalone logs, source/license records, original CSV/JSON and SVG files from an earlier failed run.",
+    "The exported notebook retains full embedded PNG display outputs and its executed source cells.",
+    "The later run report ZIP and actual saved checkpoints have not been supplied."
+  ]
+}
