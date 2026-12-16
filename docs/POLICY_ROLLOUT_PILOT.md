@@ -32,6 +32,8 @@ Default seeds are 21001, 21002 and 21003 for each task. Every episode has at mos
 
 ## Interpretation and remaining work
 
+The first supplied notebook export is partial: both pose-hold gates passed, two Can episodes completed without success and a third reached step 120 in the saved stream. It has no terminal pilot traceback or Square outcome. Separately, a zero-success confidence-interval roundoff defect in report plotting was reproduced and fixed; regression tests render the 0/3 case on CPU. See [partial evidence and diagnosis limits](../reports/2026-12-16-policy-pilot-partial-notebook/README.md). The corrected report module can run without Torch, but the actual saved-version failure still needs its final log.
+
 Three episodes per task are a small operational check, not a reliable benchmark estimate or a recovery comparison. The policy was trained for an initial stage only. The modern physical scene/cameras have not been demonstrated equivalent to the legacy data source. Shapes, pose holds or declining flow loss cannot establish scene equivalence.
 
 Inspect generated videos and live/source observations to distinguish interface or scene problems from policy limitations. Measure inference and simulator cost before selecting a longer training schedule or larger pilot. Adequate closed-loop baseline behavior is needed before freezing the encoder and fitting logpZO/RND, calibrating alarms on fresh successful rollouts and evaluating robot-only recovery against paired controls.

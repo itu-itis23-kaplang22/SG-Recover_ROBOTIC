@@ -2,6 +2,8 @@
 
 ## Latest verified progress
 
+The supplied partial SG-05 notebook shows both modern combined-runtime pose holds passed and two Can episodes completed without success; a third is logged only to step 120. No terminal pilot error or Square results are present. Evidence is in `reports/2026-12-16-policy-pilot-partial-notebook`. An independently reproduced 0/3 Wilson-roundoff plotting defect is fixed, with all 52 local tests passing. This does not establish the actual saved-version failure cause; final cloud logs and artifact recovery remain pending.
+
 Notebook 05 is prepared for direct use of saved best EMA weights in a six-episode closed-loop modern-simulator pilot. It includes identity checks, a separate pose-hold gate, live two-frame input/absolute-action adaptation, incremental logs, task outcome tables and sample videos. Offline adapter/episode tests pass; actual GPU rollout execution remains pending. No task-success rate is inferred from training loss.
 
 The latest complete report `20261216T135248928797Z` records 1,000 optimizer steps for both Can and Square, with passed exact serialized continuation tests. Both 1,000-row training CSVs and project/upstream source identities were verified. Best displayed fixed-window EMA flow MSE is 0.12138653 (Can) and 0.11509893 (Square). Evidence is in `reports/2026-12-16-kaggle-initial-training-complete`. Actual `.pt` weight bytes are outside the supplied ZIP and must be preserved/verified in saved cloud outputs. Initial-stage completion supersedes earlier interrupted-run descriptions below; robot rollout success remains unmeasured.

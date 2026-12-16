@@ -1,0 +1,14 @@
+{
+  "kind": "local_zero_success_report_fix",
+  "tests_run": 52,
+  "zero_of_three_actual_renderer_test_passed": true,
+  "actual_terminal_pilot_failure_confirmed": false,
+  "gpu_pilot_reexecuted": false,
+  "files": {
+    "src/sg_recover/statistics.py": "1f330d1bff2b46f6c635ede064fc43e84e8f8d5002b7dc95dcc71c2ffb2c105b",
+    "src/sg_recover/pilot_reports.py": "1a69ca7e1291fbb74e7e95c329fe4dae56e82ef2d085176ab4bceef62beddec0",
+    "scripts/evaluate_policy_pilot.py": "be6fe20d08d388540948f69afbcf2c8906fcf3e30f16199c41693805ee29f380",
+    "notebooks/05_policy_rollout_pilot.ipynb": "05ee06ba0795dd89103d9f55bae660c78311bb512ba3f34c4635f51ad2bf46a5",
+    "tests/test_policy_pilot.py": "a0655cbc636b409f74a8ce25f553e2626b224a011096695de2ab25cece303778"
+  }
+}

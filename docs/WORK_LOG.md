@@ -2,6 +2,12 @@
 
 Dates use the Europe/Istanbul project calendar. This log records completed work; planned tasks are identified explicitly. Actual commits, raw outputs and evidence inventories supplement these narratives.
 
+## 2026-12-16 / Partial pilot evidence and zero-success plot regression
+
+Preserved the supplied SG-05 export unchanged. Its stream shows both pose holds passed, two completed unsuccessful Can episodes and part of a third. The terminal pilot error is absent; the later report-download exception belongs to the current session and must not be substituted as the pilot failure cause.
+
+Independently reproduced a Wilson-roundoff plotting bug at 0/3: a tiny positive lower bound generated negative Matplotlib yerr. Corrected the interval/plot distances and added an end-to-end zero-success rendering regression. Separated CPU-only report rendering from the CUDA episode runner, enabling repair from preserved records without rerunning models. Actual saved-version terminal logs and remaining artifacts are still needed. No new GPU work was started.
+
 ## 2026-12-16 / Saved-policy rollout pilot prepared
 
 Added notebook 05 to consume the prepared Dataset and saved training output directly, without downloading or copying large model files. It preserves the original source manifest/license, verifies both best checkpoint digests and training data identities, and loads frozen policies after a separate combined-runtime camera/controller pose-hold gate.

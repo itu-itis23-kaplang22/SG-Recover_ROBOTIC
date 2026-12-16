@@ -7,6 +7,8 @@ import numpy as np
 from sg_recover.policy_pilot import (ObservationHistory, controller_configuration,
     run_policy_episode, validate_training_artifacts, summarize_pilot_episodes)
 from sg_recover.training_data import encode_actions
+from sg_recover.pilot_reports import write_reports
+from sg_recover.statistics import wilson
 
 
 def observation(step):
@@ -92,3 +94,16 @@ class PolicyPilotTests(unittest.TestCase):
         self.assertEqual(summary['error_episodes'],1)
         self.assertEqual(summary['success_rate'],.5)
         self.assertAlmostEqual(summary['completion_fraction'],2/3)
+
+    def test_zero_of_three_report_exports_without_negative_error_bars(self):
+        rows=[dict(task='can',seed=seed,status='completed',success=False,control_steps=400,
+                   wall_seconds=1.,plans=50,termination='environment_done',reward_sum=0.,
+                   inference_seconds=.5,peak_gpu_allocated_gib=3.) for seed in (21001,21002,21003)]
+        self.assertEqual(wilson([False]*3)[0],0.)
+        self.assertEqual(wilson([True]*3)[1],1.)
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            write_reports(root,rows,3)
+            self.assertTrue((root/'pilot-dashboard.png').stat().st_size>1000)
+            self.assertTrue((root/'pilot-dashboard.svg').exists())
+            self.assertIn('0 / 3',(root/'report.md').read_text(encoding='utf-8'))

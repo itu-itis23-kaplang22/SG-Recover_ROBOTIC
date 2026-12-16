@@ -19,7 +19,7 @@ bootstrap = bootstrap.replace('sg-recover-runtime-', 'sg-recover-pilot-runtime-'
 bootstrap = bootstrap.replace("'pip', 'freeze'", "'pip', 'freeze', '--local'")
 manifest = json.loads((root/'environments/training-upstream-source.json').read_text(encoding='utf-8'))
 embedded = {'sg_recover/__init__.py': ''}
-for name in ('training_data', 'training_records', 'statistics', 'policy_pilot'):
+for name in ('training_data', 'training_records', 'statistics', 'policy_pilot', 'pilot_reports'):
     embedded[f'sg_recover/{name}.py'] = (root/f'src/sg_recover/{name}.py').read_text(encoding='utf-8')
 for name in ('evaluate_policy_pilot', 'simulator_smoke'):
     embedded[name+'.py'] = (root/f'scripts/{name}.py').read_text(encoding='utf-8')

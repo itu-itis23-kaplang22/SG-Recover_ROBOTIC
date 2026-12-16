@@ -17,7 +17,9 @@ def wilson(values, z=1.959963984540054):
     denominator = 1 + z*z/n
     center = (p + z*z/(2*n)) / denominator
     half = z * math.sqrt(p*(1-p)/n + z*z/(4*n*n)) / denominator
-    return float(max(0, center-half)), float(min(1, center+half))
+    # Floating-point cancellation can put the 0/n lower bound slightly above
+    # zero (e.g. 5.55e-17 for n=3), making plotting distances negative.
+    return float(max(0, min(p, center-half))), float(min(1, max(p, center+half)))
 
 
 def paired(a, b, bootstrap=10000, seed=20261215):
