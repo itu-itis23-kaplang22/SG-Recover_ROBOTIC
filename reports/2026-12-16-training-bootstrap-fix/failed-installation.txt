@@ -1,0 +1,170 @@
+Collecting robomimic==0.2.0
+  Downloading robomimic-0.2.0.tar.gz (192 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting diffusers==0.35.1
+  Downloading diffusers-0.35.1-py3-none-any.whl.metadata (20 kB)
+Collecting einops==0.8.1
+  Downloading einops-0.8.1-py3-none-any.whl.metadata (13 kB)
+Collecting omegaconf==2.3.0
+  Downloading omegaconf-2.3.0-py3-none-any.whl.metadata (3.9 kB)
+Collecting zarr==2.18.7
+  Downloading zarr-2.18.7-py3-none-any.whl.metadata (5.8 kB)
+Collecting numcodecs==0.15.1
+  Downloading numcodecs-0.15.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.9 kB)
+Collecting dill==0.3.9
+  Downloading dill-0.3.9-py3-none-any.whl.metadata (10 kB)
+Requirement already satisfied: matplotlib<4,>=3.7 in /usr/local/lib/python3.13/dist-packages (3.10.0)
+Requirement already satisfied: numpy>=1.13.3 in /usr/local/lib/python3.13/dist-packages (from robomimic==0.2.0) (2.1.3)
+Requirement already satisfied: h5py in /usr/local/lib/python3.13/dist-packages (from robomimic==0.2.0) (3.14.0)
+Requirement already satisfied: psutil in /usr/local/lib/python3.13/dist-packages (from robomimic==0.2.0) (5.9.5)
+Requirement already satisfied: tqdm in /usr/local/lib/python3.13/dist-packages (from robomimic==0.2.0) (4.67.3)
+Requirement already satisfied: termcolor in /usr/local/lib/python3.13/dist-packages (from robomimic==0.2.0) (3.3.0)
+Requirement already satisfied: tensorboard in /usr/local/lib/python3.13/dist-packages (from robomimic==0.2.0) (2.21.0)
+Collecting tensorboardX (from robomimic==0.2.0)
+  Downloading tensorboardx-2.6.5-py3-none-any.whl.metadata (6.6 kB)
+Requirement already satisfied: imageio in /usr/local/lib/python3.13/dist-packages (from robomimic==0.2.0) (2.38.1)
+Requirement already satisfied: imageio-ffmpeg in /usr/local/lib/python3.13/dist-packages (from robomimic==0.2.0) (0.6.0)
+Collecting egl_probe>=1.0.1 (from robomimic==0.2.0)
+  Downloading egl_probe-1.0.2.tar.gz (217 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: torch in /usr/local/lib/python3.13/dist-packages (from robomimic==0.2.0) (2.11.0+cu130)
+Requirement already satisfied: torchvision in /usr/local/lib/python3.13/dist-packages (from robomimic==0.2.0) (0.26.0+cu130)
+Requirement already satisfied: importlib_metadata in /usr/local/lib/python3.13/dist-packages (from diffusers==0.35.1) (8.9.0)
+Requirement already satisfied: filelock in /usr/local/lib/python3.13/dist-packages (from diffusers==0.35.1) (4.2.4)
+Requirement already satisfied: huggingface-hub>=0.34.0 in /usr/local/lib/python3.13/dist-packages (from diffusers==0.35.1) (1.33.0)
+Requirement already satisfied: regex!=2019.12.17 in /usr/local/lib/python3.13/dist-packages (from diffusers==0.35.1) (2025.11.3)
+Requirement already satisfied: requests in /usr/local/lib/python3.13/dist-packages (from diffusers==0.35.1) (2.34.2)
+Requirement already satisfied: safetensors>=0.3.1 in /usr/local/lib/python3.13/dist-packages (from diffusers==0.35.1) (0.8.0)
+Requirement already satisfied: Pillow in /usr/local/lib/python3.13/dist-packages (from diffusers==0.35.1) (13.0.0)
+Collecting antlr4-python3-runtime==4.9.* (from omegaconf==2.3.0)
+  Downloading antlr4-python3-runtime-4.9.3.tar.gz (117 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: PyYAML>=5.1.0 in /usr/local/lib/python3.13/dist-packages (from omegaconf==2.3.0) (6.0.3)
+Collecting asciitree (from zarr==2.18.7)
+  Downloading asciitree-1.0.0-py3-none-any.whl.metadata (1.2 kB)
+Collecting fasteners (from zarr==2.18.7)
+  Downloading fasteners-0.20-py3-none-any.whl.metadata (4.8 kB)
+Requirement already satisfied: deprecated in /usr/local/lib/python3.13/dist-packages (from numcodecs==0.15.1) (3.0.1)
+Requirement already satisfied: contourpy>=1.0.1 in /usr/local/lib/python3.13/dist-packages (from matplotlib<4,>=3.7) (1.4.0)
+Requirement already satisfied: cycler>=0.10 in /usr/local/lib/python3.13/dist-packages (from matplotlib<4,>=3.7) (0.12.1)
+Requirement already satisfied: fonttools>=4.22.0 in /usr/local/lib/python3.13/dist-packages (from matplotlib<4,>=3.7) (4.67.0)
+Requirement already satisfied: kiwisolver>=1.3.1 in /usr/local/lib/python3.13/dist-packages (from matplotlib<4,>=3.7) (1.5.1)
+Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.13/dist-packages (from matplotlib<4,>=3.7) (26.3)
+Requirement already satisfied: pyparsing>=2.3.1 in /usr/local/lib/python3.13/dist-packages (from matplotlib<4,>=3.7) (3.3.3)
+Requirement already satisfied: python-dateutil>=2.7 in /usr/local/lib/python3.13/dist-packages (from matplotlib<4,>=3.7) (2.9.0.post0)
+Requirement already satisfied: click<9.0.0,>=8.4.2 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub>=0.34.0->diffusers==0.35.1) (8.5.0)
+Requirement already satisfied: fsspec>=2023.5.0 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub>=0.34.0->diffusers==0.35.1) (2025.12.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.6.0 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub>=0.34.0->diffusers==0.35.1) (1.7.0)
+Requirement already satisfied: httpx<1,>=0.23.0 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub>=0.34.0->diffusers==0.35.1) (0.28.1)
+Requirement already satisfied: typing-extensions>=4.1.0 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub>=0.34.0->diffusers==0.35.1) (4.16.0)
+Requirement already satisfied: anyio in /usr/local/lib/python3.13/dist-packages (from httpx<1,>=0.23.0->huggingface-hub>=0.34.0->diffusers==0.35.1) (4.15.1)
+Requirement already satisfied: certifi in /usr/local/lib/python3.13/dist-packages (from httpx<1,>=0.23.0->huggingface-hub>=0.34.0->diffusers==0.35.1) (2026.10.23)
+Requirement already satisfied: httpcore==1.* in /usr/local/lib/python3.13/dist-packages (from httpx<1,>=0.23.0->huggingface-hub>=0.34.0->diffusers==0.35.1) (1.0.9)
+Requirement already satisfied: idna in /usr/local/lib/python3.13/dist-packages (from httpx<1,>=0.23.0->huggingface-hub>=0.34.0->diffusers==0.35.1) (3.20)
+Requirement already satisfied: h11>=0.16 in /usr/local/lib/python3.13/dist-packages (from httpcore==1.*->httpx<1,>=0.23.0->huggingface-hub>=0.34.0->diffusers==0.35.1) (0.16.0)
+Requirement already satisfied: six>=1.5 in /usr/local/lib/python3.13/dist-packages (from python-dateutil>=2.7->matplotlib<4,>=3.7) (1.17.0)
+Requirement already satisfied: wrapt<3,>=1.16 in /usr/local/lib/python3.13/dist-packages (from deprecated->numcodecs==0.15.1) (2.5.1)
+Requirement already satisfied: zipp>=3.20 in /usr/local/lib/python3.13/dist-packages (from importlib_metadata->diffusers==0.35.1) (4.1.2)
+Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.13/dist-packages (from requests->diffusers==0.35.1) (3.4.9)
+Requirement already satisfied: urllib3<3,>=1.26 in /usr/local/lib/python3.13/dist-packages (from requests->diffusers==0.35.1) (2.8.0)
+Requirement already satisfied: absl-py>=0.4 in /usr/local/lib/python3.13/dist-packages (from tensorboard->robomimic==0.2.0) (2.0.0)
+Requirement already satisfied: grpcio<2.0,>=1.74.0 in /usr/local/lib/python3.13/dist-packages (from tensorboard->robomimic==0.2.0) (1.85.1)
+Requirement already satisfied: markdown>=2.6.8 in /usr/local/lib/python3.13/dist-packages (from tensorboard->robomimic==0.2.0) (3.11.2)
+Requirement already satisfied: protobuf<8.0.0,>=6.31.1 in /usr/local/lib/python3.13/dist-packages (from tensorboard->robomimic==0.2.0) (7.36.2)
+Requirement already satisfied: setuptools>=41.0.0 in /usr/local/lib/python3.13/dist-packages (from tensorboard->robomimic==0.2.0) (81.0.0)
+Requirement already satisfied: tensorboard-data-server<0.8.0,>=0.7.0 in /usr/local/lib/python3.13/dist-packages (from tensorboard->robomimic==0.2.0) (0.7.2)
+Requirement already satisfied: werkzeug>=1.0.1 in /usr/local/lib/python3.13/dist-packages (from tensorboard->robomimic==0.2.0) (3.1.9)
+Requirement already satisfied: markupsafe>=2.1.1 in /usr/local/lib/python3.13/dist-packages (from werkzeug>=1.0.1->tensorboard->robomimic==0.2.0) (3.0.4)
+Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.13/dist-packages (from torch->robomimic==0.2.0) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in /usr/local/lib/python3.13/dist-packages (from torch->robomimic==0.2.0) (3.7)
+Requirement already satisfied: jinja2 in /usr/local/lib/python3.13/dist-packages (from torch->robomimic==0.2.0) (3.1.6)
+Requirement already satisfied: cuda-toolkit==13.0.2 in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (13.0.2)
+Requirement already satisfied: cuda-bindings<14,>=13.0.3 in /usr/local/lib/python3.13/dist-packages (from torch->robomimic==0.2.0) (13.0.3)
+Requirement already satisfied: nvidia-cudnn-cu13==9.19.0.56 in /usr/local/lib/python3.13/dist-packages (from torch->robomimic==0.2.0) (9.19.0.56)
+Requirement already satisfied: nvidia-cusparselt-cu13==0.8.0 in /usr/local/lib/python3.13/dist-packages (from torch->robomimic==0.2.0) (0.8.0)
+Requirement already satisfied: nvidia-nccl-cu13==2.28.9 in /usr/local/lib/python3.13/dist-packages (from torch->robomimic==0.2.0) (2.28.9)
+Requirement already satisfied: nvidia-nvshmem-cu13==3.4.5 in /usr/local/lib/python3.13/dist-packages (from torch->robomimic==0.2.0) (3.4.5)
+Requirement already satisfied: triton==3.6.0 in /usr/local/lib/python3.13/dist-packages (from torch->robomimic==0.2.0) (3.6.0)
+Requirement already satisfied: nvidia-cublas==13.1.0.3.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (13.1.0.3)
+Requirement already satisfied: nvidia-cuda-runtime==13.0.96.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (13.0.96)
+Requirement already satisfied: nvidia-cufft==12.0.0.61.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (12.0.0.61)
+Requirement already satisfied: nvidia-cufile==1.15.1.6.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (1.15.1.6)
+Requirement already satisfied: nvidia-cuda-cupti==13.0.85.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (13.0.85)
+Requirement already satisfied: nvidia-curand==10.4.0.35.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (10.4.0.35)
+Requirement already satisfied: nvidia-cusolver==12.0.4.66.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (12.0.4.66)
+Requirement already satisfied: nvidia-cusparse==12.6.3.3.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (12.6.3.3)
+Requirement already satisfied: nvidia-nvjitlink==13.0.88.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (13.0.88)
+Requirement already satisfied: nvidia-cuda-nvrtc==13.0.88.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (13.0.88)
+Requirement already satisfied: nvidia-nvtx==13.0.85.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (13.0.85)
+Requirement already satisfied: cuda-pathfinder~=1.1 in /usr/local/lib/python3.13/dist-packages (from cuda-bindings<14,>=13.0.3->torch->robomimic==0.2.0) (1.8.4)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.13/dist-packages (from sympy>=1.13.3->torch->robomimic==0.2.0) (1.3.0)
+Downloading diffusers-0.35.1-py3-none-any.whl (4.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.1/4.1 MB 28.1 MB/s  0:00:00
+Downloading einops-0.8.1-py3-none-any.whl (64 kB)
+Downloading omegaconf-2.3.0-py3-none-any.whl (79 kB)
+Downloading zarr-2.18.7-py3-none-any.whl (211 kB)
+Downloading numcodecs-0.15.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (8.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.8/8.8 MB 81.0 MB/s  0:00:00
+Downloading dill-0.3.9-py3-none-any.whl (119 kB)
+Downloading asciitree-1.0.0-py3-none-any.whl (5.3 kB)
+Downloading fasteners-0.20-py3-none-any.whl (18 kB)
+Downloading tensorboardx-2.6.5-py3-none-any.whl (87 kB)
+Building wheels for collected packages: robomimic, antlr4-python3-runtime, egl_probe
+  Building wheel for robomimic (pyproject.toml): started
+  Building wheel for robomimic (pyproject.toml): finished with status 'done'
+  Created wheel for robomimic: filename=robomimic-0.2.0-py3-none-any.whl size=223312 sha256=8eea3b36b83278d0ea7d042ac27eadf3787160c0461f905127e40272f456fb01
+  Stored in directory: /root/.cache/pip/wheels/02/43/93/74d4995a2b82c1b19e9f5992c3f3270fadc48e7983492212f8
+  Building wheel for antlr4-python3-runtime (pyproject.toml): started
+  Building wheel for antlr4-python3-runtime (pyproject.toml): finished with status 'done'
+  Created wheel for antlr4-python3-runtime: filename=antlr4_python3_runtime-4.9.3-py3-none-any.whl size=144590 sha256=419c289eeca96809205b9457feed9198afabd4dca71e0d8716aa7aff0168859f
+  Stored in directory: /root/.cache/pip/wheels/d5/b3/74/a35b66048c9de6631cd74cbc9475e6feb3e69a467983446bd8
+  Building wheel for egl_probe (pyproject.toml): started
+  error: subprocess-exited-with-error
+  
+  × Building wheel for egl_probe (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> No available output.
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  Building wheel for egl_probe (pyproject.toml): finished with status 'error'
+  ERROR: Failed building wheel for egl_probe
+Successfully built robomimic antlr4-python3-runtime
+Failed to build egl_probe
+error: failed-wheel-build-for-install
+
+× Failed to build installable wheels for some pyproject.toml based projects
+╰─> egl_probe
+
+---------------------------------------------------------------------------
+RuntimeError                              Traceback (most recent call last)
+/tmp/ipykernel_50/1063660132.py in <cell line: 0>()
+     19                 'dill==0.3.9', 'matplotlib>=3.7,<4']
+     20 (run_root/'requirements.txt').write_text('\n'.join(requirements)+'\n')
+---> 21 command([python, '-m', 'pip', 'install', '-c', constraints, *requirements], env=environment)
+     22 (run_root/'resolved-packages.txt').write_text(command([python, '-m', 'pip', 'freeze'], env=environment))
+     23 code_root = run_root/'runtime-code'
+
+/tmp/ipykernel_50/2804905366.py in command(arguments, env)
+     31     if result.returncode:
+     32         print(result.stdout[-16000:])
+---> 33         raise RuntimeError('Setup failed; retain bootstrap.log. Training has not started.')
+     34     return result.stdout
+     35 probe = command([sys.executable, '-c',
+
+RuntimeError: Setup failed; retain bootstrap.log. Training has not started.
+add Codeadd Markdown

@@ -110,7 +110,8 @@ environment = dict(os.environ, PYTHONPATH=str(bootstrap),
 command([sys.executable, '-m', 'pip', 'install', '--target', bootstrap, 'uv==0.9.18'])
 uv = [sys.executable, '-m', 'uv']
 venv = temporary/'venv'
-command([*uv, 'venv', '--python', sys.executable, '--system-site-packages', '--seed', venv], env=environment)
+if not (venv/'pyvenv.cfg').exists():
+    command([*uv, 'venv', '--python', sys.executable, '--system-site-packages', '--seed', venv], env=environment)
 python = venv/'bin/python'
 constraints = run_root/'host-constraints.txt'
 protected = ['torch', 'torchvision', 'numpy', 'h5py', 'scipy']
@@ -119,6 +120,13 @@ requirements = ['robomimic==0.2.0', 'diffusers==0.35.1', 'einops==0.8.1',
                 'omegaconf==2.3.0', 'zarr==2.18.7', 'numcodecs==0.15.1',
                 'dill==0.3.9', 'matplotlib>=3.7,<4']
 (run_root/'requirements.txt').write_text('\n'.join(requirements)+'\n')
+# egl_probe 1.0.2 uses an old CMake project. Build it explicitly with CMake 3,
+# before robomimic dependency resolution, and expose detailed native-build logs.
+command([python, '-m', 'pip', 'install', 'cmake==3.31.6', 'setuptools==80.9.0', 'wheel==0.45.1'], env=environment)
+cmake_bin = command([python, '-c', 'import cmake; print(cmake.CMAKE_BIN_DIR)'], env=environment).strip()
+environment['PATH'] = cmake_bin+os.pathsep+str(venv/'bin')+os.pathsep+os.environ.get('PATH', '')
+print(command(['cmake', '--version'], env=environment))
+command([python, '-m', 'pip', 'install', '--no-build-isolation', '--verbose', 'egl_probe==1.0.2'], env=environment)
 command([python, '-m', 'pip', 'install', '-c', constraints, *requirements], env=environment)
 (run_root/'resolved-packages.txt').write_text(command([python, '-m', 'pip', 'freeze'], env=environment))
 code_root = run_root/'runtime-code'

@@ -6,6 +6,7 @@ Use [04_train_image_policy.ipynb](../notebooks/04_train_image_policy.ipynb) with
 
 1. Probe the installed CUDA Torch/torchvision pair.
 2. Create an ephemeral uv virtual environment inheriting the host CUDA stack, with exact constraints protecting Torch, torchvision, NumPy, HDF5 and SciPy. Save package-resolution and installation logs.
+   Build egl_probe with explicit CMake 3.31.6/setuptools 80.9.0/wheel 0.45.1 before robomimic installation. The original package can fail with CMake 4. Save verbose native-build output; the actual GPU-host build remains a runtime gate.
 3. Download only required FAIL-Detect source files, configurations and original license from revision `b758e55f7c0c988188f2e4876ffc03ae8a3c30ed`. Verify every file against [the source manifest](../environments/training-upstream-source.json).
 4. Audit both real-data input pipelines and verify complete file digests against preparation records.
 5. Instantiate the full original image encoder and flow U-Net with the task configuration (including down dimensions 512/1024/2048). Use fit-only normalizers, the fixed 160/40 split and streaming image reads.
