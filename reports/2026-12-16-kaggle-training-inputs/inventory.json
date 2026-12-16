@@ -1,0 +1,10 @@
+{
+  "source_zip_sha256": "6c0a9e95e31895c144373c0390e9e71b6b8d785c04666511aef632f24b453523",
+  "files": {
+    "can-normalizer.json": "b0f92063f1be68760a09306f1de7e2d0010f8938c11e7ce010ed6e2a856cc2e3",
+    "implementation-sha256.txt": "7a04faf5ea7b98765391111d4b6eeb0e7279788798c68a5f5583b79f1a3db52a",
+    "square-normalizer.json": "72bfc14b675e49783f281f023e221ae3d7b3c6d4b083a778f0bf1372a5af60cd",
+    "summary.json": "c9d0c41c03bb0ab5c4179a5f6f81d24e2c34202abb4eb3cde9cc99f15b874dac",
+    "training_data-source.py": "cdaf8c675b828ae08f4ce6e236beda69a175cd9414481d139e8a6b491e385569"
+  }
+}

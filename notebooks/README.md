@@ -27,3 +27,9 @@ Retain the saved `sg-recover-environment` output directory, including installati
 ## Verify the model input pipeline
 
 Import [03_training_input_check.ipynb](03_training_input_check.ipynb), attach the same prepared Dataset, and use a private CPU notebook with Internet enabled. Run all cells to check action roundtrips, streaming image windows and fit-only normalization for both tasks. The last cell creates a downloadable small report ZIP. Save the executed notebook version. This cloud audit is pending execution; see [training inputs](../docs/TRAINING_INPUTS.md) for details and limits.
+
+The owner has now supplied the successful cloud output: [verified input audit](../reports/2026-12-16-kaggle-training-inputs/README.md). Original evidence is preserved.
+
+## Train and report in one notebook
+
+Use [04_train_image_policy.ipynb](04_train_image_policy.ipynb) with GPU and Internet enabled, attach the same prepared Dataset, and save/run the complete version. It includes the input audit, full upstream image policy, actual checkpoint-resume pilot, initial training for both tasks, CSV/JSON metrics, visualizations, reports and a small report ZIP. Notebook 03 does not need to be run separately. Large checkpoints stay in saved notebook outputs. Read [training instructions and validation limits](../docs/IMAGE_POLICY_TRAINING.md) before interpreting the results. This new GPU workflow has not yet been executed.

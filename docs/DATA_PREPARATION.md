@@ -48,7 +48,7 @@ The two HDF5 files occupy about 4.61 GB. Split JSON files are written only after
 - Computed SHA-256 is a local reference for subsequent validation, not an independently supplied upstream digest.
 - Recheck existing completed files before reuse; never overwrite an invalid existing final file.
 - Restart an interrupted unverified member. Verified completed task files can be reused in the same retained filesystem.
-- Audit every trajectory's action shape/finite values, observation shapes, absolute-action metadata and positive task-success reward evidence.
+- Audit every trajectory's action shape/finite values, observation shapes, action provenance and positive task-success reward evidence. The original delta-controller flag may remain in an officially converted absolute-action file: the upstream converter replaces actions without rewriting environment metadata. Accept this only with explicit CRC-verified selected official member provenance; retain the warning and original metadata. Otherwise require confirmed absolute-action metadata.
 - Generate disjoint 160/40 whole-trajectory IDs with seed 1103 without modifying HDF5 masks.
 - Report unexpected schemas as `needs_review`; do not silently claim the data is training-ready.
 

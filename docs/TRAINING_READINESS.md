@@ -2,6 +2,8 @@
 
 ## Update: December 16, 2026
 
+The real training-input cloud audit has now passed and is retained in [the input report](../reports/2026-12-16-kaggle-training-inputs/README.md). A [combined GPU training notebook](../notebooks/04_train_image_policy.ipynb) is prepared with the full upstream image policy, actual continuation gate, initial training and exportable metrics/figures. Its GPU execution remains pending. See [workflow and limits](IMAGE_POLICY_TRAINING.md).
+
 The demonstration Dataset has been prepared on Kaggle. The saved environment-check archive was inspected: file digests match preparation records, the 160/40 trajectory splits passed, and both modern simulator tasks passed 100 steps. Evidence is in [the cloud report](../reports/2026-12-16-kaggle-environment-check/README.md).
 
 The streaming inputs and fit-only normalizer are ready for [notebook 03](../notebooks/03_training_input_check.ipynb). Seven new offline tests pass; the real-data input audit and full image-policy GPU integration are pending. No model has been trained. The original December 15 assessment below is historical and does not describe current Dataset availability.

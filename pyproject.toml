@@ -13,6 +13,7 @@ dependencies = ["numpy>=1.23,<3"]
 analysis = ["matplotlib>=3.6", "h5py>=3.7"]
 data = ["h5py>=3.7,<4"]
 training-data = ["h5py>=3.7,<4", "scipy>=1.10,<2"]
+reporting = ["matplotlib>=3.6,<4"]
 
 [project.scripts]
 sg-recover = "sg_recover.cli:main"

@@ -129,25 +129,35 @@ class DemonstrationWindows:
     def fit_normalizer(self):
         """Scan unpadded fit trajectories only, regardless of this view's partition."""
         bounds = {}
+        moments = {}
         with h5py.File(self.path, 'r') as file:
             for demo in self.split['fit']:
                 trajectory = file['data'][demo]
                 arrays = {'action': encode_actions(trajectory['actions'][:])}
                 arrays.update({key: trajectory['obs'][key][:] for key in LOWDIM_SHAPES})
                 for key, value in arrays.items():
+                    value = np.asarray(value, dtype=np.float64)
                     if not np.isfinite(value).all():
                         raise ValueError(f'Nonfinite fit values: {key}')
                     low, high = value.min(0), value.max(0)
                     if key in bounds:
                         low, high = np.minimum(low, bounds[key][0]), np.maximum(high, bounds[key][1])
                     bounds[key] = low, high
+                    count, total, squared = moments.get(key, (0, np.zeros(value.shape[-1]), np.zeros(value.shape[-1])))
+                    moments[key] = (count+len(value), total+value.sum(0), squared+(value*value).sum(0))
         parameters = {key: range_parameters(*bounds[key]) for key in LOWDIM_SHAPES}
         parameters['robot0_eef_quat'] = {'scale': [1.]*4, 'offset': [0.]*4}
         pos = range_parameters(bounds['action'][0][:3], bounds['action'][1][:3])
         parameters['action'] = {'scale': pos['scale']+[1.]*7, 'offset': pos['offset']+[0.]*7}
         for key in RGB_KEYS:
             parameters[key] = {'scale': 2., 'offset': -1.}
-        return {'parameters': parameters, 'fit_trajectories': self.split['fit'],
+        statistics = {}
+        for key, (count, total, squared) in moments.items():
+            mean = total/count
+            statistics[key] = {'min': bounds[key][0].tolist(), 'max': bounds[key][1].tolist(),
+                               'mean': mean.tolist(), 'std': np.sqrt(np.maximum(0, squared/count-mean*mean)).tolist(),
+                               'count': count}
+        return {'parameters': parameters, 'input_statistics': statistics, 'fit_trajectories': self.split['fit'],
                 'split_sha256': hashlib.sha256(self.split_path.read_bytes()).hexdigest(),
                 'fit_only': True, 'padded_steps_included': False}
 
@@ -218,6 +228,9 @@ def audit_training_inputs(dataset, output, *, expected_counts=(160, 40)):
                 source_sha256_record=source['tasks'][task]['sha256'],
                 split_sha256=normalizer['split_sha256'],
                 source_environment=metadata, elapsed_seconds=time.perf_counter()-started)
+            report['tasks'][task]['action_representation_basis'] = 'Selected official image_abs member and upstream absolute-action conversion; metadata alone is not a representation check'
+            if metadata.get('env_kwargs', {}).get('controller_configs', {}).get('control_delta') is True:
+                report['tasks'][task]['metadata_warning'] = 'Original delta-controller metadata retained; no HDF5 metadata is rewritten'
             print(task, 'passed; windows:', len(fit), len(val), 'max rotation error:', error, flush=True)
             save()
         report['status'] = 'passed'

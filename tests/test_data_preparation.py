@@ -165,7 +165,7 @@ class SchemaTests(unittest.TestCase):
             real_audit = data.audit_hdf5
             with patch.object(data, 'urlopen', side_effect=serve(blob)), \
                     patch.object(data.shutil, 'disk_usage', return_value=types.SimpleNamespace(free=10*data.GIB)), \
-                    patch.object(data, 'audit_hdf5', side_effect=lambda p,t: real_audit(p,t,expected_demos=4,fit_count=3)):
+                    patch.object(data, 'audit_hdf5', side_effect=lambda p,t,**kw: real_audit(p,t,expected_demos=4,fit_count=3,**kw)):
                 first = data.prepare_dataset(root/'prepared')
                 second = data.prepare_dataset(root/'prepared')
             self.assertEqual(first['status'], 'prepared')
@@ -173,3 +173,18 @@ class SchemaTests(unittest.TestCase):
             self.assertLess(second['http_payload_bytes_received'], first['http_payload_bytes_received'])
             self.assertTrue(all(item['reused_existing_verified_file'] for item in second['tasks'].values()))
             self.assertEqual(json.loads((root/'prepared/splits/can.json').read_text())['seed'], 1103)
+
+    def test_retained_delta_metadata_requires_explicit_member_provenance(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/'data.hdf5'
+            self.make_file(path)
+            with h5py.File(path, 'r+') as file:
+                metadata = json.loads(file['data'].attrs['env_args'])
+                metadata['env_kwargs']['controller_configs']['control_delta'] = True
+                file['data'].attrs['env_args'] = json.dumps(metadata)
+            before = hashlib.sha256(path.read_bytes()).hexdigest()
+            audit, split = data.audit_hdf5(path, 'can', expected_demos=4, fit_count=3)
+            self.assertFalse(audit['passed']); self.assertIsNone(split)
+            audit, split = data.audit_hdf5(path, 'can', expected_demos=4, fit_count=3, official_absolute_member=True)
+            self.assertTrue(audit['passed']); self.assertTrue(audit['warnings'])
+            self.assertEqual(before, hashlib.sha256(path.read_bytes()).hexdigest())

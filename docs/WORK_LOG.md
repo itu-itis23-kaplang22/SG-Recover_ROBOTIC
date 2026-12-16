@@ -2,6 +2,16 @@
 
 Dates use the Europe/Istanbul project calendar. This log records completed work; planned tasks are identified explicitly. Actual commits, raw outputs and evidence inventories supplement these narratives.
 
+## 2026-12-16 / Combined initial GPU training workflow
+
+Imported the owner's successful five-file real training-input audit. Verified the executed implementation hash, source data identities, normalizer split records and sample membership. Can has 17,470 fit / 4,337 validation windows; Square has 22,974 / 5,780. Rotation roundtrip errors are below 1.7e-7 rad. Preserved raw evidence and its inventory.
+
+Prepared notebook 04 to combine input/hash checks, dependency/source bootstrap, the original full image policy, actual optimizer/checkpoint-resume verification, an initial 1,000-update training stage per task and report export. Added step-by-step metrics, fixed-noise held-out diagnostics, dataset/camera/action figures, PNG/SVG dashboards, CSV/JSON and Markdown/embedded-image HTML reports. Last checkpoints retain continuation state; best checkpoints retain EMA evaluation weights. Source/config/runtime/data/split identities and checkpoint hashes protect continuation. GPU 0 is used; no multi-GPU claim is made.
+
+Added fit-only moment statistics for normalizer metadata. Corrected the preparation audit's legacy metadata assumption: the official converter overwrites actions but retains delta-controller environment metadata. A strict selected-official-member provenance guard and regression test cover this exception without rewriting raw HDF5.
+
+All 44 local tests passed, including schema/provenance, streaming inputs, scheduler continuation and real report/figure export. Notebook/source syntax and local documentation links passed. No local Torch/CUDA runtime was available: the new full-policy training entry point, dependency combination and on-GPU continuation test are prepared but not yet executed. No training, convergence or manipulation success is reported in this entry.
+
 ## 2026-12-16 / Cloud evidence and streaming model inputs
 
 Inspected the supplied 22-file Kaggle environment archive. Both Dataset checks and both 100-step simulator tests passed. Preserved original evidence, source archive digest and per-file hashes in the dated report directory.

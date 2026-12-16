@@ -135,13 +135,14 @@ def extract_member(archive, info, destination, previous_sha256=None):
                 reused_existing_verified_file=reused)
 
 
-def audit_hdf5(path, task, expected_demos=200, fit_count=160, seed=1103):
+def audit_hdf5(path, task, expected_demos=200, fit_count=160, seed=1103,
+               official_absolute_member=False):
     """Audit every trajectory's schema/actions/reward evidence; do not modify HDF5."""
     import h5py
     import numpy as np
     if task not in MEMBERS or not 0 < fit_count < expected_demos:
         raise ValueError('Invalid task or trajectory split')
-    issues, successes = [], 0
+    issues, successes, warnings = [], 0, []
     camera_shapes = {}
     with h5py.File(path, 'r') as file:
         if 'data' not in file:
@@ -164,7 +165,10 @@ def audit_hdf5(path, task, expected_demos=200, fit_count=160, seed=1103):
             issues.append(f'Environment name does not match task {task}')
         controller = (environment or {}).get('env_kwargs', {}).get('controller_configs', {})
         if not isinstance(controller, dict) or controller.get('control_delta') is not False:
-            issues.append('Absolute-action control_delta=false is not confirmed by metadata')
+            if official_absolute_member and isinstance(controller, dict) and controller.get('control_delta') is True:
+                warnings.append('Original delta-controller metadata is retained in the official image_abs member; action semantics use selected-member provenance and upstream conversion code, not this flag')
+            else:
+                issues.append('Absolute-action metadata or official selected-member provenance is required')
         for name in names:
             demo = data[name]
             if 'actions' not in demo or 'obs' not in demo:
@@ -193,7 +197,8 @@ def audit_hdf5(path, task, expected_demos=200, fit_count=160, seed=1103):
         split = dict(task=task, seed=seed, fit=shuffled[:fit_count], validation=shuffled[fit_count:],
                      split_unit='whole_trajectory', original_hdf5_masks_modified=False)
     return dict(passed=passed, demonstrations=len(names), successful_reward_evidence=successes,
-                camera_shapes=camera_shapes, environment=environment, issues=issues,
+                camera_shapes=camera_shapes, environment=environment, issues=issues, warnings=warnings,
+                official_absolute_member=official_absolute_member,
                 legacy_modern_scene_equivalence_verified=False), split
 
 
@@ -242,7 +247,9 @@ def prepare_dataset(output, tasks=('can', 'square'), source_url=ARCHIVE_URL,
                 result['relative_path'] = path.relative_to(output).as_posix()
                 manifest['tasks'][task] = result
                 save()
-                audit, split = audit_hdf5(path, task)
+                audit, split = audit_hdf5(path, task, official_absolute_member=(
+                    source_url == ARCHIVE_URL and info.filename == MEMBERS[task]
+                    and result['zip_crc_verified']))
                 result['schema_audit'] = audit
                 if split is not None:
                     split_path = output/'splits'/f'{task}.json'

@@ -1,0 +1,22 @@
+{
+  "kind": "offline_training_notebook_validation",
+  "python": "3.10.11",
+  "tests_run": 44,
+  "failures": 0,
+  "errors": 0,
+  "notebook_syntax_passed": true,
+  "documentation_links_passed": true,
+  "full_policy_gpu_executed": false,
+  "serialized_gpu_resume_test_executed": false,
+  "files": {
+    "scripts/train_image_policy.py": "37754ea0caa6ec5cd1d9c5534d7e0636061c636d4f60a94ff65ee81928906a35",
+    "scripts/build_training_notebook.py": "06558c378a9cf5b22fad120f098f3f5f3916d8efae4f05d44242291111febc84",
+    "src/sg_recover/training_data.py": "ec319941869c9c0d731b8322a0e8d20f8b24e2746ec5cf1273db342f6c8cbf75",
+    "src/sg_recover/training_records.py": "ca65592f674d1e6277bdd2395041ae910f1b4dc5e163bcb2f5fa9bf957c52d37",
+    "src/sg_recover/data.py": "ee6021f9f011d16fefd55c4cc5cc5a4c1595cdcc8316b247f50c9ab47c4e5a0f",
+    "notebooks/01_prepare_dataset.ipynb": "8cdbfd9f66428546ce8818a5c8b3c6d0126621e5eb746ca5bfcc686987db2bf1",
+    "notebooks/03_training_input_check.ipynb": "016ed9e2b75242d528e582559848a6431650c9eebd6c1e1430a2b4b420497bde",
+    "notebooks/04_train_image_policy.ipynb": "ee2c84daf7f5d1a5e334518ae702956fe45bee6d24958be7043688bd567b4284",
+    "environments/training-upstream-source.json": "c5f643f0a46e255506c171219e33624ff2e992ab645d4f6021447f5ffb916d6a"
+  }
+}
