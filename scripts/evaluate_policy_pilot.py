@@ -50,6 +50,10 @@ def load_policy(source, task, checkpoint):
 
 def make_environment(metadata, max_steps):
     import robosuite as suite
+    import robosuite.macros as macros
+    # Pin the raw renderer convention; ObservationHistory performs exactly
+    # one OpenGL -> stored-dataset OpenCV row conversion before inference.
+    macros.IMAGE_CONVENTION = 'opengl'
     from robosuite.controllers import load_composite_controller_config
     controller = controller_configuration(metadata, load_composite_controller_config(controller='BASIC'))
     original = metadata['env_kwargs']
@@ -88,7 +92,10 @@ def main():
         'robomimic', 'diffusers', 'robosuite', 'mujoco', 'numba', 'imageio', 'imageio-ffmpeg')}
     write_json(output/'runtime.json', dict(packages=runtime, gpu=torch.cuda.get_device_name(0),
         source_manifest_sha256=file_sha256(Path(args.source_root)/'source-manifest.json'),
-        runner_sha256=file_sha256(__file__), legacy_scene_equivalence_verified=False))
+        runner_sha256=file_sha256(__file__),
+        observation_adapter_sha256=file_sha256(Path(__file__).parent/'sg_recover/policy_pilot.py'),
+        raw_image_convention='opengl', policy_image_convention='opencv',
+        legacy_scene_equivalence_verified=False))
     write_json(output/'config.json', config)
     episodes = []; summary = dict(kind='closed_loop_policy_pilot', status='running', episodes=episodes,
         recovery_enabled=False, main_benchmark=False, tasks=tasks, planned_episodes=len(tasks)*len(config['seeds']))
@@ -121,7 +128,7 @@ def main():
                 expected = {'can':'PickPlaceCan', 'square':'NutAssemblySquare'}[task]
                 if metadata['env_name'] != expected: raise ValueError('Source environment/task mismatch')
                 demo = json.loads((Path(args.dataset)/'splits'/f'{task}.json').read_text())['fit'][0]
-                reference = np.concatenate([np.flipud(file['data'][demo]['obs'][key][0]) for key in
+                reference = np.concatenate([file['data'][demo]['obs'][key][0] for key in
                     ('agentview_image', 'robot0_eye_in_hand_image')], axis=1)
             Image.fromarray(reference).save(output/f'{task}-training-camera-reference.png')
             for episode_index, seed in enumerate(config['seeds']):
@@ -138,7 +145,8 @@ def main():
                     if environment.action_dim != 7: raise ValueError('Expected 7D absolute controller')
                     write_json(directory/'environment.json', dict(source_metadata=metadata, modern_configuration=environment_config,
                         legacy_scene_equivalence_verified=False, policy_quaternion='robot0_eef_quat (legacy body)',
-                        controller_pose='grip site; absolute world xyz/axis-angle', image_vertical_flip_for_inference=False))
+                        controller_pose='grip site; absolute world xyz/axis-angle', image_vertical_flip_for_inference=True,
+                        raw_image_convention='opengl', policy_image_convention='opencv'))
                     if episode_index == 0:
                         import imageio.v2 as imageio
                         writer = imageio.get_writer(str(directory/'rollout.mp4'), fps=20, codec='libx264', macro_block_size=1)

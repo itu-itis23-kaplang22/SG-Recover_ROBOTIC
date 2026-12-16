@@ -1,5 +1,9 @@
 # Kaggle notebooks
 
+## Check corrected camera orientation next
+
+The Square follow-up completed 0/3, and source/video inspection identified a vertical-row convention defect in the live interface. Use [06_camera_alignment_pilot.ipynb](06_camera_alignment_pilot.ipynb) for one matched seed per task with corrected RGB rows and unchanged model weights. Attach the same Dataset and completed SG-04 training output; select GPU/Internet and Save & Run All once. It produces `sg-recover-camera-alignment-report.zip` before previews. No retraining is performed. The corrected GPU effect is not yet measured; see [the diagnosis](../reports/2026-12-16-square-policy-pilot/README.md).
+
 ## Execute saved policies in simulation
 
 The first saved pilot completed Can 0/3, then stopped in report/display code before Square. Its [confirmed log record](../reports/2026-12-16-policy-pilot-confirmed-log/README.md) is preserved. The corrected template archives before preview and guards MP4 display. Use [05_square_only_pilot.ipynb](05_square_only_pilot.ipynb) for the three remaining Square trials; it does not repeat Can or retrain the models. Attach the same Dataset and completed training output, and start only one saved GPU run. This corrected follow-up remains unexecuted.

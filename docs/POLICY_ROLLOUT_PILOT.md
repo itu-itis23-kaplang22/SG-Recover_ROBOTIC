@@ -10,11 +10,11 @@ Use Save Version / Save & Run All once. Avoid launching a duplicate interactive 
 
 ## Gates and model interface
 
-The runtime inherits the host CUDA Torch/torchvision stack, protects core package versions and reuses the CMake 3 egl_probe workaround. It adds robosuite 1.5.1, MuJoCo 3.3.7, Numba 0.61.2 and video dependencies. MuJoCo 3.3.7 publishes a [Python 3.13 Linux wheel](https://pypi.org/project/mujoco/3.3.7/), but the complete combined GPU/NumPy/simulator environment remains unexecuted here. First run a separate 20-step pose hold for each task, with camera/controller/state checks, before loading the real policies.
+The runtime inherits the host CUDA Torch/torchvision stack, protects core package versions and reuses the CMake 3 egl_probe workaround. It adds robosuite 1.5.1, MuJoCo 3.3.7, Numba 0.61.2 and video dependencies. MuJoCo 3.3.7 publishes a [Python 3.13 Linux wheel](https://pypi.org/project/mujoco/3.3.7/). The archived pilot executed this combined runtime; the corrected image adapter still needs a live check. Each run first performs a separate 20-step pose hold per task, with camera/controller/state checks, before loading the real policies.
 
 Verify checkpoint sizes and full SHA-256 against training records, Dataset file/split identities and the original source manifest. Copy only verified source files and their original license into the small output directory. Load the best EMA tensor state, move the complete policy including rebuilt normalizers to CUDA after loading, and assert parameter/buffer placement.
 
-The first live observation is repeated to initialize the two-frame history. Thereafter history follows every physical step, so each replan receives the latest two observations. Stored-image preprocessing is preserved: uint8 HWC becomes float32 CHW /255, with no display flip for inference. The legacy body quaternion remains a policy observation. The modern OSC controller uses absolute world xyz/axis-angle at the grip site, with compatible gains copied from source metadata. Conversion uses the first two rotation-matrix rows and executes `[1:9]` of the full unnormalized 16-step prediction. No added clipping, scripted grasp or hidden recovery changes the baseline.
+The first live observation is repeated to initialize the two-frame history. Thereafter history follows every physical step, so each replan receives the latest two observations. Raw simulator RGB is explicitly OpenGL-oriented: reverse its rows once to match the stored robomimic OpenCV-oriented images, then convert uint8 HWC to float32 CHW /255. Stored HDF5 images need no row conversion. An already-OpenCV input must not be flipped again. The legacy body quaternion remains a policy observation. The modern OSC controller uses absolute world xyz/axis-angle at the grip site, with compatible gains copied from source metadata. Conversion uses the first two rotation-matrix rows and executes `[1:9]` of the full unnormalized 16-step prediction. No added clipping, scripted grasp or hidden recovery changes the baseline.
 
 ## Pilot and records
 
@@ -31,6 +31,8 @@ Default seeds are 21001, 21002 and 21003 for each task. Every episode has at mos
 `completed_pilot` means all planned episodes executed. Zero successes can be a valid completed diagnostic run. Errors/incomplete episodes are not silently counted as normal task failures. The denominator and coverage must be inspected before interpreting a partial run.
 
 ## Interpretation and remaining work
+
+The completed Square report records 0/3, but source/video comparison then identified a concrete image-row mismatch in the original deployed interface. The adapter correction is documented in [the Square diagnosis](../reports/2026-12-16-square-policy-pilot/README.md). Notebook 06 performs a one-seed-per-task corrected-input check with the same weights. The old and corrected interfaces must be reported separately; correct-input policy quality remains unmeasured until that run.
 
 The later saved-version log confirms the negative-yerr plotting error and a separate Video preview TypeError, with Can 0/3 budget-complete trials and no Square execution. The ZIP cell originally came after preview and was never reached. Templates now archive before display, use guarded base64 HTML video preview, and provide a Square-only task selection. See [confirmed evidence](../reports/2026-12-16-policy-pilot-confirmed-log/README.md). These fixes do not alter the recorded Can outcomes or model weights.
 

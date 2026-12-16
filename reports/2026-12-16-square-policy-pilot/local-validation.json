@@ -1,0 +1,15 @@
+{
+  "kind": "local_camera_alignment_correction",
+  "tests_run": 55,
+  "failures": 0,
+  "errors": 0,
+  "source_convention_verified": true,
+  "raw_and_corrected_rows_unit_test_passed": true,
+  "corrected_gpu_pilot_executed": false,
+  "files": {
+    "src/sg_recover/policy_pilot.py": "b72048ead6505e21db750653292f07407cc2640de223da49dfdd5f878b22d7ec",
+    "scripts/evaluate_policy_pilot.py": "28e6451e493904fba82674472d23fdd0bd0e9f63c650bdb06a4d77004438aea3",
+    "notebooks/06_camera_alignment_pilot.ipynb": "59ee9a752c6ae8976096ee31ea71517a0bda100e4356683a99ef321d003c4e83",
+    "tests/test_policy_pilot.py": "4fa91176c3efa74af639ff581fb8a0ddbfedd19ba02363b586aa9142bde98035"
+  }
+}

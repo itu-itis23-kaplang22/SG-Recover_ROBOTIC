@@ -8,7 +8,7 @@ import unittest
 class PilotNotebookFlowTests(unittest.TestCase):
     def notebooks(self):
         root=Path(__file__).resolve().parents[1]/'notebooks'
-        for name in ('05_policy_rollout_pilot.ipynb','05_square_only_pilot.ipynb'):
+        for name in ('05_policy_rollout_pilot.ipynb','05_square_only_pilot.ipynb','06_camera_alignment_pilot.ipynb'):
             yield name,json.loads((root/name).read_text(encoding='utf-8'))
 
     def test_archive_exists_before_optional_video_preview(self):
@@ -30,4 +30,4 @@ class PilotNotebookFlowTests(unittest.TestCase):
                         config={kw.arg:ast.literal_eval(kw.value) for kw in node.value.keywords}
             expected=['square'] if 'square_only' in name else ['can','square']
             self.assertEqual(config['tasks'],expected,name)
-            self.assertEqual(config['seeds'],[21001,21002,21003])
+            self.assertEqual(config['seeds'],[21001] if 'camera_alignment' in name else [21001,21002,21003])

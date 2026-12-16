@@ -2,6 +2,8 @@
 
 ## Latest verified progress
 
+The completed Square pilot is archived in `reports/2026-12-16-square-policy-pilot`: three 400-step trials, 0/3 success, with full records and video. Source inspection and image comparison identified a concrete live-input defect: raw OpenGL rows were not reversed like robomimic's stored dataset observations. The adapter now performs one explicit row conversion, with a no-double-flip regression, and notebook 06 prepares one corrected trial per task. Actual corrected-policy performance is unmeasured. Earlier 0/3 results characterize the old misoriented interface, not necessarily the trained policy with correct inputs.
+
 The saved Version #1 log now confirms Can 0/3 over three 400-step trials, followed by a report-plotting exception and an IPython Video preview exception. Square never started, and the original later ZIP cell never executed. These are report/display defects, not a model-training interruption. Evidence is retained in `reports/2026-12-16-policy-pilot-confirmed-log`. Corrected notebooks archive before preview, guard video display and provide a Square-only follow-up to avoid repeating completed Can trials. Actual video/per-step artifact recovery and the corrected Square GPU pilot remain pending.
 
 The supplied partial SG-05 notebook shows both modern combined-runtime pose holds passed and two Can episodes completed without success; a third is logged only to step 120. No terminal pilot error or Square results are present. Evidence is in `reports/2026-12-16-policy-pilot-partial-notebook`. An independently reproduced 0/3 Wilson-roundoff plotting defect is fixed, with all 52 local tests passing. This does not establish the actual saved-version failure cause; final cloud logs and artifact recovery remain pending.

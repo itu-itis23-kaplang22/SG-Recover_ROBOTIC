@@ -9,7 +9,10 @@ from sg_recover.training_data import RGB_KEYS, LOWDIM_SHAPES, executed_chunk
 
 
 class ObservationHistory:
-    def __init__(self):
+    def __init__(self, raw_image_convention='opengl'):
+        if raw_image_convention not in ('opengl', 'opencv'):
+            raise ValueError('Declare the raw renderer image convention')
+        self.raw_image_convention = raw_image_convention
         self.frames = deque(maxlen=2)
 
     def append(self, observation):
@@ -18,6 +21,10 @@ class ObservationHistory:
             value = np.asarray(observation[key])
             if value.dtype != np.uint8 or value.shape != (84, 84, 3):
                 raise ValueError(f'Unexpected camera representation: {key}')
+            # Robomimic EnvRobosuite.get_observation flips raw OpenGL rows
+            # even when postprocess_visual_obs=False while saving datasets.
+            if self.raw_image_convention == 'opengl':
+                value = value[::-1].copy()
             result[key] = np.moveaxis(value, -1, 0).astype(np.float32)/255.
         for key, shape in LOWDIM_SHAPES.items():
             value = np.asarray(observation[key], dtype=np.float32)
@@ -74,7 +81,8 @@ def controller_configuration(source_metadata, composite):
     return config
 
 
-def run_policy_episode(environment, predict, *, max_steps=400, on_frame=None, on_step=None, on_plan=None):
+def run_policy_episode(environment, predict, *, max_steps=400, on_frame=None, on_step=None, on_plan=None,
+                       raw_image_convention='opengl'):
     """Eight actions per replan; every physical observation updates history.
 
     predict returns the complete UNNORMALIZED (16,10) sequence. No recovery,
@@ -82,7 +90,7 @@ def run_policy_episode(environment, predict, *, max_steps=400, on_frame=None, on
     """
     if max_steps < 1:
         raise ValueError('Control-step budget must be positive')
-    history = ObservationHistory()
+    history = ObservationHistory(raw_image_convention=raw_image_convention)
     initial = environment.reset()
     history.append(initial)
     if on_frame: on_frame(initial, 0)

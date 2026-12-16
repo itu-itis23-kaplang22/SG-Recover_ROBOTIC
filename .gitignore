@@ -10,6 +10,7 @@ data/
 checkpoints/
 runs/
 *.mp4
+!reports/**/*.mp4
 .env
 .env.*
 !.env.example

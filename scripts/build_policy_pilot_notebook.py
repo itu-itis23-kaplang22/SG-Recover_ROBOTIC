@@ -117,7 +117,7 @@ cell('markdown', '''## Controller/rendering preflight and frozen-policy episodes
 
 The first subprocess checks 20 absolute-pose hold steps in each task without a learned policy. This tests the combined runtime's cameras, controller and rendering; it is recorded separately from policy success. If it passes, actual best checkpoint digests, source/data/split identities and model placement are checked before six closed-loop policy episodes.
 
-Both observation frames are refreshed from the physical stream. Initial history repeats the reset observation. Images follow the training convention; body-frame quaternion observations are retained, while the controller acts on the grip site in absolute world coordinates. Predicted actions are not silently clipped or replaced with a scripted grasp. The source metadata and modern controller settings are recorded. An error stops the pilot instead of silently fabricating failure counts.''')
+Both observation frames are refreshed from the physical stream. Initial history repeats the reset observation. Raw renderer images are explicitly OpenGL-oriented; the observation adapter flips their rows once to match stored robomimic OpenCV-oriented RGB before CHW conversion. HDF5 images are already oriented and are not flipped. Body-frame quaternion observations are retained, while the controller acts on the grip site in absolute world coordinates. Predicted actions are not silently clipped or replaced with a scripted grasp. Source metadata, image conventions and modern controller settings are recorded. An error stops the pilot instead of silently fabricating failure counts.''')
 cell('code', r'''
 def live_process(arguments, log_name):
     with (run_root/log_name).open('w') as file:
@@ -198,3 +198,25 @@ for item in square['cells']:
         item['source'] = item['source'].replace('before six closed-loop policy episodes', 'before the selected closed-loop policy episodes').replace(
             'all six planned episodes', 'all selected planned episodes')
 (root/'notebooks/05_square_only_pilot.ipynb').write_text(json.dumps(square, indent=1)+'\n', encoding='utf-8')
+
+alignment = json.loads(json.dumps(notebook))
+alignment['cells'][0]['source'] = '''# SG-Recover: Camera-alignment correction pilot
+
+Use a private GPU notebook with Internet enabled. Attach the same prepared Dataset and completed SG-04 training output containing both actual best.pt files. Start Save Version / Save & Run All once; do not launch a duplicate interactive run.
+
+The earlier deployment fed raw OpenGL camera rows to a policy trained on already row-flipped robomimic images. This adapter now performs exactly one raw OpenGL -> stored OpenCV row conversion, while keeping model weights, normalization, action representation, inference step count and control budget unchanged. The renderer convention is explicitly pinned and recorded.
+
+This short comparison runs **one episode per task, seed 21001, max 400 control steps**. It does not retrain or fit recovery scores. Compare against the same seed's recorded old-interface outcome. One trial per task is an interface diagnostic, not a reliable estimate or proof that the orientation defect caused all failures. Other legacy/modern scene differences remain unresolved.
+
+Inspect initial/source camera frames, final states, actions and videos. The report ZIP is created before optional preview. No model weights are copied to the output.
+'''
+for item in alignment['cells']:
+    if item['cell_type']=='code':
+        item['source'] = item['source'].replace('seeds=[21001, 21002, 21003]', 'seeds=[21001]')
+        item['source'] = item['source'].replace("working/'sg-recover-policy-pilot'", "working/'sg-recover-camera-alignment'")
+        item['source'] = item['source'].replace("working/'sg-recover-policy-pilot-report.zip'", "working/'sg-recover-camera-alignment-report.zip'")
+    else:
+        item['source'] = item['source'].replace('before six closed-loop policy episodes', 'before two closed-loop policy episodes').replace(
+            'Three seeds per task are too few', 'One seed per task is too little').replace(
+            'all six planned episodes', 'both planned episodes')
+(root/'notebooks/06_camera_alignment_pilot.ipynb').write_text(json.dumps(alignment, indent=1)+'\n', encoding='utf-8')

@@ -1,0 +1,12 @@
+{
+  "tasks": [
+    "square"
+  ],
+  "seeds": [
+    21001,
+    21002,
+    21003
+  ],
+  "max_steps": 400,
+  "mixed_precision": true
+}

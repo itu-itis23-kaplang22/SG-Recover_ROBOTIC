@@ -2,6 +2,12 @@
 
 Dates use the Europe/Istanbul project calendar. This log records completed work; planned tasks are identified explicitly. Actual commits, raw outputs and evidence inventories supplement these narratives.
 
+## 2026-12-16 / Square pilot complete and RGB row convention corrected
+
+Imported the completed 91-file Square report: three 400-step trials, 50 plans each, no success. Verified source identities and the recorded loaded model hash; inspected the silent 20.05-second video and reference/live images. CUDA inference and Mesa llvmpipe rendering are distinct workloads.
+
+Found an image-convention defect from both original source and scene evidence: robomimic reverses RGB rows before dataset storage, while the raw modern simulator observations had been passed to the policy without that reversal. Corrected the live adapter once, pinned the raw renderer convention, preserved dataset/model weights and removed an incorrect HDF5 display flip. The actual policy inputs, not just previews, now match the intended row convention. Added a regression for row markers and already-oriented inputs. Prepared a one-seed-per-task alignment pilot to measure the effect; no corrected GPU episode was launched locally.
+
 ## 2026-12-16 / Saved-version logs confirm report and preview failures
 
 Read the supplied batch-version log for run `20261216T182402579445Z`. It establishes Can 0/3 at 400 steps per trial, the negative-yerr report error and a subsequent Video filename-only TypeError that stopped Papermill before ZIP creation. This is a different run from the partial interactive export; duplicate seeds are not extra independent observations. Reconstructed only the console-supported outcome/progress records and preserved the original log.

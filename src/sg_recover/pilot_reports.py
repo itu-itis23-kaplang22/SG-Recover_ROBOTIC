@@ -34,7 +34,7 @@ def write_reports(output, episodes, planned):
     for row in task_rows:
         lines.append(f"| {row['task']} | {row['successes']} / {row['completed_episodes']} | {row['planned_episodes']} | {row['wilson_95_low']:.3f}–{row['wilson_95_high']:.3f} |")
     lines += ['', 'Errors are recorded separately and are not silently counted as completed episodes. A partial run cannot support the planned success estimate.',
-        'Only three seeds per task are used by default. The intervals are broad and scene equivalence to the legacy source is unverified.',
+        f'This run plans {planned} seed(s) per task. The intervals are broad and scene equivalence to the legacy source is unverified.',
         'Training data images, live frames and per-step records are retained for interface diagnosis. Policy weights are frozen.', '',
         'See summary.json, runtime.json, verified-artifacts.json, controller/renderer records, per-step JSONL, plans.json and episode videos.', '']
     if task_rows: lines.append('![Pilot dashboard](pilot-dashboard.png)')

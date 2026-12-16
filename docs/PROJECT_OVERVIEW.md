@@ -18,8 +18,8 @@ An alarm or a low score does not guarantee failure/safety. The research question
 - Both modern simulator tasks passed camera/physics pose-hold checks.
 - The recovery/ranking/calibration core has offline behavioral tests, but is not yet validated with the real trained policy end to end.
 - The full 278M-parameter policy runs on Tesla T4. The latest report confirms completion of the initial 1,000-step stage for both tasks, with exact serialized continuation tests passing.
-- Can's displayed held-out flow MSE improved to approximately 0.1214 on eight fixed windows. No closed-loop task-success rate has been measured.
-- Executed notebook outputs and the latest complete report directory are archived. Actual trained checkpoint bytes still require preservation/verification in saved cloud outputs.
+- Can's displayed held-out flow MSE improved to approximately 0.1214 on eight fixed windows. The old deployed interface achieved 0/3 for each task, but video/source review found that live RGB rows were inverted relative to stored training images. Correct-input baseline capability remains unmeasured; notebook 06 tests the fix with one matched seed per task before expanding training.
+- Executed notebook outputs and complete report/video evidence are archived. Pilots loaded checkpoints from saved cloud outputs and recorded hash checks; actual weight bytes remain external to Git.
 
 ## Progress estimate
 

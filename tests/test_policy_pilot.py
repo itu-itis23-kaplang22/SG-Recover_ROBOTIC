@@ -28,6 +28,19 @@ class Environment:
 
 
 class PolicyPilotTests(unittest.TestCase):
+    def test_opengl_rows_match_robomimic_stored_images_exactly_once(self):
+        obs=observation(0)
+        obs['agentview_image'][0,:,:]=255
+        history=ObservationHistory('opengl');history.append(obs)
+        value=history.batch()['agentview_image'][0,0]
+        self.assertEqual(float(value[:,0,:].max()),0.)
+        self.assertEqual(float(value[:,-1,:].min()),1.)
+        expected=np.moveaxis(obs['agentview_image'][::-1],-1,0).astype(np.float32)/255
+        np.testing.assert_array_equal(value,expected)
+        cvobs=observation(0);cvobs['agentview_image']=obs['agentview_image'][::-1].copy()
+        cvhistory=ObservationHistory('opencv');cvhistory.append(cvobs)
+        np.testing.assert_array_equal(cvhistory.batch()['agentview_image'],history.batch()['agentview_image'])
+
     def test_history_repeats_initial_and_uses_two_latest_observations(self):
         history=ObservationHistory(); history.append(observation(0))
         batch=history.batch()
