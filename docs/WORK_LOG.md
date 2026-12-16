@@ -2,6 +2,14 @@
 
 Dates use the Europe/Istanbul project calendar. This log records completed work; planned tasks are identified explicitly. Actual commits, raw outputs and evidence inventories supplement these narratives.
 
+## 2026-12-16 / Cloud evidence and streaming model inputs
+
+Inspected the supplied 22-file Kaggle environment archive. Both Dataset checks and both 100-step simulator tests passed. Preserved original evidence, source archive digest and per-file hashes in the dated report directory.
+
+Implemented direct HDF5 window reads with endpoint padding, two camera observations, 7D/10D absolute-action conversion and the upstream-aligned execution slice. Fit normalizers use only training trajectories; validation never contributes statistics. Added seven tests covering rotations including pi, row ordering, execution alignment, padding/image order, leakage, invalid rotations/splits, complete fixture audits and saved failures.
+
+Notebook 03 embeds the implementation, audits both real tasks on CPU and creates a downloadable report ZIP. Local checks are complete; real-data execution is pending. Full encoder/flow-network GPU training and checkpoint resume remain pending. No trained-policy result is claimed.
+
 ## 2026-12-15 / 01 - From proposal to a working core
 
 **Starting state:** the desktop project contained a proposal PDF and a LaTeX ZIP, without implementation code or trained models.

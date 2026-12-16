@@ -1,4 +1,12 @@
-# Project status - December 15, 2026
+# Project status - December 16, 2026
+
+## Latest verified progress
+
+The saved Kaggle environment-check archive was inspected and imported into `reports/2026-12-16-kaggle-environment-check`. Both mounted Dataset checks passed, with 160 fit / 40 validation trajectories per task; both modern simulator tasks passed 100 pose-hold steps. Original evidence and its SHA-256 inventory are preserved.
+
+Streaming training inputs, 7D/10D action conversion, padded windows, execution alignment and fit-only normalizers are implemented. Seven new tests exercise these rules, including an end-to-end fixture audit and recorded failure. Notebook 03 packages the real-data audit for CPU execution; that cloud run is pending. Policy GPU training, legacy scene equivalence, calibration and manipulation benchmarks remain pending.
+
+The dated sections below retain earlier milestones; this record supersedes earlier pending-cloud statements.
 
 ## Completed
 

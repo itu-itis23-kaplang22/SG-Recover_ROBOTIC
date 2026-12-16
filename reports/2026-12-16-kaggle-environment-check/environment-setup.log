@@ -1,0 +1,17 @@
+Collecting uv==0.9.18
+  Downloading uv-0.9.18-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+Downloading uv-0.9.18-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (22.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 22.2/22.2 MB 35.8 MB/s  0:00:00
+Installing collected packages: uv
+Successfully installed uv-0.9.18
+
+Installed Python 3.12.3 in 2.58s
+ + cpython-3.12.3-linux-x86_64-gnu (python3.12)
+warning: `/root/.local/bin` is not on your PATH. To use installed Python executables, run `export PATH="/root/.local/bin:$PATH"` or `uv python update-shell`.
+
+warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?
+Using CPython 3.12.3
+Creating virtual environment with seed packages at: sg-recover-simulator-py312-20261216T100455246738Z
+ + pip==26.3.1
+Activate with: source sg-recover-simulator-py312-20261216T100455246738Z/bin/activate
+

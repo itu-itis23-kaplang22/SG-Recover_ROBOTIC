@@ -1,0 +1,27 @@
+{
+  "source_zip_sha256": "bfcb573134f46982c405db38a8cee57a57ffe0e220e418e217a8ae11337fde2c",
+  "files": {
+    "dataset-check.json": "85e6dda46e9fc5815761b1f2abdcbedfb9f1c354712d4e82027e5ee4d37e3f08",
+    "environment-setup.log": "f59e75deea731b0ec25ce8ee447b89c70285fd10e14d3b644b91c9daa67be04c",
+    "installation.log": "62c957b9c4657ef1b95cd1d3464cf18c8caec3311c8effb4884010edf0939a30",
+    "requirements.txt": "e6309ce997011cedcdeaec48e5ee314b3c699268e5977f39ba7b6b87194cc7b9",
+    "resolved-packages.txt": "adee1e95ebf02a128750ede0d53b48cde28480edf444bf1194dca6ab55232763",
+    "simulator-python.txt": "2b9932968d5e66b9a0c0e13f2b68503c37039acb46ef6f7bbf74b5be9a775baa",
+    "simulator.log": "ffb08259be547c5bcd8a964e43a36f5f0f0d1a3389e0c3bd3a02623143aee434",
+    "summary.json": "e88d609ce82ad45d64b860849c4b021d4c84887bfbdd6bc6053ec1baba581a91",
+    "scripts/simulator_smoke.py": "e15da293afd5cde4f33681fc105192e43240036a90d7fb79eb644b1b26cf68ff",
+    "simulator/can-agentview-step-001.png": "cb9aff11d8a2af66209fe780c882bd32ad8ff5d14b1e79422976c799ac4cb5de",
+    "simulator/can-agentview-step-100.png": "302daef3eae2537fbb14e1b2adb400eac322f58fedd673ecee4a8e56a2d0ec69",
+    "simulator/can-robot0_eye_in_hand-step-001.png": "ba5587feea27c194c7da3e51765f0882a9e7368f8cf7f6b4cb89c5a343e91bef",
+    "simulator/can-robot0_eye_in_hand-step-100.png": "9ae01df114f281be1a66c3023d9332f8407d0c3c0be19dc740c8543502eb2b39",
+    "simulator/can-steps.json": "cbc5e52c6748e155b5fade0fbd6ecce2e7bf86d70d13bdea64b725c074186c7b",
+    "simulator/manifest.json": "20175efafcbd3664be131fea2d092316c13ca2e2b190befcbbce9860451f6bde",
+    "simulator/report.md": "ea46a9185d4dfbe582df9658ae04d995c4e82613a804d0bfe3cfe5c97a0d4fab",
+    "simulator/simulator_smoke-source.py": "e15da293afd5cde4f33681fc105192e43240036a90d7fb79eb644b1b26cf68ff",
+    "simulator/square-agentview-step-001.png": "128c4b5561a5f2607db25cbed9be59db64173acce991588dc9a4d3c2e472029a",
+    "simulator/square-agentview-step-100.png": "615257f13dbcefb7c7e0a6edc22b66078950773de42a2c092db16ccc8e48265c",
+    "simulator/square-robot0_eye_in_hand-step-001.png": "9c419ac9480fa4151590dbeb396cfa03bc1ad620a897ec431b1e2f3e19e59add",
+    "simulator/square-robot0_eye_in_hand-step-100.png": "806e36e65364c3b10d1dff6877fb5cabf988d2eddb0f7ad8b956633f56a4e990",
+    "simulator/square-steps.json": "0b2fb0a91aec4eb45b7e3b772ad9ec33fdc2c20cf678e3bf791ee1579611fa16"
+  }
+}

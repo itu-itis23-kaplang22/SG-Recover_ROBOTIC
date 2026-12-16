@@ -16,4 +16,14 @@ See [the full Kaggle plan](../docs/KAGGLE_PLAN.md) and [training readiness](../d
 
 Import [01_prepare_dataset.ipynb](01_prepare_dataset.ipynb) into a private CPU notebook with Internet enabled. Use Save Version > Save & Run All, then create a private Dataset from the saved `sg-recover-dataset` output directory. It downloads only the two required PH absolute-action files, validates integrity/schema, and writes trajectory split lists. See [data preparation](../docs/DATA_PREPARATION.md).
 
-The second notebook is self-contained and can run without an attached input Dataset. It performs no model training or GPU work. Full Kaggle execution is still pending.
+The second notebook is self-contained and can run without an attached input Dataset. It performs no model training or GPU work. The user completed preparation and supplied the subsequent environment-check archive; its integrity and split-check outputs have been inspected.
+
+## Check the mounted Dataset and simulator
+
+Import [02_environment_check.ipynb](02_environment_check.ipynb) into a private CPU notebook with Internet enabled and attach exactly one version of the prepared demonstration Dataset. Use Save Version > Save & Run All. The notebook verifies both complete SHA-256 digests and disjoint 160/40 trajectory splits, installs an isolated simulator environment, and runs 100 pose-hold steps per task with both cameras.
+
+Retain the saved `sg-recover-environment` output directory, including installation logs, resolved packages, camera images and `summary.json`. The supplied cloud run passed and is retained in [the environment report](../reports/2026-12-16-kaggle-environment-check/README.md). A passing check validates this modern simulator setup only. Legacy compatibility and a short GPU training/resume pilot remain prerequisites for full training.
+
+## Verify the model input pipeline
+
+Import [03_training_input_check.ipynb](03_training_input_check.ipynb), attach the same prepared Dataset, and use a private CPU notebook with Internet enabled. Run all cells to check action roundtrips, streaming image windows and fit-only normalization for both tasks. The last cell creates a downloadable small report ZIP. Save the executed notebook version. This cloud audit is pending execution; see [training inputs](../docs/TRAINING_INPUTS.md) for details and limits.

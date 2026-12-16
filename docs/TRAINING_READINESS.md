@@ -1,4 +1,10 @@
-# Progress and training readiness - December 15, 2026
+# Progress and training readiness
+
+## Update: December 16, 2026
+
+The demonstration Dataset has been prepared on Kaggle. The saved environment-check archive was inspected: file digests match preparation records, the 160/40 trajectory splits passed, and both modern simulator tasks passed 100 steps. Evidence is in [the cloud report](../reports/2026-12-16-kaggle-environment-check/README.md).
+
+The streaming inputs and fit-only normalizer are ready for [notebook 03](../notebooks/03_training_input_check.ipynb). Seven new offline tests pass; the real-data input audit and full image-policy GPU integration are pending. No model has been trained. The original December 15 assessment below is historical and does not describe current Dataset availability.
 
 ## Overall progress
 

@@ -1,0 +1,16 @@
+{
+  "kind": "offline_training_input_validation",
+  "tests_run": 40,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "python": "3.10.11",
+  "real_data_audit_executed": false,
+  "gpu_training_executed": false,
+  "files": {
+    "src/sg_recover/training_data.py": "cdaf8c675b828ae08f4ce6e236beda69a175cd9414481d139e8a6b491e385569",
+    "tests/test_training_data.py": "7a0dd7da1c1e0a360ef46270e3fdb2b2ddaeca5fc775dae239e298f6032a1ed6",
+    "scripts/build_training_input_notebook.py": "47a3efe7abbd0395ef44efc7c166accf73026145d2bf831530c017147eb19727",
+    "notebooks/03_training_input_check.ipynb": "20157f58fc6f52a14eccb64dc4b91397f3bfbfb8ffc76f5aecaedbd43af084e6"
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "kind": "real_simulator_setup_check",
+  "benchmark_results": false,
+  "description": "Absolute-pose hold, real physics and two cameras; no trained policy.",
+  "recorded_at": "2026-12-16T13:06:14.305420+03:00",
+  "python": "3.12.3 (main, Apr 15 2024, 18:25:56) [Clang 17.0.6 ]",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "renderer": "egl",
+  "packages": {
+    "robosuite": "1.5.1",
+    "mujoco": "3.3.7",
+    "numpy": "1.26.4",
+    "scipy": "1.15.3",
+    "numba": "0.61.2",
+    "Pillow": "11.3.0"
+  },
+  "script_sha256": "e15da293afd5cde4f33681fc105192e43240036a90d7fb79eb644b1b26cf68ff",
+  "seed": 1103,
+  "requested_steps": 100,
+  "maximum_hold_drift_m": 0.01,
+  "tasks": [
+    {
+      "task": "can",
+      "environment": "PickPlaceCan",
+      "status": "passed",
+      "controller": {
+        "type": "BASIC",
+        "body_parts": {
+          "right": {
+            "type": "OSC_POSE",
+            "input_max": 1,
+            "input_min": -1,
+            "output_max": [
+              0.05,
+              0.05,
+              0.05,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "output_min": [
+              -0.05,
+              -0.05,
+              -0.05,
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            "kp": 150,
+            "damping_ratio": 1,
+            "impedance_mode": "fixed",
+            "kp_limits": [
+              0,
+              300
+            ],
+            "damping_ratio_limits": [
+              0,
+              10
+            ],
+            "position_limits": null,
+            "orientation_limits": null,
+            "uncouple_pos_ori": true,
+            "input_type": "absolute",
+            "input_ref_frame": "world",
+            "interpolation": null,
+            "ramp_ratio": 0.2,
+            "gripper": {
+              "type": "GRIP"
+            }
+          }
+        }
+      },
+      "seeding": "numpy.random, Python random, env.rng explicitly seeded before reset",
+      "orientation_observation_key": "robot0_eef_quat_site",
+      "opengl": {
+        "vendor": "Mesa",
+        "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "version": "4.5 (Compatibility Profile) Mesa 25.2.8-0ubuntu0.24.04.4"
+      },
+      "action": [
+        -0.05067808371276598,
+        -0.09846221430760407,
+        1.0122677484846285,
+        2.1193034648895264,
+        2.179337978363037,
+        0.14415010809898376,
+        1.0
+      ],
+      "action_representation": "world xyz, world axis-angle, gripper; absolute OSC_POSE",
+      "images": [
+        "can-agentview-step-001.png",
+        "can-robot0_eye_in_hand-step-001.png",
+        "can-agentview-step-100.png",
+        "can-robot0_eye_in_hand-step-100.png"
+      ],
+      "image_shapes": {
+        "agentview": [
+          84,
+          84,
+          3
+        ],
+        "robot0_eye_in_hand": [
+          84,
+          84,
+          3
+        ]
+      },
+      "completed_steps": 100,
+      "max_eef_drift_m": 5.714232495125652e-08,
+      "task_success": false
+    },
+    {
+      "task": "square",
+      "environment": "NutAssemblySquare",
+      "status": "passed",
+      "controller": {
+        "type": "BASIC",
+        "body_parts": {
+          "right": {
+            "type": "OSC_POSE",
+            "input_max": 1,
+            "input_min": -1,
+            "output_max": [
+              0.05,
+              0.05,
+              0.05,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "output_min": [
+              -0.05,
+              -0.05,
+              -0.05,
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            "kp": 150,
+            "damping_ratio": 1,
+            "impedance_mode": "fixed",
+            "kp_limits": [
+              0,
+              300
+            ],
+            "damping_ratio_limits": [
+              0,
+              10
+            ],
+            "position_limits": null,
+            "orientation_limits": null,
+            "uncouple_pos_ori": true,
+            "input_type": "absolute",
+            "input_ref_frame": "world",
+            "interpolation": null,
+            "ramp_ratio": 0.2,
+            "gripper": {
+              "type": "GRIP"
+            }
+          }
+        }
+      },
+      "seeding": "numpy.random, Python random, env.rng explicitly seeded before reset",
+      "orientation_observation_key": "robot0_eef_quat_site",
+      "opengl": {
+        "vendor": "Mesa",
+        "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "version": "4.5 (Compatibility Profile) Mesa 25.2.8-0ubuntu0.24.04.4"
+      },
+      "action": [
+        -0.11067808371276602,
+        0.0015377856923959412,
+        1.0122677484846285,
+        2.1193034648895264,
+        2.179337978363037,
+        0.14415010809898376,
+        1.0
+      ],
+      "action_representation": "world xyz, world axis-angle, gripper; absolute OSC_POSE",
+      "images": [
+        "square-agentview-step-001.png",
+        "square-robot0_eye_in_hand-step-001.png",
+        "square-agentview-step-100.png",
+        "square-robot0_eye_in_hand-step-100.png"
+      ],
+      "image_shapes": {
+        "agentview": [
+          84,
+          84,
+          3
+        ],
+        "robot0_eye_in_hand": [
+          84,
+          84,
+          3
+        ]
+      },
+      "completed_steps": 100,
+      "max_eef_drift_m": 5.714232261907457e-08,
+      "task_success": false
+    }
+  ]
+}
