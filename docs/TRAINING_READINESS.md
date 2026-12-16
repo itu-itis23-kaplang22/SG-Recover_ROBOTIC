@@ -2,7 +2,7 @@
 
 ## Update: December 16, 2026
 
-The real training-input cloud audit has now passed and is retained in [the input report](../reports/2026-12-16-kaggle-training-inputs/README.md). A [combined GPU training notebook](../notebooks/04_train_image_policy.ipynb) is prepared with the full upstream image policy, actual continuation gate, initial training and exportable metrics/figures. Its GPU execution remains pending. See [workflow and limits](IMAGE_POLICY_TRAINING.md).
+The real training-input cloud audit passed and is retained in [the input report](../reports/2026-12-16-kaggle-training-inputs/README.md). The [combined GPU notebook](../notebooks/04_train_image_policy.ipynb) instantiated the full policy and reached optimization on Tesla T4, but its continuation gate failed after checkpoint reload. The device-placement correction is prepared; successful continuation, full-stage training and Square optimization remain pending. See [the attempt report](../reports/2026-12-16-kaggle-training-attempt-01/README.md) and [workflow limits](IMAGE_POLICY_TRAINING.md).
 
 The demonstration Dataset has been prepared on Kaggle. The saved environment-check archive was inspected: file digests match preparation records, the 160/40 trajectory splits passed, and both modern simulator tasks passed 100 steps. Evidence is in [the cloud report](../reports/2026-12-16-kaggle-environment-check/README.md).
 

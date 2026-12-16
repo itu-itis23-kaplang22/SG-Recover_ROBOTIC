@@ -2,6 +2,12 @@
 
 Dates use the Europe/Istanbul project calendar. This log records completed work; planned tasks are identified explicitly. Actual commits, raw outputs and evidence inventories supplement these narratives.
 
+## 2026-12-16 / First GPU attempt and restore-device correction
+
+Imported the supplied 61-file training report, including five PNG figures and one SVG. Verified pinned upstream source hashes, executed project source snapshots and Dataset identities. Kept the complete raw archive privately and documented the publication filtering of unrelated host-package-list lines in two logs.
+
+The full 278M-parameter model executed on Tesla T4. The retained Can history contains one optimizer step; the serialized continuation failed after reloading CPU-mapped normalizer parameters, before Square training or validation. Corrected restore placement for the complete policy/EMA, added a tensor-device invariant and placement report, and made one-point dashboards visible. Original result files and images were not altered. The corrected GPU continuation remains unverified.
+
 ## 2026-12-16 / Combined initial GPU training workflow
 
 Imported the owner's successful five-file real training-input audit. Verified the executed implementation hash, source data identities, normalizer split records and sample membership. Can has 17,470 fit / 4,337 validation windows; Square has 22,974 / 5,780. Rotation roundtrip errors are below 1.7e-7 rad. Preserved raw evidence and its inventory.

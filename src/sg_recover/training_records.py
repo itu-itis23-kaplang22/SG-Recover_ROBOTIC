@@ -58,7 +58,7 @@ def plot_records(output, training, validation):
                   ('peak_gpu_allocated_gib', 'Peak allocated GPU memory (GiB)'), ('samples_per_second', 'Samples per second')]
         for ax, (field, title) in zip(axes.flat, fields):
             values = np.array([r[field] for r in training])
-            ax.plot(steps, values, alpha=.4, linewidth=.8)
+            ax.plot(steps, values, alpha=.6, linewidth=.8, marker='o' if len(steps) == 1 else None)
             width = min(25, len(values))
             if width > 1:
                 ax.plot(steps[width-1:], np.convolve(values, np.ones(width)/width, mode='valid'))

@@ -1,0 +1,2 @@
+task,status,completed_steps,best_ema_flow_mse,elapsed_seconds,parameter_count
+can,failed,1,,46.05703272000005,278006344

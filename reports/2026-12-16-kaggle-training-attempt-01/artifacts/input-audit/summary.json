@@ -1,0 +1,602 @@
+{
+  "kind": "training_input_audit",
+  "status": "passed",
+  "started_at_utc": "2026-12-16T11:26:26.217813+00:00",
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "packages": {
+    "numpy": "2.1.3",
+    "scipy": "1.16.3",
+    "h5py": "3.14.0"
+  },
+  "training_started": false,
+  "legacy_scene_equivalence_verified": false,
+  "full_file_hashes_rechecked": false,
+  "tasks": {
+    "can": {
+      "status": "passed",
+      "fit_trajectories": 160,
+      "validation_trajectories": 40,
+      "fit_windows": 17470,
+      "validation_windows": 4337,
+      "maximum_rotation_roundtrip_error_rad": 1.69136852141447e-07,
+      "samples": [
+        {
+          "demo": "demo_176",
+          "start": -1,
+          "partition": "fit",
+          "window_index": 0,
+          "action_shape": [
+            16,
+            10
+          ],
+          "obs_shapes": {
+            "agentview_image": [
+              2,
+              3,
+              84,
+              84
+            ],
+            "robot0_eye_in_hand_image": [
+              2,
+              3,
+              84,
+              84
+            ],
+            "robot0_eef_pos": [
+              2,
+              3
+            ],
+            "robot0_eef_quat": [
+              2,
+              4
+            ],
+            "robot0_gripper_qpos": [
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "demo": "demo_103",
+          "start": 15,
+          "partition": "fit",
+          "window_index": 8735,
+          "action_shape": [
+            16,
+            10
+          ],
+          "obs_shapes": {
+            "agentview_image": [
+              2,
+              3,
+              84,
+              84
+            ],
+            "robot0_eye_in_hand_image": [
+              2,
+              3,
+              84,
+              84
+            ],
+            "robot0_eef_pos": [
+              2,
+              3
+            ],
+            "robot0_eef_quat": [
+              2,
+              4
+            ],
+            "robot0_gripper_qpos": [
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "demo": "demo_72",
+          "start": 83,
+          "partition": "fit",
+          "window_index": 17469,
+          "action_shape": [
+            16,
+            10
+          ],
+          "obs_shapes": {
+            "agentview_image": [
+              2,
+              3,
+              84,
+              84
+            ],
+            "robot0_eye_in_hand_image": [
+              2,
+              3,
+              84,
+              84
+            ],
+            "robot0_eef_pos": [
+              2,
+              3
+            ],
+            "robot0_eef_quat": [
+              2,
+              4
+            ],
+            "robot0_gripper_qpos": [
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "demo": "demo_133",
+          "start": -1,
+          "partition": "validation",
+          "window_index": 0,
+          "action_shape": [
+            16,
+            10
+          ],
+          "obs_shapes": {
+            "agentview_image": [
+              2,
+              3,
+              84,
+              84
+            ],
+            "robot0_eye_in_hand_image": [
+              2,
+              3,
+              84,
+              84
+            ],
+            "robot0_eef_pos": [
+              2,
+              3
+            ],
+            "robot0_eef_quat": [
+              2,
+              4
+            ],
+            "robot0_gripper_qpos": [
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "demo": "demo_101",
+          "start": 21,
+          "partition": "validation",
+          "window_index": 2168,
+          "action_shape": [
+            16,
+            10
+          ],
+          "obs_shapes": {
+            "agentview_image": [
+              2,
+              3,
+              84,
+              84
+            ],
+            "robot0_eye_in_hand_image": [
+              2,
+              3,
+              84,
+              84
+            ],
+            "robot0_eef_pos": [
+              2,
+              3
+            ],
+            "robot0_eef_quat": [
+              2,
+              4
+            ],
+            "robot0_gripper_qpos": [
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "demo": "demo_188",
+          "start": 109,
+          "partition": "validation",
+          "window_index": 4336,
+          "action_shape": [
+            16,
+            10
+          ],
+          "obs_shapes": {
+            "agentview_image": [
+              2,
+              3,
+              84,
+              84
+            ],
+            "robot0_eye_in_hand_image": [
+              2,
+              3,
+              84,
+              84
+            ],
+            "robot0_eef_pos": [
+              2,
+              3
+            ],
+            "robot0_eef_quat": [
+              2,
+              4
+            ],
+            "robot0_gripper_qpos": [
+              2,
+              2
+            ]
+          }
+        }
+      ],
+      "source_sha256_record": "6eb74b811a47c94a4409aa6f8f070b172dd8bd2d5190d020209b515b97573e03",
+      "split_sha256": "e31c85edc47d99e601411f1170505008ab934a1fb7cbc2722f4caee7cb28371a",
+      "source_environment": {
+        "env_name": "PickPlaceCan",
+        "type": 1,
+        "env_kwargs": {
+          "has_renderer": false,
+          "has_offscreen_renderer": true,
+          "ignore_done": true,
+          "use_object_obs": true,
+          "use_camera_obs": true,
+          "control_freq": 20,
+          "controller_configs": {
+            "type": "OSC_POSE",
+            "input_max": 1,
+            "input_min": -1,
+            "output_max": [
+              0.05,
+              0.05,
+              0.05,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "output_min": [
+              -0.05,
+              -0.05,
+              -0.05,
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            "kp": 150,
+            "damping": 1,
+            "impedance_mode": "fixed",
+            "kp_limits": [
+              0,
+              300
+            ],
+            "damping_limits": [
+              0,
+              10
+            ],
+            "position_limits": null,
+            "orientation_limits": null,
+            "uncouple_pos_ori": true,
+            "control_delta": true,
+            "interpolation": null,
+            "ramp_ratio": 0.2
+          },
+          "robots": [
+            "Panda"
+          ],
+          "camera_depths": false,
+          "camera_heights": 84,
+          "camera_widths": 84,
+          "reward_shaping": false,
+          "camera_names": [
+            "agentview",
+            "robot0_eye_in_hand"
+          ],
+          "render_gpu_device_id": 0
+        }
+      },
+      "elapsed_seconds": 49.4346425870001,
+      "action_representation_basis": "Selected official image_abs member and upstream absolute-action conversion; metadata alone is not a representation check",
+      "metadata_warning": "Original delta-controller metadata retained; no HDF5 metadata is rewritten"
+    },
+    "square": {
+      "status": "passed",
+      "fit_trajectories": 160,
+      "validation_trajectories": 40,
+      "fit_windows": 22974,
+      "validation_windows": 5780,
+      "maximum_rotation_roundtrip_error_rad": 1.6894850562666967e-07,
+      "samples": [
+        {
+          "demo": "demo_176",
+          "start": -1,
+          "partition": "fit",
+          "window_index": 0,
+          "action_shape": [
+            16,
+            10
+          ],
+          "obs_shapes": {
+            "agentview_image": [
+              2,
+              3,
+              84,
+              84
+            ],
+            "robot0_eye_in_hand_image": [
+              2,
+              3,
+              84,
+              84
+            ],
+            "robot0_eef_pos": [
+              2,
+              3
+            ],
+            "robot0_eef_quat": [
+              2,
+              4
+            ],
+            "robot0_gripper_qpos": [
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "demo": "demo_148",
+          "start": 136,
+          "partition": "fit",
+          "window_index": 11487,
+          "action_shape": [
+            16,
+            10
+          ],
+          "obs_shapes": {
+            "agentview_image": [
+              2,
+              3,
+              84,
+              84
+            ],
+            "robot0_eye_in_hand_image": [
+              2,
+              3,
+              84,
+              84
+            ],
+            "robot0_eef_pos": [
+              2,
+              3
+            ],
+            "robot0_eef_quat": [
+              2,
+              4
+            ],
+            "robot0_gripper_qpos": [
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "demo": "demo_72",
+          "start": 140,
+          "partition": "fit",
+          "window_index": 22973,
+          "action_shape": [
+            16,
+            10
+          ],
+          "obs_shapes": {
+            "agentview_image": [
+              2,
+              3,
+              84,
+              84
+            ],
+            "robot0_eye_in_hand_image": [
+              2,
+              3,
+              84,
+              84
+            ],
+            "robot0_eef_pos": [
+              2,
+              3
+            ],
+            "robot0_eef_quat": [
+              2,
+              4
+            ],
+            "robot0_gripper_qpos": [
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "demo": "demo_133",
+          "start": -1,
+          "partition": "validation",
+          "window_index": 0,
+          "action_shape": [
+            16,
+            10
+          ],
+          "obs_shapes": {
+            "agentview_image": [
+              2,
+              3,
+              84,
+              84
+            ],
+            "robot0_eye_in_hand_image": [
+              2,
+              3,
+              84,
+              84
+            ],
+            "robot0_eef_pos": [
+              2,
+              3
+            ],
+            "robot0_eef_quat": [
+              2,
+              4
+            ],
+            "robot0_gripper_qpos": [
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "demo": "demo_101",
+          "start": 7,
+          "partition": "validation",
+          "window_index": 2890,
+          "action_shape": [
+            16,
+            10
+          ],
+          "obs_shapes": {
+            "agentview_image": [
+              2,
+              3,
+              84,
+              84
+            ],
+            "robot0_eye_in_hand_image": [
+              2,
+              3,
+              84,
+              84
+            ],
+            "robot0_eef_pos": [
+              2,
+              3
+            ],
+            "robot0_eef_quat": [
+              2,
+              4
+            ],
+            "robot0_gripper_qpos": [
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "demo": "demo_188",
+          "start": 146,
+          "partition": "validation",
+          "window_index": 5779,
+          "action_shape": [
+            16,
+            10
+          ],
+          "obs_shapes": {
+            "agentview_image": [
+              2,
+              3,
+              84,
+              84
+            ],
+            "robot0_eye_in_hand_image": [
+              2,
+              3,
+              84,
+              84
+            ],
+            "robot0_eef_pos": [
+              2,
+              3
+            ],
+            "robot0_eef_quat": [
+              2,
+              4
+            ],
+            "robot0_gripper_qpos": [
+              2,
+              2
+            ]
+          }
+        }
+      ],
+      "source_sha256_record": "08aa2d987061ed6e30da20e64ad8f56c0b8524bf55b516181754b22c271d4f1e",
+      "split_sha256": "164e848ac846dd9e60db288763d9afa0a612307daf39efd665f8269a726582da",
+      "source_environment": {
+        "env_name": "NutAssemblySquare",
+        "type": 1,
+        "env_kwargs": {
+          "has_renderer": false,
+          "has_offscreen_renderer": true,
+          "ignore_done": true,
+          "use_object_obs": true,
+          "use_camera_obs": true,
+          "control_freq": 20,
+          "controller_configs": {
+            "type": "OSC_POSE",
+            "input_max": 1,
+            "input_min": -1,
+            "output_max": [
+              0.05,
+              0.05,
+              0.05,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "output_min": [
+              -0.05,
+              -0.05,
+              -0.05,
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            "kp": 150,
+            "damping": 1,
+            "impedance_mode": "fixed",
+            "kp_limits": [
+              0,
+              300
+            ],
+            "damping_limits": [
+              0,
+              10
+            ],
+            "position_limits": null,
+            "orientation_limits": null,
+            "uncouple_pos_ori": true,
+            "control_delta": true,
+            "interpolation": null,
+            "ramp_ratio": 0.2
+          },
+          "robots": [
+            "Panda"
+          ],
+          "camera_depths": false,
+          "camera_heights": 84,
+          "camera_widths": 84,
+          "reward_shaping": false,
+          "camera_names": [
+            "agentview",
+            "robot0_eye_in_hand"
+          ],
+          "render_gpu_device_id": 0
+        }
+      },
+      "elapsed_seconds": 51.648753321000186,
+      "action_representation_basis": "Selected official image_abs member and upstream absolute-action conversion; metadata alone is not a representation check",
+      "metadata_warning": "Original delta-controller metadata retained; no HDF5 metadata is rewritten"
+    }
+  }
+}

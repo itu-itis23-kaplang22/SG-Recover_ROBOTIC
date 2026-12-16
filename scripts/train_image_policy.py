@@ -74,7 +74,8 @@ def dataset_figures(dataset, output):
         for step in range(2):
             # Display flip only; training samples are unchanged.
             axes[camera, step].imshow(np.flipud(np.moveaxis(sample['obs'][key][step], 0, -1)))
-            axes[camera, step].set_title(f'{key}, observation {step}'); axes[camera, step].axis('off')
+            label = 'Agent view' if camera == 0 else 'Wrist view'
+            axes[camera, step].set_title(f'{label}, observation {step}', fontsize=10); axes[camera, step].axis('off')
     fig.tight_layout(); fig.savefig(figures/'camera-inputs.png', dpi=160); plt.close(fig)
     fig, axes = plt.subplots(2, 1, figsize=(9, 6))
     action = decode_actions(sample['action'])
@@ -258,6 +259,19 @@ class Trainer:
         if state['identity'] != self.identity:
             raise ValueError('Checkpoint source/config/runtime/data/split identity differs')
         self.policy.load_state_dict(state['policy']); self.ema.averaged_model.load_state_dict(state['ema'])
+        # The upstream DictOfTensorMixin loader REPLACES its ParameterDict with
+        # CPU clones from map_location, unlike the standard in-place loader.
+        # Move the complete modules again, including rebuilt normalizers.
+        self.policy.to('cuda:0'); self.ema.averaged_model.to('cuda:0')
+        placement = {}
+        for name, module in (('policy', self.policy), ('ema', self.ema.averaged_model)):
+            misplaced = [key for key, value in list(module.named_parameters())+list(module.named_buffers())
+                         if value.device != torch.device('cuda:0')]
+            if misplaced:
+                raise RuntimeError(f'{name}: checkpoint left tensors on the wrong device: {misplaced[:8]}')
+            placement[name] = dict(device='cuda:0', normalizer_devices=sorted(
+                {str(value.device) for value in module.normalizer.parameters()}))
+        write_json(self.output/'restored-device-placement.json', placement)
         self.optimizer.load_state_dict(state['optimizer']); self.scaler.load_state_dict(state['scaler'])
         self.ema.optimization_step = state['ema_optimization_step']
         self.step, self.best = state['step'], state['best']

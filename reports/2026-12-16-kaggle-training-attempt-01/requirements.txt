@@ -1,0 +1,8 @@
+robomimic==0.2.0
+diffusers==0.35.1
+einops==0.8.1
+omegaconf==2.3.0
+zarr==2.18.7
+numcodecs==0.15.1
+dill==0.3.9
+matplotlib>=3.7,<4

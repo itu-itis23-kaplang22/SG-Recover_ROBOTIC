@@ -1,0 +1,21 @@
+{
+  "python": "3.13.16",
+  "packages": {
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "numpy": "2.1.3",
+    "scipy": "1.16.3",
+    "h5py": "3.14.0",
+    "robomimic": "0.2.0",
+    "diffusers": "0.35.1",
+    "einops": "0.8.1",
+    "zarr": "2.18.7"
+  },
+  "torch_cuda": "13.0",
+  "gpu": "Tesla T4",
+  "device_count": 2,
+  "source_manifest_sha256": "c5a374841f67858f2cb84c0f9946dbaef7bceed61946d81e453110fe56467430",
+  "trainer_sha256": "37754ea0caa6ec5cd1d9c5534d7e0636061c636d4f60a94ff65ee81928906a35",
+  "input_implementation_sha256": "ec319941869c9c0d731b8322a0e8d20f8b24e2746ec5cf1273db342f6c8cbf75",
+  "records_implementation_sha256": "ca65592f674d1e6277bdd2395041ae910f1b4dc5e163bcb2f5fa9bf957c52d37"
+}

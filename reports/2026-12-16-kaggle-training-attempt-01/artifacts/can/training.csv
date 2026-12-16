@@ -1,0 +1,2 @@
+step,loss,gradient_norm,learning_rate,step_seconds,data_seconds,samples_per_second,peak_gpu_allocated_gib,peak_gpu_reserved_gib,amp_scale,amp_overflow_retries,overflow_retry_seconds,ema_decay
+1,1.5136535465717316,13.926433563232422,1e-06,5.220366472000023,0.048790627000016684,1.5324594629340351,5.425872802734375,5.470703125,1024.0,0,0.0,0.0
