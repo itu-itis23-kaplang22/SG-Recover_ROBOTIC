@@ -74,6 +74,9 @@ def main():
     output = Path(args.output); output.mkdir(parents=True, exist_ok=False)
     os.environ['NUMBA_CACHE_DIR'] = str(output/'.cache/numba')
     config = json.loads(Path(args.config).read_text())
+    tasks = config.get('tasks', ['can', 'square'])
+    if not tasks or len(set(tasks)) != len(tasks) or not set(tasks) <= {'can', 'square'}:
+        raise ValueError('Select unique pilot tasks from can and square')
     if not torch.cuda.is_available(): raise RuntimeError('GPU is required for this full-policy pilot')
     if (not config['seeds'] or len(set(config['seeds'])) != len(config['seeds'])
             or any(not isinstance(s, int) for s in config['seeds']) or not 1 <= config['max_steps'] <= 400):
@@ -88,14 +91,15 @@ def main():
         runner_sha256=file_sha256(__file__), legacy_scene_equivalence_verified=False))
     write_json(output/'config.json', config)
     episodes = []; summary = dict(kind='closed_loop_policy_pilot', status='running', episodes=episodes,
-        recovery_enabled=False, main_benchmark=False, planned_episodes=2*len(config['seeds']))
+        recovery_enabled=False, main_benchmark=False, tasks=tasks, planned_episodes=len(tasks)*len(config['seeds']))
     write_json(output/'summary.json', summary)
     started = time.perf_counter()
     try:
         artifacts = validate_training_artifacts(args.artifacts)
         dataset_manifest = json.loads((Path(args.dataset)/'manifest.json').read_text())
         verified = {}
-        for task, artifact in artifacts.items():
+        for task in tasks:
+            artifact = artifacts[task]
             checkpoint = Path(artifact['path']); record = artifact['record']
             if file_sha256(checkpoint) != record['sha256']: raise ValueError(f'{task}: checkpoint hash mismatch')
             data = Path(args.dataset)/task/'ph/image_abs.hdf5'
@@ -108,7 +112,7 @@ def main():
             verified[task] = dict(checkpoint_sha256=record['sha256'], checkpoint_bytes=record['bytes'],
                 training_step=record['step'], source_data_sha256=record['identity']['source_data_sha256'])
         write_json(output/'verified-artifacts.json', verified)
-        for task in ('can', 'square'):
+        for task in tasks:
             print(task, 'loading best EMA policy', flush=True)
             policy, identity = load_policy(Path(args.source_root), task, artifacts[task]['path'])
             if identity != artifacts[task]['record']['identity']: raise ValueError('Weight identity differs from checkpoint metadata')

@@ -2,6 +2,8 @@
 
 ## Latest verified progress
 
+The saved Version #1 log now confirms Can 0/3 over three 400-step trials, followed by a report-plotting exception and an IPython Video preview exception. Square never started, and the original later ZIP cell never executed. These are report/display defects, not a model-training interruption. Evidence is retained in `reports/2026-12-16-policy-pilot-confirmed-log`. Corrected notebooks archive before preview, guard video display and provide a Square-only follow-up to avoid repeating completed Can trials. Actual video/per-step artifact recovery and the corrected Square GPU pilot remain pending.
+
 The supplied partial SG-05 notebook shows both modern combined-runtime pose holds passed and two Can episodes completed without success; a third is logged only to step 120. No terminal pilot error or Square results are present. Evidence is in `reports/2026-12-16-policy-pilot-partial-notebook`. An independently reproduced 0/3 Wilson-roundoff plotting defect is fixed, with all 52 local tests passing. This does not establish the actual saved-version failure cause; final cloud logs and artifact recovery remain pending.
 
 Notebook 05 is prepared for direct use of saved best EMA weights in a six-episode closed-loop modern-simulator pilot. It includes identity checks, a separate pose-hold gate, live two-frame input/absolute-action adaptation, incremental logs, task outcome tables and sample videos. Offline adapter/episode tests pass; actual GPU rollout execution remains pending. No task-success rate is inferred from training loss.

@@ -1,0 +1,18 @@
+{
+  "kind": "local_report_preview_fix_validation",
+  "tests_run": 54,
+  "errors": 0,
+  "failures": 0,
+  "confirmed_cloud_errors": [
+    "negative_yerr",
+    "Video_NoneType_stat"
+  ],
+  "cloud_followup_reexecuted": false,
+  "files": {
+    "scripts/evaluate_policy_pilot.py": "ca52c158286261ca3ff47f29cfb1de9a0c2d5cb26fd97987e63c12399acd0b48",
+    "scripts/build_policy_pilot_notebook.py": "f7ac2db42fe39919c6c66e0be26f81485c3c8c3cd55afe4435d3ae3c95098ba0",
+    "notebooks/05_policy_rollout_pilot.ipynb": "440bd03bb51dc29e17870bc70984e395e57f2c68f93116ffa24ab90377a70ae6",
+    "notebooks/05_square_only_pilot.ipynb": "37d55a136a78a1e23f8ee7abe1e41f67f01f9645b5b4061da8bfe2692bf6d1f5",
+    "tests/test_pilot_notebook_flow.py": "85479534d832306bb6353e41b396b8e32beedf02083c743c0d9618c26f2fc086"
+  }
+}

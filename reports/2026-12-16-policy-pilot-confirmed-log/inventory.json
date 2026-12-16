@@ -1,0 +1,10 @@
+{
+  "original_log_sha256": "612c6002ab49a6ad6babea403eca0dd5c9c4d69e440ac065b7ba19c0efc01f4a",
+  "files": {
+    "observed-can-outcome.png": "ec6eb7d2829941e0ab8e13148897abe118a402cc5e040abc18484310ad9d9443",
+    "observed-can-outcome.svg": "5377086764b63f0ea8536476460b83196f27f6f3d3903e520941714826c1aa2f",
+    "observed-progress.csv": "f1b1b25c8b56ab190523e88b41aac309dc95dfe59ddd05e9f54a016adc8555a3",
+    "reconstructed-summary.json": "d9e5798f5b8f4a14be3c88c707897e10992442ae5708d93f52571168906940c7",
+    "saved-version-log.txt": "612c6002ab49a6ad6babea403eca0dd5c9c4d69e440ac065b7ba19c0efc01f4a"
+  }
+}

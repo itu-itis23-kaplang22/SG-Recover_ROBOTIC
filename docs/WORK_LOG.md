@@ -2,6 +2,12 @@
 
 Dates use the Europe/Istanbul project calendar. This log records completed work; planned tasks are identified explicitly. Actual commits, raw outputs and evidence inventories supplement these narratives.
 
+## 2026-12-16 / Saved-version logs confirm report and preview failures
+
+Read the supplied batch-version log for run `20261216T182402579445Z`. It establishes Can 0/3 at 400 steps per trial, the negative-yerr report error and a subsequent Video filename-only TypeError that stopped Papermill before ZIP creation. This is a different run from the partial interactive export; duplicate seeds are not extra independent observations. Reconstructed only the console-supported outcome/progress records and preserved the original log.
+
+Replaced the failing video constructor with guarded embedded HTML, moved ZIP generation ahead of optional displays, and added notebook-flow regressions. Added an explicit task selector and generated a Square-only follow-up without retraining or repeating Can. No cloud/GPU job was started during these fixes. Actual video/state artifacts still need recovery; the corrected GPU follow-up is unexecuted.
+
 ## 2026-12-16 / Partial pilot evidence and zero-success plot regression
 
 Preserved the supplied SG-05 export unchanged. Its stream shows both pose holds passed, two completed unsuccessful Can episodes and part of a third. The terminal pilot error is absent; the later report-download exception belongs to the current session and must not be substituted as the pilot failure cause.

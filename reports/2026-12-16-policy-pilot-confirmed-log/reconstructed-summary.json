@@ -1,0 +1,18 @@
+{
+  "kind": "saved_version_console_log_reconstruction",
+  "run": "20261216T182402579445Z",
+  "provenance": "Console progress and traceback only; no episode JSON/video bytes supplied",
+  "can_observed_budget_complete_episodes": 3,
+  "can_successes": 0,
+  "can_success_rate": 0.0,
+  "can_wilson_95": [
+    0.0,
+    0.5614970317550454
+  ],
+  "square_execution_observed": false,
+  "physical_control_steps_observed_at_episode_ends": 1200,
+  "confirmed_pilot_process_failure": "negative Matplotlib yerr during report plotting",
+  "confirmed_notebook_failure": "IPython Video filename-only preview TypeError",
+  "model_retraining_needed_for_these_errors": false,
+  "raw_episode_artifacts_recovered": false
+}

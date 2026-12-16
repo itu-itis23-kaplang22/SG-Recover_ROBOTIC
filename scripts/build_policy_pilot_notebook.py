@@ -47,7 +47,7 @@ import shutil
 import subprocess
 import sys
 
-CONFIG = dict(seeds=[21001, 21002, 21003], max_steps=400, mixed_precision=True)
+CONFIG = dict(tasks=['can', 'square'], seeds=[21001, 21002, 21003], max_steps=400, mixed_precision=True)
 # Normally auto-discovered. Set this only if multiple completed versions are attached.
 TRAINING_ARTIFACTS = None
 working = Path('/kaggle/working')
@@ -143,7 +143,8 @@ Errors, incomplete episodes and planned episodes are kept distinct. Three seeds 
 
 Check the first task's camera reference against live images, final object placement and video. Source/modern scene equivalence is not established by matching image shapes or by a successful pose-hold check.''')
 cell('code', r'''
-from IPython.display import display, Image, Video
+from IPython.display import display, Image, HTML
+import base64
 import pandas as pd
 folder = run_root/'artifacts'
 if (folder/'summary.json').exists(): display(json.loads((folder/'summary.json').read_text()))
@@ -152,7 +153,12 @@ for name in ('episodes.csv','task-summary.csv'):
 if (folder/'pilot-dashboard.png').exists(): display(Image(filename=str(folder/'pilot-dashboard.png')))
 for path in sorted(folder.glob('*-training-camera-reference.png')): display(Image(filename=str(path)))
 for path in sorted(folder.glob('*/*-final.png')): display(Image(filename=str(path)))
-for path in sorted(folder.glob('*/rollout.mp4')): display(Video(filename=str(path), embed=True, width=600))
+for path in sorted(folder.glob('*/rollout.mp4')):
+    try:
+        encoded = base64.b64encode(path.read_bytes()).decode('ascii')
+        display(HTML('<video controls width="600"><source src="data:video/mp4;base64,'+encoded+'" type="video/mp4"></video>'))
+    except Exception as error:
+        print('Video preview unavailable:', path.name, str(error), '; the original MP4 remains in the report ZIP.')
 ''')
 cell('markdown', '''## Download the small pilot report
 
@@ -171,6 +177,24 @@ os.chdir(working)
 print(f'Pilot report: {archive.stat().st_size/1e6:.2f} MB; no model weights copied.')
 display(FileLink(archive.name))
 ''')
+# Create the durable report ZIP before optional UI displays. A display failure
+# must not prevent archiving already completed episodes and logs.
+cells = cells[:6]+cells[8:10]+cells[6:8]
 notebook = dict(nbformat=4, nbformat_minor=5, cells=cells, metadata=dict(
     kernelspec=dict(display_name='Python 3', language='python', name='python3'), language_info=dict(name='python')))
 (root/'notebooks/05_policy_rollout_pilot.ipynb').write_text(json.dumps(notebook, indent=1)+'\n', encoding='utf-8')
+
+# A bounded follow-up for the confirmed Can-complete / Square-unstarted run.
+square = json.loads(json.dumps(notebook))
+square['cells'][0]['source'] = square['cells'][0]['source'].replace(
+    '# SG-Recover: Saved-policy verification and closed-loop pilot',
+    '# SG-Recover: Square-only follow-up pilot').replace(
+    'This is a six-episode diagnostic pilot: three fixed seeds per task,',
+    'This follow-up runs three Square episodes only; the confirmed Can 0/3 measurements are retained separately. It uses')
+for item in square['cells']:
+    if item['cell_type']=='code':
+        item['source'] = item['source'].replace("tasks=['can', 'square']", "tasks=['square']")
+    else:
+        item['source'] = item['source'].replace('before six closed-loop policy episodes', 'before the selected closed-loop policy episodes').replace(
+            'all six planned episodes', 'all selected planned episodes')
+(root/'notebooks/05_square_only_pilot.ipynb').write_text(json.dumps(square, indent=1)+'\n', encoding='utf-8')

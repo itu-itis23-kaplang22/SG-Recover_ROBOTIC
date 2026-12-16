@@ -2,6 +2,8 @@
 
 ## Execute saved policies in simulation
 
+The first saved pilot completed Can 0/3, then stopped in report/display code before Square. Its [confirmed log record](../reports/2026-12-16-policy-pilot-confirmed-log/README.md) is preserved. The corrected template archives before preview and guards MP4 display. Use [05_square_only_pilot.ipynb](05_square_only_pilot.ipynb) for the three remaining Square trials; it does not repeat Can or retrain the models. Attach the same Dataset and completed training output, and start only one saved GPU run. This corrected follow-up remains unexecuted.
+
 After the initial Can/Square training stages complete, use [05_policy_rollout_pilot.ipynb](05_policy_rollout_pilot.ipynb) with GPU/Internet enabled. Attach both the prepared Dataset and the saved training notebook output containing the actual best.pt files. It verifies identities, performs a combined-runtime pose-hold gate, runs three frozen-policy episodes per task, records per-step outcomes and exports metrics, images and two videos in one small report ZIP. No local weight download or retraining is required. The GPU rollout workflow has not yet executed; see [pilot details and limits](../docs/POLICY_ROLLOUT_PILOT.md).
 
 ## Start here

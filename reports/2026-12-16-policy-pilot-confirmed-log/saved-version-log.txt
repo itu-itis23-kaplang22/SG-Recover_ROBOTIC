@@ -1,0 +1,192 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.3s	2	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.3s	3	0.00s - to python to disable frozen modules.
+8.3s	4	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+8.9s	5	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.9s	6	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.9s	7	0.00s - to python to disable frozen modules.
+8.9s	8	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+27.0s	9	2.11.0+cu130 0.26.0+cu130 Tesla T4
+27.0s	10	
+30.8s	11	Dataset: /kaggle/input/datasets/goncakaplan/sg-recover-demonstrations/sg-recover-dataset
+30.8s	12	Training artifacts: /kaggle/input/notebooks/goncakaplan/sg-04-model-train/sg-recover-training/20261216T135248928797Z/artifacts
+30.8s	13	Pilot output: /kaggle/working/sg-recover-policy-pilot/20261216T182402579445Z
+42.5s	14	cmake version 3.31.6
+42.5s	15	
+42.5s	16	CMake suite maintained and supported by Kitware (kitware.com/cmake).
+42.5s	17	
+82.0s	18	[robosuite WARNING] No private macro file found! (macros.py:53)
+82.0s	19	[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+82.0s	20	[robosuite WARNING] To setup, run: python /tmp/sg-recover-pilot-runtime-20261216T182402579445Z/venv/lib/python3.13/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+82.0s	21	[robosuite WARNING] Could not import robosuite_models. Some robots may not be available. If you want to use these robots, please install robosuite_models from source (https://github.com/ARISE-Initiative/robosuite_models) or through pip install. (__init__.py:30)
+82.0s	22	[robosuite WARNING] Could not load the mink-based whole-body IK. Make sure you install related import properly, otherwise you will not be able to use the default IK controller setting for GR1 robot. (__init__.py:40)
+82.0s	23	Pilot imports passed; CUDA: True
+82.0s	24	
+82.2s	25	[robosuite WARNING] No private macro file found! (macros.py:53)
+82.2s	26	[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+82.2s	27	[robosuite WARNING] To setup, run: python /tmp/sg-recover-pilot-runtime-20261216T182402579445Z/venv/lib/python3.13/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+83.0s	28	[robosuite WARNING] Could not import robosuite_models. Some robots may not be available. If you want to use these robots, please install robosuite_models from source (https://github.com/ARISE-Initiative/robosuite_models) or through pip install. (__init__.py:30)
+83.0s	29	[robosuite WARNING] Could not load the mink-based whole-body IK. Make sure you install related import properly, otherwise you will not be able to use the default IK controller setting for GR1 robot. (__init__.py:40)
+83.4s	30	can: constructing simulator (egl)
+83.4s	31	[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-pilot-runtime-20261216T182402579445Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+91.4s	32	can: simulator reset; starting 20 control steps
+102.3s	33	can: 20/20 control steps
+102.4s	34	square: constructing simulator (egl)
+102.4s	35	[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-pilot-runtime-20261216T182402579445Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+103.9s	36	square: simulator reset; starting 20 control steps
+107.7s	37	square: 20/20 control steps
+107.8s	38	{"can": "passed", "square": "passed"}
+145.9s	39	can loading best EMA policy
+157.5s	40	
+157.5s	41	============= Initialized Observation Utils with Obs Spec =============
+157.5s	42	
+157.6s	43	using obs modality: low_dim with keys: ['robot0_eef_pos', 'robot0_gripper_qpos', 'robot0_eef_quat']
+157.6s	44	using obs modality: rgb with keys: ['agentview_image', 'robot0_eye_in_hand_image']
+157.6s	45	using obs modality: depth with keys: []
+157.6s	46	using obs modality: scan with keys: []
+157.6s	47	/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+157.6s	48	  warnings.warn(
+157.6s	49	/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=None`.
+157.6s	50	  warnings.warn(msg)
+159.8s	51	Diffusion params: 2.556120e+08
+159.8s	52	Vision params: 2.239418e+07
+161.6s	53	[robosuite WARNING] No private macro file found! (macros.py:53)
+161.6s	54	[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+161.6s	55	[robosuite WARNING] To setup, run: python /tmp/sg-recover-pilot-runtime-20261216T182402579445Z/venv/lib/python3.13/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+162.1s	56	[robosuite WARNING] Could not import robosuite_models. Some robots may not be available. If you want to use these robots, please install robosuite_models from source (https://github.com/ARISE-Initiative/robosuite_models) or through pip install. (__init__.py:30)
+162.1s	57	[robosuite WARNING] Could not load the mink-based whole-body IK. Make sure you install related import properly, otherwise you will not be able to use the default IK controller setting for GR1 robot. (__init__.py:40)
+162.1s	58	[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-pilot-runtime-20261216T182402579445Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+211.1s	59	can 21001 step 40 success False
+245.4s	60	can 21001 step 80 success False
+280.7s	61	can 21001 step 120 success False
+316.7s	62	can 21001 step 160 success False
+352.7s	63	can 21001 step 200 success False
+387.0s	64	can 21001 step 240 success False
+421.4s	65	can 21001 step 280 success False
+456.6s	66	can 21001 step 320 success False
+492.1s	67	can 21001 step 360 success False
+527.6s	68	can 21001 step 400 success False
+529.0s	69	can 21001 environment_done success False
+529.0s	70	[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-pilot-runtime-20261216T182402579445Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+566.5s	71	can 21002 step 40 success False
+603.1s	72	can 21002 step 80 success False
+638.5s	73	can 21002 step 120 success False
+672.6s	74	can 21002 step 160 success False
+706.5s	75	can 21002 step 200 success False
+741.5s	76	can 21002 step 240 success False
+776.8s	77	can 21002 step 280 success False
+810.8s	78	can 21002 step 320 success False
+844.8s	79	can 21002 step 360 success False
+878.8s	80	can 21002 step 400 success False
+879.4s	81	can 21002 environment_done success False
+879.4s	82	[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-pilot-runtime-20261216T182402579445Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+916.7s	83	can 21003 step 40 success False
+953.1s	84	can 21003 step 80 success False
+989.4s	85	can 21003 step 120 success False
+1025.7s	86	can 21003 step 160 success False
+1061.8s	87	can 21003 step 200 success False
+1097.9s	88	can 21003 step 240 success False
+1134.1s	89	can 21003 step 280 success False
+1168.4s	90	can 21003 step 320 success False
+1202.2s	91	can 21003 step 360 success False
+1237.1s	92	can 21003 step 400 success False
+1237.4s	93	Traceback (most recent call last):
+1237.4s	94	  File "/kaggle/working/sg-recover-policy-pilot/20261216T182402579445Z/runtime-code/evaluate_policy_pilot.py", line 215, in main
+1237.4s	95	    write_reports(output, episodes, len(config['seeds']))
+1237.4s	96	    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1237.4s	97	  File "/kaggle/working/sg-recover-policy-pilot/20261216T182402579445Z/runtime-code/evaluate_policy_pilot.py", line 81, in write_reports
+1237.4s	98	    axes[0].errorbar(np.arange(len(task_rows)), rates,
+1237.4s	99	    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1237.4s	100	        yerr=np.array([rates-np.array([r['wilson_95_low'] for r in task_rows]),
+1237.4s	101	        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1237.4s	102	                       np.array([r['wilson_95_high'] for r in task_rows])-rates]),
+1237.4s	103	                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1237.4s	104	        fmt='none', color='black', capsize=5)
+1237.4s	105	        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1237.4s	106	  File "/usr/local/lib/python3.13/dist-packages/matplotlib/_api/deprecation.py", line 453, in wrapper
+1237.4s	107	    return func(*args, **kwargs)
+1237.4s	108	  File "/usr/local/lib/python3.13/dist-packages/matplotlib/__init__.py", line 1521, in inner
+1237.4s	109	    return func(
+1237.4s	110	        ax,
+1237.4s	111	        *map(cbook.sanitize_sequence, args),
+1237.4s	112	        **{k: cbook.sanitize_sequence(v) for k, v in kwargs.items()})
+1237.4s	113	  File "/usr/local/lib/python3.13/dist-packages/matplotlib/axes/_axes.py", line 3797, in errorbar
+1237.4s	114	    raise ValueError(
+1237.4s	115	        f"'{dep_axis}err' must not contain negative values")
+1237.4s	116	ValueError: 'yerr' must not contain negative values
+1237.4s	117	
+1237.4s	118	During handling of the above exception, another exception occurred:
+1237.4s	119	
+1237.4s	120	Traceback (most recent call last):
+1237.4s	121	  File "/kaggle/working/sg-recover-policy-pilot/20261216T182402579445Z/runtime-code/evaluate_policy_pilot.py", line 230, in <module>
+1237.4s	122	    main()
+1237.4s	123	    ~~~~^^
+1237.4s	124	  File "/kaggle/working/sg-recover-policy-pilot/20261216T182402579445Z/runtime-code/evaluate_policy_pilot.py", line 225, in main
+1237.4s	125	    write_reports(output, episodes, len(config['seeds']))
+1237.4s	126	    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1237.4s	127	  File "/kaggle/working/sg-recover-policy-pilot/20261216T182402579445Z/runtime-code/evaluate_policy_pilot.py", line 81, in write_reports
+1237.4s	128	    axes[0].errorbar(np.arange(len(task_rows)), rates,
+1237.4s	129	    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1237.4s	130	        yerr=np.array([rates-np.array([r['wilson_95_low'] for r in task_rows]),
+1237.4s	131	        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1237.4s	132	                       np.array([r['wilson_95_high'] for r in task_rows])-rates]),
+1237.5s	133	                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1237.5s	134	        fmt='none', color='black', capsize=5)
+1237.5s	135	        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1237.5s	136	  File "/usr/local/lib/python3.13/dist-packages/matplotlib/_api/deprecation.py", line 453, in wrapper
+1237.5s	137	    return func(*args, **kwargs)
+1237.5s	138	  File "/usr/local/lib/python3.13/dist-packages/matplotlib/__init__.py", line 1521, in inner
+1237.5s	139	    return func(
+1237.5s	140	        ax,
+1237.5s	141	        *map(cbook.sanitize_sequence, args),
+1237.5s	142	        **{k: cbook.sanitize_sequence(v) for k, v in kwargs.items()})
+1237.5s	143	  File "/usr/local/lib/python3.13/dist-packages/matplotlib/axes/_axes.py", line 3797, in errorbar
+1237.5s	144	    raise ValueError(
+1237.5s	145	        f"'{dep_axis}err' must not contain negative values")
+1237.5s	146	ValueError: 'yerr' must not contain negative values
+1241.0s	147	Pilot process return code: 1
+1241.0s	148	Inspect failure logs before interpreting success rates. The report ZIP cell remains available.
+1242.6s	149	Traceback (most recent call last):
+1242.6s	150	  File "<string>", line 1, in <module>
+1242.6s	151	    import sys;import papermill as pm;pm.execute_notebook("__notebook__.ipynb","__notebook__.ipynb",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)
+1242.6s	152	                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1242.6s	153	  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 131, in execute_notebook
+1242.6s	154	    raise_for_execution_errors(nb, output_path)
+1242.6s	155	    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+1242.6s	156	  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+1242.6s	157	    raise error
+1242.6s	158	papermill.exceptions.PapermillExecutionError: 
+1242.6s	159	---------------------------------------------------------------------------
+1242.6s	160	Exception encountered at "In [4]":
+1242.6s	161	---------------------------------------------------------------------------
+1242.6s	162	TypeError                                 Traceback (most recent call last)
+1242.6s	163	/tmp/ipykernel_23/2299428291.py in <cell line: 0>()
+1242.6s	164	      8 for path in sorted(folder.glob('*-training-camera-reference.png')): display(Image(filename=str(path)))
+1242.6s	165	      9 for path in sorted(folder.glob('*/*-final.png')): display(Image(filename=str(path)))
+1242.6s	166	---> 10 for path in sorted(folder.glob('*/rollout.mp4')): display(Video(filename=str(path), embed=True, width=600))
+1242.6s	167	
+1242.6s	168	/usr/local/lib/python3.13/dist-packages/IPython/core/display.py in __init__(self, data, url, filename, embed, mimetype, width, height, html_attributes)
+1242.6s	169	   1398             url = data
+1242.6s	170	   1399             data = None
+1242.6s	171	-> 1400         elif os.path.exists(data):
+1242.6s	172	   1401             filename = data
+1242.6s	173	   1402             data = None
+1242.6s	174	
+1242.6s	175	/usr/lib/python3.13/genericpath.py in exists(path)
+1242.6s	176	
+1242.6s	177	TypeError: stat: path should be string, bytes, os.PathLike or integer, not NoneType
+1242.6s	178	
+1244.8s	179	/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+1244.8s	180	  cells[i][c] = re.sub('\\\\\|', '|', cell)
+1245.0s	181	/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+1245.0s	182	  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+1245.8s	183	[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+1245.9s	184	[NbConvertApp] Writing 303063 bytes to __notebook__.ipynb
+1248.3s	185	[NbConvertApp] Converting notebook __notebook__.ipynb to html
+1248.9s	186	[NbConvertApp] Support files will be in __results___files/
+1248.9s	187	[NbConvertApp] Making directory __results___files
+1248.9s	188	[NbConvertApp] Making directory __results___files
+1248.9s	189	[NbConvertApp] Making directory __results___files
+1248.9s	190	[NbConvertApp] Making directory __results___files
+1248.9s	191	[NbConvertApp] Making directory __results___files
+1248.9s	192	[NbConvertApp] Writing 522014 bytes to __results__.html
