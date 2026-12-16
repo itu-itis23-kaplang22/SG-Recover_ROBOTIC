@@ -17,19 +17,19 @@ An alarm or a low score does not guarantee failure/safety. The research question
 - Data preparation, source/file identities, trajectory separation and streaming inputs have passed recorded checks.
 - Both modern simulator tasks passed camera/physics pose-hold checks.
 - The recovery/ranking/calibration core has offline behavioral tests, but is not yet validated with the real trained policy end to end.
-- The full 278M-parameter policy runs on Tesla T4. Can completed the initial 1,000-step training stage; Square reached step 250 and stopped at a storage guard.
+- The full 278M-parameter policy runs on Tesla T4. The latest report confirms completion of the initial 1,000-step stage for both tasks, with exact serialized continuation tests passing.
 - Can's displayed held-out flow MSE improved to approximately 0.1214 on eight fixed windows. No closed-loop task-success rate has been measured.
-- Executed notebook outputs are archived. Actual trained checkpoint files and the later run's full report directory still require recovery/verification from saved cloud artifacts.
+- Executed notebook outputs and the latest complete report directory are archived. Actual trained checkpoint bytes still require preservation/verification in saved cloud outputs.
 
 ## Progress estimate
 
 Approximately **40% of the overall project scope**, a rough engineering/research-work estimate rather than a measured completion fraction, model accuracy or success rate. Planning, data/environment setup and initial implementation/training are substantial, while score fitting, live-policy recovery integration, calibration, controlled evaluation and result-based deliverables remain outstanding.
 
-For the configured first training stage alone, 1,250 of 2,000 optimizer updates are displayed as completed (62.5%). That narrow budget fraction is not overall project completion and is not evidence of sufficient policy quality.
+The configured first training stage completed all 2,000 optimizer updates across both tasks. Completing that narrow budget is not overall project completion and is not evidence of sufficient policy quality.
 
 ## Next decisions
 
-1. Preserve actual weights and make storage/checkpoint continuation reliable; complete Square's initial stage.
+1. Preserve and verify actual weights in durable cloud outputs; retain the measured storage and continuation evidence.
 2. Validate the trained policy's observation/action interface and scene compatibility in live simulation. Measure baseline success and inference/runtime cost before expanding training.
 3. Select longer training/checkpoint settings from measured validation and rollout behavior; freeze the resulting encoder/policy before score fitting.
 4. Train logpZO/RND using fit-only features, calibrate the alarm with separate successful rollouts and integrate physical robot-only rewind/candidate selection.

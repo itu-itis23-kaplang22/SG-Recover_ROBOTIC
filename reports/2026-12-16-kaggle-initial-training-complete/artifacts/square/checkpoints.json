@@ -1,0 +1,68 @@
+{
+  "best": {
+    "file": "best.pt",
+    "step": 1000,
+    "bytes": 1112201407,
+    "sha256": "c123981a812d7f1950156c7ac90992cc956da698c017cfe6900ad3b827d80c79",
+    "identity": {
+      "python": "3.13.16",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "torchvision": "0.26.0+cu130",
+        "numpy": "2.1.3",
+        "scipy": "1.16.3",
+        "h5py": "3.14.0",
+        "robomimic": "0.2.0",
+        "diffusers": "0.35.1",
+        "einops": "0.8.1",
+        "zarr": "2.18.7"
+      },
+      "torch_cuda": "13.0",
+      "gpu": "Tesla T4",
+      "device_count": 2,
+      "source_manifest_sha256": "c5a374841f67858f2cb84c0f9946dbaef7bceed61946d81e453110fe56467430",
+      "trainer_sha256": "36e913d171101276d667e35030bf3c5b41ac1b48ba9161bef610a4ac6c00c82e",
+      "input_implementation_sha256": "ec319941869c9c0d731b8322a0e8d20f8b24e2746ec5cf1273db342f6c8cbf75",
+      "records_implementation_sha256": "10c58ad2ddf529f22f12e384c55fff533c537226f5313764bfc9f487ace40d6e",
+      "task": "square",
+      "source_data_sha256": "08aa2d987061ed6e30da20e64ad8f56c0b8524bf55b516181754b22c271d4f1e",
+      "split_sha256": "164e848ac846dd9e60db288763d9afa0a612307daf39efd665f8269a726582da",
+      "config_sha256": "f23e0d4efa8b250796ef685019324769b6279d1ff586234fd975b6b05c237869",
+      "normalizer_sha256": "4569a0d05539a0718734ef10ebae66828fa86ecc2c269c88da7a9559506bb38f"
+    },
+    "kind": "ema_policy_weights"
+  },
+  "last": {
+    "file": "last.pt",
+    "step": 1000,
+    "bytes": 4449175116,
+    "sha256": "3085fa65df3e1986ad93389be67cdf90667a9d0b24fc3b6b4708596826779f9c",
+    "identity": {
+      "python": "3.13.16",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "torchvision": "0.26.0+cu130",
+        "numpy": "2.1.3",
+        "scipy": "1.16.3",
+        "h5py": "3.14.0",
+        "robomimic": "0.2.0",
+        "diffusers": "0.35.1",
+        "einops": "0.8.1",
+        "zarr": "2.18.7"
+      },
+      "torch_cuda": "13.0",
+      "gpu": "Tesla T4",
+      "device_count": 2,
+      "source_manifest_sha256": "c5a374841f67858f2cb84c0f9946dbaef7bceed61946d81e453110fe56467430",
+      "trainer_sha256": "36e913d171101276d667e35030bf3c5b41ac1b48ba9161bef610a4ac6c00c82e",
+      "input_implementation_sha256": "ec319941869c9c0d731b8322a0e8d20f8b24e2746ec5cf1273db342f6c8cbf75",
+      "records_implementation_sha256": "10c58ad2ddf529f22f12e384c55fff533c537226f5313764bfc9f487ace40d6e",
+      "task": "square",
+      "source_data_sha256": "08aa2d987061ed6e30da20e64ad8f56c0b8524bf55b516181754b22c271d4f1e",
+      "split_sha256": "164e848ac846dd9e60db288763d9afa0a612307daf39efd665f8269a726582da",
+      "config_sha256": "f23e0d4efa8b250796ef685019324769b6279d1ff586234fd975b6b05c237869",
+      "normalizer_sha256": "4569a0d05539a0718734ef10ebae66828fa86ecc2c269c88da7a9559506bb38f"
+    },
+    "kind": "training_continuation"
+  }
+}

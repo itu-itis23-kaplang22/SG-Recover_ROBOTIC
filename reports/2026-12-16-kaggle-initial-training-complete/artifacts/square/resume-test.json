@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "method": "serialized checkpoint, identical next update, exact tensor/state and RNG digest",
+  "resumed_loss": 1.4665504544973373,
+  "uninterrupted_loss": 1.4665504544973373,
+  "resumed_numerical_sha256": "3df235b6d5e64b656cc08f2f0f5659c386aa64ef084b9be0e5ea88e5f8450b07",
+  "uninterrupted_numerical_sha256": "3df235b6d5e64b656cc08f2f0f5659c386aa64ef084b9be0e5ea88e5f8450b07"
+}

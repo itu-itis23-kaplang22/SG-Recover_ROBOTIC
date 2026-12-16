@@ -1,0 +1,3 @@
+task,status,completed_steps,best_ema_flow_mse,elapsed_seconds,parameter_count
+can,completed_stage,1000,0.12138652801513672,1782.9505062800001,278006344
+square,completed_stage,1000,0.11509893089532852,2123.303167294,278006344

@@ -1,0 +1,14 @@
+{
+  "policy": {
+    "device": "cuda:0",
+    "normalizer_devices": [
+      "cuda:0"
+    ]
+  },
+  "ema": {
+    "device": "cuda:0",
+    "normalizer_devices": [
+      "cuda:0"
+    ]
+  }
+}

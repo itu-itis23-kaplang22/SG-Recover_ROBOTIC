@@ -14,7 +14,7 @@ The primary question is whether score-guided selection improves task success ove
 | 2 | Recovery/calibration/ranking core | Behavioral tests pass; synthetic end-to-end run writes evidence | Initial version complete |
 | 3 | Source pin and simulator/training environments | Both tasks render and run 100 control steps | Modern physics/cameras pass; legacy/training compatibility pending |
 | 4 | Dataset preparation | 200 successful demonstrations/task, hashes, schema and 160/40 split | Data and input cloud audits passed; recorded evidence retained |
-| 5 | Policy and score training | Configs, checkpoints, curves and held-out validation recorded | Initial policy stage: Can 1,000 steps, Square 250 interrupted by storage; scores pending |
+| 5 | Policy and score training | Configs, checkpoints, curves and held-out validation recorded | Initial policy stage: both tasks completed 1,000 steps and continuation tests; weights external, score training pending |
 | 6 | Real adapters and rewind | Policy equivalence, robot-only rewind and history refresh validated | Pending |
 | 7 | Perturbations and band calibration | Fixed disturbances and 100+100 successful calibration rollouts/task | Pending |
 | 8 | Throughput pilot | Episodes/hour, VRAM and cost recorded on separate seeds | Pending |

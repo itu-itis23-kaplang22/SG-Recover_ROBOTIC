@@ -1,0 +1,229 @@
+can passed; windows: 17470 4337 max rotation error: 1.69136852141447e-07
+square passed; windows: 22974 5780 max rotation error: 1.6894850562666967e-07
+
+============= Initialized Observation Utils with Obs Spec =============
+
+using obs modality: low_dim with keys: ['robot0_eef_pos', 'robot0_eef_quat', 'robot0_gripper_qpos']
+using obs modality: rgb with keys: ['robot0_eye_in_hand_image', 'agentview_image']
+using obs modality: depth with keys: []
+using obs modality: scan with keys: []
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=None`.
+  warnings.warn(msg)
+Diffusion params: 2.556120e+08
+Vision params: 2.239418e+07
+can step 10 loss 1.113171 peak GiB 5.82
+can step 20 loss 1.214816 peak GiB 5.82
+can step 30 loss 1.158352 peak GiB 5.82
+can step 40 loss 1.013214 peak GiB 5.82
+can step 50 loss 1.210494 peak GiB 5.82
+can step 60 loss 1.181763 peak GiB 5.82
+can step 70 loss 0.995882 peak GiB 5.82
+can step 80 loss 0.999259 peak GiB 5.82
+can step 90 loss 1.025028 peak GiB 5.82
+can step 100 loss 0.982448 peak GiB 5.82
+can step 110 loss 0.775643 peak GiB 5.82
+can step 120 loss 0.597621 peak GiB 5.82
+can step 130 loss 0.422249 peak GiB 5.82
+can step 140 loss 0.3772 peak GiB 5.82
+can step 150 loss 0.343133 peak GiB 5.82
+can step 160 loss 0.294712 peak GiB 5.82
+can step 170 loss 0.269293 peak GiB 5.82
+can step 180 loss 0.384035 peak GiB 5.82
+can step 190 loss 0.308351 peak GiB 5.82
+can step 200 loss 0.356351 peak GiB 5.82
+can step 210 loss 0.277852 peak GiB 5.82
+can step 220 loss 0.32618 peak GiB 5.82
+can step 230 loss 0.347983 peak GiB 5.82
+can step 240 loss 0.354046 peak GiB 5.82
+can step 250 loss 0.390466 peak GiB 5.82
+can step 260 loss 0.234855 peak GiB 5.82
+can step 270 loss 0.257789 peak GiB 5.82
+can step 280 loss 0.370852 peak GiB 5.82
+can step 290 loss 0.317413 peak GiB 5.82
+can step 300 loss 0.211447 peak GiB 5.82
+can step 310 loss 0.303209 peak GiB 5.82
+can step 320 loss 0.243782 peak GiB 5.82
+can step 330 loss 0.213332 peak GiB 5.82
+can step 340 loss 0.174144 peak GiB 5.82
+can step 350 loss 0.143161 peak GiB 5.82
+can step 360 loss 0.238512 peak GiB 5.82
+can step 370 loss 0.174523 peak GiB 5.82
+can step 380 loss 0.233868 peak GiB 5.82
+can step 390 loss 0.156666 peak GiB 5.82
+can step 400 loss 0.151656 peak GiB 5.82
+can step 410 loss 0.276079 peak GiB 5.82
+can step 420 loss 0.167562 peak GiB 5.82
+can step 430 loss 0.21457 peak GiB 5.82
+can step 440 loss 0.259948 peak GiB 5.82
+can step 450 loss 0.273141 peak GiB 5.82
+can step 460 loss 0.122929 peak GiB 5.82
+can step 470 loss 0.153904 peak GiB 5.82
+can step 480 loss 0.185406 peak GiB 5.82
+can step 490 loss 0.111562 peak GiB 5.82
+can step 500 loss 0.096334 peak GiB 5.82
+can step 510 loss 0.151706 peak GiB 5.82
+can step 520 loss 0.12608 peak GiB 5.82
+can step 530 loss 0.134932 peak GiB 5.82
+can step 540 loss 0.197648 peak GiB 5.82
+can step 550 loss 0.109126 peak GiB 5.82
+can step 560 loss 0.098001 peak GiB 5.82
+can step 570 loss 0.20547 peak GiB 5.82
+can step 580 loss 0.078137 peak GiB 5.82
+can step 590 loss 0.105227 peak GiB 5.82
+can step 600 loss 0.101378 peak GiB 5.82
+can step 610 loss 0.121111 peak GiB 5.82
+can step 620 loss 0.080993 peak GiB 5.82
+can step 630 loss 0.089411 peak GiB 5.82
+can step 640 loss 0.102676 peak GiB 5.82
+can step 650 loss 0.280897 peak GiB 5.82
+can step 660 loss 0.19547 peak GiB 5.82
+can step 670 loss 0.11528 peak GiB 5.82
+can step 680 loss 0.091033 peak GiB 5.82
+can step 690 loss 0.103462 peak GiB 5.82
+can step 700 loss 0.19235 peak GiB 5.82
+can step 710 loss 0.149572 peak GiB 5.82
+can step 720 loss 0.100663 peak GiB 5.82
+can step 730 loss 0.200832 peak GiB 5.82
+can step 740 loss 0.200222 peak GiB 5.82
+can step 750 loss 0.091936 peak GiB 5.82
+can step 760 loss 0.126631 peak GiB 5.82
+can step 770 loss 0.134576 peak GiB 5.82
+can step 780 loss 0.091643 peak GiB 5.82
+can step 790 loss 0.11529 peak GiB 5.82
+can step 800 loss 0.078333 peak GiB 5.82
+can step 810 loss 0.098049 peak GiB 5.82
+can step 820 loss 0.180443 peak GiB 5.82
+can step 830 loss 0.052243 peak GiB 5.82
+can step 840 loss 0.173896 peak GiB 5.82
+can step 850 loss 0.045016 peak GiB 5.82
+can step 860 loss 0.073444 peak GiB 5.82
+can step 870 loss 0.10021 peak GiB 5.82
+can step 880 loss 0.080149 peak GiB 5.82
+can step 890 loss 0.080262 peak GiB 5.82
+can step 900 loss 0.082212 peak GiB 5.82
+can step 910 loss 0.167484 peak GiB 5.82
+can step 920 loss 0.088916 peak GiB 5.82
+can step 930 loss 0.159566 peak GiB 5.82
+can step 940 loss 0.077802 peak GiB 5.82
+can step 950 loss 0.115914 peak GiB 5.82
+can step 960 loss 0.079813 peak GiB 5.82
+can step 970 loss 0.084097 peak GiB 5.82
+can step 980 loss 0.229598 peak GiB 5.82
+can step 990 loss 0.101504 peak GiB 5.82
+can step 1000 loss 0.11288 peak GiB 5.82
+
+============= Initialized Observation Utils with Obs Spec =============
+
+using obs modality: low_dim with keys: ['robot0_eef_pos', 'robot0_eef_quat', 'robot0_gripper_qpos']
+using obs modality: rgb with keys: ['robot0_eye_in_hand_image', 'agentview_image']
+using obs modality: depth with keys: []
+using obs modality: scan with keys: []
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=None`.
+  warnings.warn(msg)
+Diffusion params: 2.556120e+08
+Vision params: 2.239418e+07
+square step 10 loss 1.214017 peak GiB 5.82
+square step 20 loss 1.259202 peak GiB 5.82
+square step 30 loss 1.142157 peak GiB 5.82
+square step 40 loss 1.040931 peak GiB 5.82
+square step 50 loss 1.222592 peak GiB 5.82
+square step 60 loss 1.185687 peak GiB 5.82
+square step 70 loss 1.031566 peak GiB 5.82
+square step 80 loss 1.024464 peak GiB 5.82
+square step 90 loss 0.973866 peak GiB 5.82
+square step 100 loss 1.019031 peak GiB 5.82
+square step 110 loss 0.890302 peak GiB 5.82
+square step 120 loss 0.656278 peak GiB 5.82
+square step 130 loss 0.487467 peak GiB 5.82
+square step 140 loss 0.446493 peak GiB 5.82
+square step 150 loss 0.370196 peak GiB 5.82
+square step 160 loss 0.382085 peak GiB 5.82
+square step 170 loss 0.270996 peak GiB 5.82
+square step 180 loss 0.396669 peak GiB 5.82
+square step 190 loss 0.390667 peak GiB 5.82
+square step 200 loss 0.435507 peak GiB 5.82
+square step 210 loss 0.268102 peak GiB 5.82
+square step 220 loss 0.351128 peak GiB 5.82
+square step 230 loss 0.356267 peak GiB 5.82
+square step 240 loss 0.359553 peak GiB 5.82
+square step 250 loss 0.425728 peak GiB 5.82
+square step 260 loss 0.231214 peak GiB 5.82
+square step 270 loss 0.345826 peak GiB 5.82
+square step 280 loss 0.459476 peak GiB 5.82
+square step 290 loss 0.368421 peak GiB 5.82
+square step 300 loss 0.17648 peak GiB 5.82
+square step 310 loss 0.371724 peak GiB 5.82
+square step 320 loss 0.269173 peak GiB 5.82
+square step 330 loss 0.254409 peak GiB 5.82
+square step 340 loss 0.194283 peak GiB 5.82
+square step 350 loss 0.228321 peak GiB 5.82
+square step 360 loss 0.219595 peak GiB 5.82
+square step 370 loss 0.150449 peak GiB 5.82
+square step 380 loss 0.231459 peak GiB 5.82
+square step 390 loss 0.241274 peak GiB 5.82
+square step 400 loss 0.163118 peak GiB 5.82
+square step 410 loss 0.296777 peak GiB 5.82
+square step 420 loss 0.196959 peak GiB 5.82
+square step 430 loss 0.313029 peak GiB 5.82
+square step 440 loss 0.275564 peak GiB 5.82
+square step 450 loss 0.280816 peak GiB 5.82
+square step 460 loss 0.125605 peak GiB 5.82
+square step 470 loss 0.218175 peak GiB 5.82
+square step 480 loss 0.187161 peak GiB 5.82
+square step 490 loss 0.156954 peak GiB 5.82
+square step 500 loss 0.112959 peak GiB 5.82
+square step 510 loss 0.194759 peak GiB 5.82
+square step 520 loss 0.129921 peak GiB 5.82
+square step 530 loss 0.182619 peak GiB 5.82
+square step 540 loss 0.288427 peak GiB 5.82
+square step 550 loss 0.145992 peak GiB 5.82
+square step 560 loss 0.101262 peak GiB 5.82
+square step 570 loss 0.228909 peak GiB 5.82
+square step 580 loss 0.121262 peak GiB 5.82
+square step 590 loss 0.145159 peak GiB 5.82
+square step 600 loss 0.099737 peak GiB 5.82
+square step 610 loss 0.151643 peak GiB 5.82
+square step 620 loss 0.136225 peak GiB 5.82
+square step 630 loss 0.143008 peak GiB 5.82
+square step 640 loss 0.10187 peak GiB 5.82
+square step 650 loss 0.299667 peak GiB 5.82
+square step 660 loss 0.165364 peak GiB 5.82
+square step 670 loss 0.156664 peak GiB 5.82
+square step 680 loss 0.111019 peak GiB 5.82
+square step 690 loss 0.162099 peak GiB 5.82
+square step 700 loss 0.205341 peak GiB 5.82
+square step 710 loss 0.141663 peak GiB 5.82
+square step 720 loss 0.197987 peak GiB 5.82
+square step 730 loss 0.223587 peak GiB 5.82
+square step 740 loss 0.21885 peak GiB 5.82
+square step 750 loss 0.14362 peak GiB 5.82
+square step 760 loss 0.133068 peak GiB 5.82
+square step 770 loss 0.147462 peak GiB 5.82
+square step 780 loss 0.12501 peak GiB 5.82
+square step 790 loss 0.13561 peak GiB 5.82
+square step 800 loss 0.152968 peak GiB 5.82
+square step 810 loss 0.127369 peak GiB 5.82
+square step 820 loss 0.197986 peak GiB 5.82
+square step 830 loss 0.113987 peak GiB 5.82
+square step 840 loss 0.173642 peak GiB 5.82
+square step 850 loss 0.093954 peak GiB 5.82
+square step 860 loss 0.101137 peak GiB 5.82
+square step 870 loss 0.138629 peak GiB 5.82
+square step 880 loss 0.080029 peak GiB 5.82
+square step 890 loss 0.076281 peak GiB 5.82
+square step 900 loss 0.070038 peak GiB 5.82
+square step 910 loss 0.199836 peak GiB 5.82
+square step 920 loss 0.093904 peak GiB 5.82
+square step 930 loss 0.225786 peak GiB 5.82
+square step 940 loss 0.070614 peak GiB 5.82
+square step 950 loss 0.101156 peak GiB 5.82
+square step 960 loss 0.062372 peak GiB 5.82
+square step 970 loss 0.112694 peak GiB 5.82
+square step 980 loss 0.236934 peak GiB 5.82
+square step 990 loss 0.111531 peak GiB 5.82
+square step 1000 loss 0.173285 peak GiB 5.82
+FINAL STATUS: completed_stage

@@ -2,6 +2,10 @@
 
 Dates use the Europe/Istanbul project calendar. This log records completed work; planned tasks are identified explicitly. Actual commits, raw outputs and evidence inventories supplement these narratives.
 
+## 2026-12-16 / Initial training completed for Can and Square
+
+Imported the latest 103-file report archive. Verified both 1,000-row canonical training histories, completed-stage manifests, exact serialized continuation digest matches and executed source identities. Preserved 18 PNG and eight SVG outputs with original/published inventories. Actual checkpoint weights are excluded from the report ZIP; recorded metadata lists four files totaling approximately 11.12 GB. These must remain in durable saved cloud outputs, outside Git. Closed-loop manipulation success has not yet been evaluated.
+
 ## 2026-12-16 / Executed notebook evidence and project overview
 
 Preserved the supplied 2.32 MB executed notebook byte-for-byte, extracted its 17 PNG outputs without modifying image bytes and recorded per-file provenance. The displayed later run completed Can's initial 1,000-step stage and stopped Square at step 250 due to checkpoint storage requirements. The earlier report ZIP belongs to a different failed run; documented differences between notebook displays, complete metric artifacts and actual model weights.
