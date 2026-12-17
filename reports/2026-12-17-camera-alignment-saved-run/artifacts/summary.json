@@ -1,0 +1,40 @@
+{
+  "kind": "closed_loop_policy_pilot",
+  "status": "completed_pilot",
+  "episodes": [
+    {
+      "task": "can",
+      "seed": 21001,
+      "status": "completed",
+      "success": false,
+      "control_steps": 400,
+      "plans": 50,
+      "termination": "environment_done",
+      "reward_sum": 0.0,
+      "inference_seconds": 280.5534259809998,
+      "peak_gpu_allocated_gib": 1.1522622108459473,
+      "wall_seconds": 382.962925135
+    },
+    {
+      "task": "square",
+      "seed": 21001,
+      "status": "completed",
+      "success": false,
+      "control_steps": 400,
+      "plans": 50,
+      "termination": "environment_done",
+      "reward_sum": 0.0,
+      "inference_seconds": 276.9813524290006,
+      "peak_gpu_allocated_gib": 1.1522622108459473,
+      "wall_seconds": 356.66280537700004
+    }
+  ],
+  "recovery_enabled": false,
+  "main_benchmark": false,
+  "tasks": [
+    "can",
+    "square"
+  ],
+  "planned_episodes": 2,
+  "elapsed_seconds": 799.402599074
+}

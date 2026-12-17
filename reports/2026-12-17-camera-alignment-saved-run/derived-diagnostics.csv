@@ -1,0 +1,3 @@
+task,seed,steps,success,mean_immediate_position_error_m,p95_immediate_position_error_m,maximum_immediate_position_error_m,raw_gripper_min,raw_gripper_max,raw_gripper_outside_unit_fraction,positive_command_fraction
+can,21001,400,False,0.03830247079122051,0.07865773798365476,0.1721294175394091,-1.3386244773864746,0.12713703513145447,0.255,0.005
+square,21001,400,False,0.04236824832025552,0.08648725166069891,0.12681975860935824,-1.6780930757522583,1.790527582168579,0.4125,0.435

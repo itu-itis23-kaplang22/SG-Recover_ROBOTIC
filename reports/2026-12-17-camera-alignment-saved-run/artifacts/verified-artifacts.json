@@ -1,0 +1,14 @@
+{
+  "can": {
+    "checkpoint_sha256": "25baec48a76eaf37b43669b4d09466aeb401f9ae4f3acb99f09f251d9fb6fd05",
+    "checkpoint_bytes": 1112201407,
+    "training_step": 1000,
+    "source_data_sha256": "6eb74b811a47c94a4409aa6f8f070b172dd8bd2d5190d020209b515b97573e03"
+  },
+  "square": {
+    "checkpoint_sha256": "c123981a812d7f1950156c7ac90992cc956da698c017cfe6900ad3b827d80c79",
+    "checkpoint_bytes": 1112201407,
+    "training_step": 1000,
+    "source_data_sha256": "08aa2d987061ed6e30da20e64ad8f56c0b8524bf55b516181754b22c271d4f1e"
+  }
+}

@@ -1,8 +1,8 @@
-# Project status - December 17, 2026
+# Project status - December 18, 2026
 
 ## Latest verified progress
 
-The corrected camera-input pilot completed one 400-step episode per task: Can 0/1 and Square 0/1, with no notebook execution errors. The executed source contains the row-convention correction; it was insufficient to produce success in these trials. The unchanged notebook, five figures, two videos and displayed summary are archived in [the December 17 evidence record](reports/2026-12-17-camera-alignment-pilot/README.md). The full per-step report ZIP is still pending import. Follow the [baseline diagnosis plan](docs/BASELINE_DIAGNOSIS.md) before another training or rollout job.
+The corrected camera-input pilot completed one 400-step episode per task: Can 0/1 and Square 0/1, with no notebook execution errors. The executed source contains the row-convention correction; it was insufficient to produce success in these trials. The unchanged notebook, five figures, two videos and displayed summary are archived in [the December 17 evidence record](reports/2026-12-17-camera-alignment-pilot/README.md). The separately saved run report is now imported with complete per-step records: [saved-run evidence](reports/2026-12-17-camera-alignment-saved-run/README.md). Can produced positive gripper commands in only 2/400 steps; this is a diagnostic clue, not a proven actuator or learning defect. Notebook [07](notebooks/07_recorded_policy_diagnostic.ipynb) prepares 24 frozen recorded-observation predictions with physical metrics and diagnostic controls. All 60 local tests pass; its GPU execution remains pending.
 
 ### Historical milestones
 
@@ -50,7 +50,7 @@ Establish baseline manipulation capability and legacy/modern scene compatibility
 
 ## Next concrete step
 
-Import the saved camera-alignment report ZIP and inspect per-step tracking/action records. Then run the bounded recorded-observation diagnostic described in [BASELINE_DIAGNOSIS.md](docs/BASELINE_DIAGNOSIS.md). Do not repeat data preparation, initial training or the completed alignment pilot to recover existing outputs. No new diagnostic or continuation run has been executed locally.
+Run [notebook 07](notebooks/07_recorded_policy_diagnostic.ipynb) with the original demonstration Dataset and completed training output attached. Follow [the execution guide](docs/RECORDED_POLICY_DIAGNOSTIC.md), retain the saved version and return its small diagnostic report ZIP. Do not repeat data preparation, initial training or the completed alignment pilot to recover existing outputs. No new diagnostic or continuation run has been executed locally.
 
 ## Environments and scope
 

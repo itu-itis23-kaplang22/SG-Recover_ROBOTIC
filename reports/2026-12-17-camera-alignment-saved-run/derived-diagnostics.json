@@ -1,0 +1,28 @@
+[
+  {
+    "task": "can",
+    "seed": 21001,
+    "steps": 400,
+    "success": false,
+    "mean_immediate_position_error_m": 0.03830247079122051,
+    "p95_immediate_position_error_m": 0.07865773798365476,
+    "maximum_immediate_position_error_m": 0.1721294175394091,
+    "raw_gripper_min": -1.3386244773864746,
+    "raw_gripper_max": 0.12713703513145447,
+    "raw_gripper_outside_unit_fraction": 0.255,
+    "positive_command_fraction": 0.005
+  },
+  {
+    "task": "square",
+    "seed": 21001,
+    "steps": 400,
+    "success": false,
+    "mean_immediate_position_error_m": 0.04236824832025552,
+    "p95_immediate_position_error_m": 0.08648725166069891,
+    "maximum_immediate_position_error_m": 0.12681975860935824,
+    "raw_gripper_min": -1.6780930757522583,
+    "raw_gripper_max": 1.790527582168579,
+    "raw_gripper_outside_unit_fraction": 0.4125,
+    "positive_command_fraction": 0.435
+  }
+]

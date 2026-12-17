@@ -1,0 +1,122 @@
+[
+  {
+    "step": 1,
+    "reward": 0.0,
+    "eef_drift_m": 1.0605839405894105e-09,
+    "done": false
+  },
+  {
+    "step": 2,
+    "reward": 0.0,
+    "eef_drift_m": 2.4084899638887387e-09,
+    "done": false
+  },
+  {
+    "step": 3,
+    "reward": 0.0,
+    "eef_drift_m": 3.74759841293103e-09,
+    "done": false
+  },
+  {
+    "step": 4,
+    "reward": 0.0,
+    "eef_drift_m": 5.0832591769210825e-09,
+    "done": false
+  },
+  {
+    "step": 5,
+    "reward": 0.0,
+    "eef_drift_m": 6.40949232558795e-09,
+    "done": false
+  },
+  {
+    "step": 6,
+    "reward": 0.0,
+    "eef_drift_m": 7.724281254924983e-09,
+    "done": false
+  },
+  {
+    "step": 7,
+    "reward": 0.0,
+    "eef_drift_m": 9.019693741576366e-09,
+    "done": false
+  },
+  {
+    "step": 8,
+    "reward": 0.0,
+    "eef_drift_m": 1.0288990818425753e-08,
+    "done": false
+  },
+  {
+    "step": 9,
+    "reward": 0.0,
+    "eef_drift_m": 1.1530404495468694e-08,
+    "done": false
+  },
+  {
+    "step": 10,
+    "reward": 0.0,
+    "eef_drift_m": 1.2743860542112013e-08,
+    "done": false
+  },
+  {
+    "step": 11,
+    "reward": 0.0,
+    "eef_drift_m": 1.3929789122666375e-08,
+    "done": false
+  },
+  {
+    "step": 12,
+    "reward": 0.0,
+    "eef_drift_m": 1.5088755343063512e-08,
+    "done": false
+  },
+  {
+    "step": 13,
+    "reward": 0.0,
+    "eef_drift_m": 1.622139615096967e-08,
+    "done": false
+  },
+  {
+    "step": 14,
+    "reward": 0.0,
+    "eef_drift_m": 1.7328178659520974e-08,
+    "done": false
+  },
+  {
+    "step": 15,
+    "reward": 0.0,
+    "eef_drift_m": 1.8409746126012866e-08,
+    "done": false
+  },
+  {
+    "step": 16,
+    "reward": 0.0,
+    "eef_drift_m": 1.946665667815192e-08,
+    "done": false
+  },
+  {
+    "step": 17,
+    "reward": 0.0,
+    "eef_drift_m": 2.0499450080549232e-08,
+    "done": false
+  },
+  {
+    "step": 18,
+    "reward": 0.0,
+    "eef_drift_m": 2.1508656174875273e-08,
+    "done": false
+  },
+  {
+    "step": 19,
+    "reward": 0.0,
+    "eef_drift_m": 2.2494791429443127e-08,
+    "done": false
+  },
+  {
+    "step": 20,
+    "reward": 0.0,
+    "eef_drift_m": 2.3458360942665e-08,
+    "done": true
+  }
+]

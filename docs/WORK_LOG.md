@@ -2,6 +2,14 @@
 
 Dates use the Europe/Istanbul project calendar. This log records completed work; planned tasks are identified explicitly. Actual commits, raw outputs and evidence inventories supplement these narratives.
 
+## 2026-12-18 / Full alignment report imported and bounded policy diagnosis prepared
+
+Imported all 84 files from saved run `20261217T203010090665Z`, preserving original/published identities and the private original ZIP. This differs from the earlier executed notebook run and repeats the same seeds; do not treat it as additional independent evidence. Verified runtime runner/adapter and pinned source hashes. Derived per-step position/gripper summaries and plots. Can's positive raw gripper command appeared on 2/400 steps; tracking differences include transient motion and do not independently prove a controller defect.
+
+Implemented CPU-testable physical action metrics and a single self-contained GPU notebook for 24 frozen predictions on distinct recorded fit/validation trajectories. It verifies fit-only normalizer consistency, records two seeded predictions per window and compares simple diagnostic references. It exports all action errors, class counts, tables, source identities, camera/action plots and HTML/Markdown reports, with ZIP creation before optional preview. No training, simulator or score fitting is launched by this diagnostic.
+
+The graph index does not cover this project; relevant code was inspected directly. The first local test invocation lacked the required src import path; rerunning with the normal project PYTHONPATH passed all 60 tests. Actual GPU execution of the new diagnostic remains pending; no manipulation fix or convergence claim is made.
+
 ## 2026-12-17 / Corrected camera pilot completed without manipulation success
 
 Preserved the owner's executed notebook byte-for-byte and extracted five PNG figures and two MP4 clips with hashes. Both tasks completed 400 steps and 50 plans with no cell errors: Can 0/1 and Square 0/1 on seed 21001. The embedded implementation includes the image-row correction. Inspected nine frames per clip; no completed transfer/placement is visible. The notebook created its small report ZIP, but that separate full record has not yet been supplied.

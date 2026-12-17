@@ -1,0 +1,14 @@
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /tmp/sg-recover-pilot-runtime-20261217T203010090665Z/venv/lib/python3.13/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+[robosuite WARNING] Could not import robosuite_models. Some robots may not be available. If you want to use these robots, please install robosuite_models from source (https://github.com/ARISE-Initiative/robosuite_models) or through pip install. (__init__.py:30)
+[robosuite WARNING] Could not load the mink-based whole-body IK. Make sure you install related import properly, otherwise you will not be able to use the default IK controller setting for GR1 robot. (__init__.py:40)
+can: constructing simulator (egl)
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-pilot-runtime-20261217T203010090665Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+can: simulator reset; starting 20 control steps
+can: 20/20 control steps
+square: constructing simulator (egl)
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-pilot-runtime-20261217T203010090665Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+square: simulator reset; starting 20 control steps
+square: 20/20 control steps
+{"can": "passed", "square": "passed"}

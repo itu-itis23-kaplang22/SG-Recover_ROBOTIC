@@ -1,0 +1,3 @@
+task,completed_episodes,planned_episodes,attempted_episodes,error_episodes,completion_fraction,successes,success_rate,wilson_95_low,wilson_95_high,mean_control_steps,mean_wall_seconds
+can,1,1,1,0,1.0,0,0.0,0.0,0.7934506856227626,400.0,382.962925135
+square,1,1,1,0,1.0,0,0.0,0.0,0.7934506856227626,400.0,356.66280537700004
