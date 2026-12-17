@@ -2,6 +2,12 @@
 
 Dates use the Europe/Istanbul project calendar. This log records completed work; planned tasks are identified explicitly. Actual commits, raw outputs and evidence inventories supplement these narratives.
 
+## 2026-12-17 / Corrected camera pilot completed without manipulation success
+
+Preserved the owner's executed notebook byte-for-byte and extracted five PNG figures and two MP4 clips with hashes. Both tasks completed 400 steps and 50 plans with no cell errors: Can 0/1 and Square 0/1 on seed 21001. The embedded implementation includes the image-row correction. Inspected nine frames per clip; no completed transfer/placement is visible. The notebook created its small report ZIP, but that separate full record has not yet been supplied.
+
+Recorded a bounded baseline diagnosis plan: frozen-policy errors on recorded observations, physical component metrics, fit-only reference predictors, interface/scene audit and decision gates for any continuation. The initial 1,000-update budget is not convergence evidence. No new training, diagnostic inference, calibration or recovery experiment was executed during this review. Existing source code is unchanged.
+
 ## 2026-12-16 / Square pilot complete and RGB row convention corrected
 
 Imported the completed 91-file Square report: three 400-step trials, 50 plans each, no success. Verified source identities and the recorded loaded model hash; inspected the silent 20.05-second video and reference/live images. CUDA inference and Mesa llvmpipe rendering are distinct workloads.

@@ -1,8 +1,12 @@
-# Project status - December 16, 2026
+# Project status - December 17, 2026
 
 ## Latest verified progress
 
-The completed Square pilot is archived in `reports/2026-12-16-square-policy-pilot`: three 400-step trials, 0/3 success, with full records and video. Source inspection and image comparison identified a concrete live-input defect: raw OpenGL rows were not reversed like robomimic's stored dataset observations. The adapter now performs one explicit row conversion, with a no-double-flip regression, and notebook 06 prepares one corrected trial per task. Actual corrected-policy performance is unmeasured. Earlier 0/3 results characterize the old misoriented interface, not necessarily the trained policy with correct inputs.
+The corrected camera-input pilot completed one 400-step episode per task: Can 0/1 and Square 0/1, with no notebook execution errors. The executed source contains the row-convention correction; it was insufficient to produce success in these trials. The unchanged notebook, five figures, two videos and displayed summary are archived in [the December 17 evidence record](reports/2026-12-17-camera-alignment-pilot/README.md). The full per-step report ZIP is still pending import. Follow the [baseline diagnosis plan](docs/BASELINE_DIAGNOSIS.md) before another training or rollout job.
+
+### Historical milestones
+
+The following dated narrative records earlier states. References below to pending data, GPU training or corrected-pilot execution are historical, not the current task list.
 
 The saved Version #1 log now confirms Can 0/3 over three 400-step trials, followed by a report-plotting exception and an IPython Video preview exception. Square never started, and the original later ZIP cell never executed. These are report/display defects, not a model-training interruption. Evidence is retained in `reports/2026-12-16-policy-pilot-confirmed-log`. Corrected notebooks archive before preview, guard video display and provide a Square-only follow-up to avoid repeating completed Can trials. Actual video/per-step artifact recovery and the corrected Square GPU pilot remain pending.
 
@@ -42,19 +46,15 @@ The dated sections below retain earlier milestones; this record supersedes earli
 
 ## Pending
 
-Dataset content download, SHA-256/schema verification and 160/40 trajectory split; legacy/modern scene compatibility; actual policy/score adapters; CUDA training setup; policy/logpZO/RND training; successful-rollout calibration; throughput pilot; paired main experiments; final analysis, report, presentation and videos.
+Establish baseline manipulation capability and legacy/modern scene compatibility; diagnose frozen predictions on recorded observations; select any justified training continuation; fit logpZO/RND; integrate live robot-only recovery; collect successful independent calibration rollouts; lock throughput/paired experiments; complete final analysis, report, presentation and videos.
 
 ## Next concrete step
 
-Run the English [data preparation notebook](notebooks/01_prepare_dataset.ipynb) in a private Kaggle CPU notebook with Internet enabled. Save the output version, inspect the preparation manifest and create a private Dataset from the `sg-recover-dataset` directory after a passing audit. The earlier [preflight notebook](notebooks/00_kaggle_preflight.ipynb) remains available for a lightweight runtime/metadata check. See [data preparation](docs/DATA_PREPARATION.md).
-
-No Kaggle Dataset or training job has been created by this project yet. The data-preparation code passed offline fixtures and a bounded live header probe; a full Kaggle download/audit is still pending. Neither notebook performs model training.
-
-The local C: drive had approximately 6.17 GB free at inspection; data, CUDA dependencies, caches and checkpoints exceed that working budget. Large downloads have not been started locally.
+Import the saved camera-alignment report ZIP and inspect per-step tracking/action records. Then run the bounded recorded-observation diagnostic described in [BASELINE_DIAGNOSIS.md](docs/BASELINE_DIAGNOSIS.md). Do not repeat data preparation, initial training or the completed alignment pilot to recover existing outputs. No new diagnostic or continuation run has been executed locally.
 
 ## Environments and scope
 
-The Windows core environment and Linux simulator environment are separate. The latter lives at `/home/burak/.local/share/sg-recover/venv-sim`. NVIDIA is visible in WSL, but the verified EGL renderer was Mesa llvmpipe on CPU. Torch/CUDA training is not yet verified.
+The Windows core environment and Linux simulator environment are separate. The latter lives at `/home/burak/.local/share/sg-recover/venv-sim`. NVIDIA is visible in WSL, but the verified EGL renderer was Mesa llvmpipe on CPU. The full model and exact serialized continuation were subsequently verified on Kaggle Tesla T4; no local Torch/CUDA training is claimed.
 
 ```powershell
 .\scripts\run.ps1 test

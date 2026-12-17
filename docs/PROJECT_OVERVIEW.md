@@ -18,7 +18,7 @@ An alarm or a low score does not guarantee failure/safety. The research question
 - Both modern simulator tasks passed camera/physics pose-hold checks.
 - The recovery/ranking/calibration core has offline behavioral tests, but is not yet validated with the real trained policy end to end.
 - The full 278M-parameter policy runs on Tesla T4. The latest report confirms completion of the initial 1,000-step stage for both tasks, with exact serialized continuation tests passing.
-- Can's displayed held-out flow MSE improved to approximately 0.1214 on eight fixed windows. The old deployed interface achieved 0/3 for each task, but video/source review found that live RGB rows were inverted relative to stored training images. Correct-input baseline capability remains unmeasured; notebook 06 tests the fix with one matched seed per task before expanding training.
+- Can's displayed held-out flow MSE improved to approximately 0.1214 on eight fixed windows. The old deployed interface achieved 0/3 for each task, but video/source review found that live RGB rows were inverted relative to stored training images. Notebook 06 subsequently completed one corrected-input trial per task, both unsuccessful at 400 steps. The correction alone did not establish baseline capability; recorded-observation diagnostics and interface checks are the next gate.
 - Executed notebook outputs and complete report/video evidence are archived. Pilots loaded checkpoints from saved cloud outputs and recorded hash checks; actual weight bytes remain external to Git.
 
 ## Progress estimate
@@ -30,7 +30,7 @@ The configured first training stage completed all 2,000 optimizer updates across
 ## Next decisions
 
 1. Preserve and verify actual weights in durable cloud outputs; retain the measured storage and continuation evidence.
-2. Validate the trained policy's observation/action interface and scene compatibility in live simulation. Measure baseline success and inference/runtime cost before expanding training.
+2. Follow [the baseline diagnosis plan](BASELINE_DIAGNOSIS.md): compare frozen predictions on recorded held-out observations and inspect the completed pilot action records before another live run or training extension.
 3. Select longer training/checkpoint settings from measured validation and rollout behavior; freeze the resulting encoder/policy before score fitting.
 4. Train logpZO/RND using fit-only features, calibrate the alarm with separate successful rollouts and integrate physical robot-only rewind/candidate selection.
 5. Run a throughput/perturbation pilot, lock the paired protocol within the available compute budget, then run main comparisons and statistical analyses.

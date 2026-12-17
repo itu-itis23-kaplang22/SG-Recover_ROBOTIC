@@ -1,5 +1,9 @@
 # Kaggle notebooks
 
+## Current result: December 17
+
+The corrected camera-alignment notebook completed one unsuccessful 400-step trial per task, with no cell errors. Its [executed evidence](../reports/2026-12-17-camera-alignment-pilot/README.md) is archived. The row-convention fix alone was insufficient. Follow the [baseline diagnosis plan](../docs/BASELINE_DIAGNOSIS.md) before further GPU work. Earlier preparation and pending-run descriptions below are retained as historical workflow context.
+
 ## Check corrected camera orientation next
 
 The Square follow-up completed 0/3, and source/video inspection identified a vertical-row convention defect in the live interface. Use [06_camera_alignment_pilot.ipynb](06_camera_alignment_pilot.ipynb) for one matched seed per task with corrected RGB rows and unchanged model weights. Attach the same Dataset and completed SG-04 training output; select GPU/Internet and Save & Run All once. It produces `sg-recover-camera-alignment-report.zip` before previews. No retraining is performed. The corrected GPU effect is not yet measured; see [the diagnosis](../reports/2026-12-16-square-policy-pilot/README.md).

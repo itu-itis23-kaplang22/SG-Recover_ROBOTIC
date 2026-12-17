@@ -1,5 +1,9 @@
 # Saved-policy closed-loop pilot
 
+## Current result: December 17
+
+The corrected camera-alignment notebook completed one unsuccessful 400-step trial per task, with no cell errors. Its [executed evidence](../reports/2026-12-17-camera-alignment-pilot/README.md) is archived. The row-convention fix alone was insufficient. Follow the [baseline diagnosis plan](../docs/BASELINE_DIAGNOSIS.md) before further GPU work. Earlier preparation and pending-run descriptions below are retained as historical workflow context.
+
 [Notebook 05](../notebooks/05_policy_rollout_pilot.ipynb) performs the next diagnostic step after initial training: execute the frozen best EMA policy in the modern simulator and measure actual task outcomes. It does not retrain, fit score models or enable recovery.
 
 ## Inputs and execution
