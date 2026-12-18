@@ -2,6 +2,14 @@
 
 Dates use the Europe/Istanbul project calendar. This log records completed work; planned tasks are identified explicitly. Actual commits, raw outputs and evidence inventories supplement these narratives.
 
+## 2026-12-18 / Integrated Can continuation and paired comparison notebook
+
+Implemented a single standalone notebook for parent/source/runtime verification, full Can state restore, explicit stage-local schedule, exact serialized next-update gate, bounded continuation, recorded before/after action diagnostics, and three matched live trials per policy with all six videos. The pinned original trainer/data/normalizer sources retain their original hashes; a separate wrapper records parent/new identities and preserves optimizer moments, EMA age, scaler and random streams. The inherited display-only training camera flip is corrected in the stage preview without changing training data.
+
+Added single-task artifact eligibility and explicit paused-stage evaluation while retaining the default strict completed-stage behavior. Checkpoints are atomic with disk guards; canonical update/window records flush incrementally. Report/ZIP refreshes occur at phase boundaries, plotting errors are isolated, final process-log hashes are refreshed and optional previews occur after archival. New best/last weights remain outside the small ZIP in the saved output. Optional paused-stage continuation requires exact metadata and serialization-certificate identities.
+
+Local tests cover schedule/config invariants, distinct panels, pairing, checkpoint eligibility, archive byte retention/exclusion, partial reports and actual subprocess orchestration with explicit replacement child fixtures. The initial archive test fixture assumed LF on Windows; writing fixture bytes fixed the cross-platform assertion. These are local implementation checks, not GPU learning or robot results. All 69 local tests passed, including real orchestration with replacement child fixtures. The new integrated GPU run is pending.
+
 ## 2026-12-18 / Full diagnostic archive verified and intervention specified
 
 Imported all 71 report files from saved run `20261218T151556455989Z`, retained the original ZIP privately and recorded original/published hashes. Verified executed source/upstream and fit-normalizer identities, all 24 prediction shapes/finiteness, and independently recomputed physical position/rotation/sign metrics from raw predictions. Saved-run values agree with the earlier notebook's rounded displays; repeated windows/seeds are not new independent evidence.

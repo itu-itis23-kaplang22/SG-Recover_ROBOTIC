@@ -1,5 +1,7 @@
 # Proposed bounded Can baseline extension
 
+This specification has subsequently been implemented in [notebook 08](../notebooks/08_can_continue_compare.ipynb). See [the execution guide](CAN_CONTINUATION_NOTEBOOK.md). The proposal-time descriptions below retain the decision record; actual new GPU execution remains pending.
+
 ## Decision and current evidence
 
 The [complete recorded-observation report](../reports/2026-12-18-recorded-policy-diagnostic-saved-run/README.md) verifies nontrivial learned behavior but substantial physical errors, including poor fit windows. Can's recorded command-sign behavior is relatively consistent, so a Can-first intervention lets us inspect position/orientation learning without simultaneously changing tasks. This does not claim Can is guaranteed to succeed after more training.

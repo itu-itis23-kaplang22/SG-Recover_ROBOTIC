@@ -102,7 +102,8 @@ def main():
     write_json(output/'summary.json', summary)
     started = time.perf_counter()
     try:
-        artifacts = validate_training_artifacts(args.artifacts)
+        artifacts = validate_training_artifacts(args.artifacts, tasks=tasks,
+            allow_paused=config.get('allow_paused_training', False))
         dataset_manifest = json.loads((Path(args.dataset)/'manifest.json').read_text())
         verified = {}
         for task in tasks:
@@ -147,7 +148,7 @@ def main():
                         legacy_scene_equivalence_verified=False, policy_quaternion='robot0_eef_quat (legacy body)',
                         controller_pose='grip site; absolute world xyz/axis-angle', image_vertical_flip_for_inference=True,
                         raw_image_convention='opengl', policy_image_convention='opencv'))
-                    if episode_index == 0:
+                    if episode_index == 0 or config.get('save_all_videos', False):
                         import imageio.v2 as imageio
                         writer = imageio.get_writer(str(directory/'rollout.mp4'), fps=20, codec='libx264', macro_block_size=1)
                     def frame(observation, step):

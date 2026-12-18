@@ -42,14 +42,17 @@ class ObservationHistory:
                 for key in self.frames[0]}
 
 
-def validate_training_artifacts(root):
+def validate_training_artifacts(root, tasks=('can', 'square'), *, allow_paused=False):
     """Validate file presence/sizes and metadata; caller verifies complete hashes."""
     root = Path(root)
     summary = json.loads((root/'summary.json').read_text())
-    if summary.get('status') != 'completed_stage':
+    statuses = {'completed_stage', 'paused'} if allow_paused else {'completed_stage'}
+    if not tasks or len(set(tasks)) != len(tasks) or not set(tasks) <= {'can', 'square'}:
+        raise ValueError('Select unique tasks from can and square')
+    if summary.get('status') not in statuses:
         raise ValueError('Select the completed training output version')
     result = {}
-    for task in ('can', 'square'):
+    for task in tasks:
         record = json.loads((root/task/'checkpoints.json').read_text())['best']
         if record.get('kind') != 'ema_policy_weights' or record['file'] != 'best.pt':
             raise ValueError('Expected the recorded best EMA evaluation checkpoint')

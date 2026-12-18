@@ -1,0 +1,35 @@
+{
+  "kind": "can_extension_local_implementation_validation",
+  "date": "2026-12-18",
+  "python": "3.10.11",
+  "test_command": "PYTHONPATH=src python -m unittest discover -s tests -q",
+  "test_count": 69,
+  "test_exit_code": 0,
+  "test_seconds": 109.592,
+  "real_gpu_optimization_executed": false,
+  "real_robot_rollouts_executed": false,
+  "orchestration_scope": "Real pipeline entry point with explicit standard-library replacement child fixtures for success and training failure; not model or robot outcomes",
+  "checks": [
+    "stage-local schedule and config preservation",
+    "historic/additional panel deduplication",
+    "Can-only/paused artifact eligibility",
+    "exact action pairing keys",
+    "small ZIP original-byte retention and weight exclusion",
+    "partial/complete report export",
+    "embedded source synchronization",
+    "original trainer/input/record source hashes unchanged",
+    "real subprocess orchestration status and ZIP preservation on success/failure"
+  ],
+  "file_sha256": {
+    "notebooks/08_can_continue_compare.ipynb": "6e5126c16b029c3d63a4ebfef7e6fa27c55db3607d8bbc251083dce8f7e2ef96",
+    "scripts/continue_can_policy.py": "6a296dd8656417eba3d7ed8f8db8b4c3060f5e59074b79b6f193bc8c95493ca2",
+    "scripts/measure_can_checkpoint.py": "4b76f925d817047851ed7c0116a87707a06b219e21fbfd6b03dfeb3f1d6c6e15",
+    "scripts/run_can_extension_pipeline.py": "cab90c47a98ed721dcfac3b8d54451f93893615cc301fdc4c9e75fa062002f7a",
+    "scripts/build_can_extension_notebook.py": "fa0bb676613625f6f0bce4a3434d7f0188c448717b82bbdefdd66644d62ad7e4",
+    "scripts/evaluate_policy_pilot.py": "8eb570bddd7bd5796f570a7d3a59e44691bb7a262ed1d6c0bf1b047f880a71d3",
+    "src/sg_recover/extension_records.py": "7dfcd509b6e17ae7aaae9e2ac684a871b0407330b94c2815979b168d8773ae02",
+    "src/sg_recover/policy_pilot.py": "5d66e31c2adcfc3250b9c70541b280b5b173c960d7b717f5a057f959d48a8cab",
+    "tests/test_can_extension.py": "89a24c50d00bf4274e247670d68d45231ceddc8eb05bc9185001e1ba4e48ef5f"
+  },
+  "hash_convention": "UTF-8 text with LF line endings, matching Git source normalization and embedded runtime files"
+}

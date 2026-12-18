@@ -1,5 +1,9 @@
 # Kaggle notebooks
 
+## Continue Can and compare in one run
+
+Use [08_can_continue_compare.ipynb](08_can_continue_compare.ipynb): GPU T4 x2, Internet, the prepared Dataset and original completed SG-04 output including actual `can/last.pt`. It restores full training state, verifies serialized continuation, runs up to 2,500 additional Can updates and compares original/selected policies on recorded windows and three matched live seeds each. Every trial has video. Keep the full saved output for last/best weights; download the small report ZIP for review. See [the complete guide](../docs/CAN_CONTINUATION_NOTEBOOK.md). This new integrated GPU workflow has not yet executed.
+
 ## Next executable step: recorded-observation diagnosis
 
 The full saved camera-alignment report has been imported. Use [07_recorded_policy_diagnostic.ipynb](../notebooks/07_recorded_policy_diagnostic.ipynb) with the prepared Dataset and completed SG-04 training output. It performs 24 frozen predictions and exports physical metrics, references and plots; no retraining or simulator episode is started. Follow [the execution guide](../docs/RECORDED_POLICY_DIAGNOSTIC.md). Local tests pass; this new GPU notebook is not yet executed.
