@@ -1,0 +1,563 @@
+$ /usr/bin/python3 -c import torch, torchvision; assert torch.cuda.is_available(), "Enable a GPU accelerator"; print(torch.__version__, torchvision.__version__, torch.cuda.get_device_name(0))
+2.11.0+cu130 0.26.0+cu130 Tesla T4
+
+$ /usr/bin/python3 -m pip install --target /tmp/sg-recover-diagnostic-runtime-20261218T151556455989Z/bootstrap uv==0.9.18
+Collecting uv==0.9.18
+  Downloading uv-0.9.18-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+Downloading uv-0.9.18-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (22.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 22.2/22.2 MB 127.0 MB/s  0:00:00
+Installing collected packages: uv
+Successfully installed uv-0.9.18
+
+$ /usr/bin/python3 -m uv venv --python /usr/bin/python3 --system-site-packages --seed /tmp/sg-recover-diagnostic-runtime-20261218T151556455989Z/venv
+warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?
+Using CPython 3.13.16 interpreter at: /usr/bin/python3
+Creating virtual environment with seed packages at: /tmp/sg-recover-diagnostic-runtime-20261218T151556455989Z/venv
+ + pip==26.3.1
+Activate with: source /tmp/sg-recover-diagnostic-runtime-20261218T151556455989Z/venv/bin/activate
+
+$ /tmp/sg-recover-diagnostic-runtime-20261218T151556455989Z/venv/bin/python -m pip install cmake==3.31.6 setuptools==80.9.0 wheel==0.45.1
+Collecting cmake==3.31.6
+  Downloading cmake-3.31.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.3 kB)
+Collecting setuptools==80.9.0
+  Downloading setuptools-80.9.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting wheel==0.45.1
+  Downloading wheel-0.45.1-py3-none-any.whl.metadata (2.3 kB)
+Downloading cmake-3.31.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (27.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 27.8/27.8 MB 114.3 MB/s  0:00:00
+Downloading setuptools-80.9.0-py3-none-any.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 48.4 MB/s  0:00:00
+Downloading wheel-0.45.1-py3-none-any.whl (72 kB)
+Installing collected packages: wheel, setuptools, cmake
+  Attempting uninstall: wheel
+    Found existing installation: wheel 0.48.0
+    Not uninstalling wheel at /usr/local/lib/python3.13/dist-packages, outside environment /tmp/sg-recover-diagnostic-runtime-20261218T151556455989Z/venv
+    Can't uninstall 'wheel'. No files were found to uninstall.
+  Attempting uninstall: setuptools
+    Found existing installation: setuptools 81.0.0
+    Not uninstalling setuptools at /usr/local/lib/python3.13/dist-packages, outside environment /tmp/sg-recover-diagnostic-runtime-20261218T151556455989Z/venv
+    Can't uninstall 'setuptools'. No files were found to uninstall.
+  Attempting uninstall: cmake
+    Found existing installation: cmake 3.31.10
+    Not uninstalling cmake at /usr/local/lib/python3.13/dist-packages, outside environment /tmp/sg-recover-diagnostic-runtime-20261218T151556455989Z/venv
+    Can't uninstall 'cmake'. No files were found to uninstall.
+
+Successfully installed cmake-3.31.6 setuptools-80.9.0 wheel-0.45.1
+
+$ /tmp/sg-recover-diagnostic-runtime-20261218T151556455989Z/venv/bin/python -c import cmake; print(cmake.CMAKE_BIN_DIR)
+/tmp/sg-recover-diagnostic-runtime-20261218T151556455989Z/venv/lib/python3.13/site-packages/cmake/data/bin
+
+$ cmake --version
+cmake version 3.31.6
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+
+$ /tmp/sg-recover-diagnostic-runtime-20261218T151556455989Z/venv/bin/python -m pip install --no-build-isolation --verbose egl_probe==1.0.2
+Using pip 26.3.1 from /tmp/sg-recover-diagnostic-runtime-20261218T151556455989Z/venv/lib/python3.13/site-packages/pip (python 3.13)
+Collecting egl_probe==1.0.2
+  Downloading egl_probe-1.0.2.tar.gz (217 kB)
+  Preparing metadata (pyproject.toml): started
+  Running command Preparing metadata (pyproject.toml)
+  running dist_info
+  creating /tmp/pip-modern-metadata-8len1vjv/egl_probe.egg-info
+  writing /tmp/pip-modern-metadata-8len1vjv/egl_probe.egg-info/PKG-INFO
+  writing dependency_links to /tmp/pip-modern-metadata-8len1vjv/egl_probe.egg-info/dependency_links.txt
+  writing top-level names to /tmp/pip-modern-metadata-8len1vjv/egl_probe.egg-info/top_level.txt
+  writing manifest file '/tmp/pip-modern-metadata-8len1vjv/egl_probe.egg-info/SOURCES.txt'
+  reading manifest file '/tmp/pip-modern-metadata-8len1vjv/egl_probe.egg-info/SOURCES.txt'
+  reading manifest template 'MANIFEST.in'
+  adding license file 'LICENSE'
+  writing manifest file '/tmp/pip-modern-metadata-8len1vjv/egl_probe.egg-info/SOURCES.txt'
+  creating '/tmp/pip-modern-metadata-8len1vjv/egl_probe-1.0.2.dist-info'
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: egl_probe
+  Building wheel for egl_probe (pyproject.toml): started
+  Running command Building wheel for egl_probe (pyproject.toml)
+  running bdist_wheel
+  running build
+  running build_py
+  creating build/lib.linux-x86_64-cpython-313/egl_probe
+  copying egl_probe/__init__.py -> build/lib.linux-x86_64-cpython-313/egl_probe
+  copying egl_probe/get_available_devices.py -> build/lib.linux-x86_64-cpython-313/egl_probe
+  running egg_info
+  writing egl_probe.egg-info/PKG-INFO
+  writing dependency_links to egl_probe.egg-info/dependency_links.txt
+  writing top-level names to egl_probe.egg-info/top_level.txt
+  reading manifest file 'egl_probe.egg-info/SOURCES.txt'
+  reading manifest template 'MANIFEST.in'
+  adding license file 'LICENSE'
+  writing manifest file 'egl_probe.egg-info/SOURCES.txt'
+  copying egl_probe/CMakeLists.txt -> build/lib.linux-x86_64-cpython-313/egl_probe
+  copying egl_probe/query_devices.cpp -> build/lib.linux-x86_64-cpython-313/egl_probe
+  copying egl_probe/test_device.cpp -> build/lib.linux-x86_64-cpython-313/egl_probe
+  creating build/lib.linux-x86_64-cpython-313/egl_probe/glad
+  copying egl_probe/glad/egl.cpp -> build/lib.linux-x86_64-cpython-313/egl_probe/glad
+  copying egl_probe/glad/gl.cpp -> build/lib.linux-x86_64-cpython-313/egl_probe/glad
+  copying egl_probe/glad/glx_dyn.cpp -> build/lib.linux-x86_64-cpython-313/egl_probe/glad
+  copying egl_probe/glad/linmath.h -> build/lib.linux-x86_64-cpython-313/egl_probe/glad
+  creating build/lib.linux-x86_64-cpython-313/egl_probe/glad/EGL
+  copying egl_probe/glad/EGL/eglplatform.h -> build/lib.linux-x86_64-cpython-313/egl_probe/glad/EGL
+  creating build/lib.linux-x86_64-cpython-313/egl_probe/glad/KHR
+  copying egl_probe/glad/KHR/khrplatform.h -> build/lib.linux-x86_64-cpython-313/egl_probe/glad/KHR
+  creating build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11
+  copying egl_probe/glad/X11/X.h -> build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11
+  copying egl_probe/glad/X11/XKBlib.h -> build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11
+  copying egl_probe/glad/X11/Xatom.h -> build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11
+  copying egl_probe/glad/X11/Xfuncproto.h -> build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11
+  copying egl_probe/glad/X11/Xfuncs.h -> build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11
+  copying egl_probe/glad/X11/Xlib.h -> build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11
+  copying egl_probe/glad/X11/XlibConf.h -> build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11
+  copying egl_probe/glad/X11/Xlibint.h -> build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11
+  copying egl_probe/glad/X11/Xmd.h -> build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11
+  copying egl_probe/glad/X11/Xosdefs.h -> build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11
+  copying egl_probe/glad/X11/Xproto.h -> build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11
+  copying egl_probe/glad/X11/Xprotostr.h -> build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11
+  copying egl_probe/glad/X11/Xutil.h -> build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11
+  copying egl_probe/glad/X11/cursorfont.h -> build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11
+  copying egl_probe/glad/X11/keysym.h -> build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11
+  copying egl_probe/glad/X11/keysymdef.h -> build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11
+  creating build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/extensions
+  copying egl_probe/glad/X11/extensions/XKB.h -> build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/extensions
+  copying egl_probe/glad/X11/extensions/XKBstr.h -> build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/extensions
+  copying egl_probe/glad/X11/extensions/XShm.h -> build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/extensions
+  copying egl_probe/glad/X11/extensions/Xext.h -> build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/extensions
+  copying egl_probe/glad/X11/extensions/extutil.h -> build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/extensions
+  copying egl_probe/glad/X11/extensions/shape.h -> build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/extensions
+  copying egl_probe/glad/X11/extensions/shapeconst.h -> build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/extensions
+  copying egl_probe/glad/X11/extensions/shm.h -> build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/extensions
+  creating build/lib.linux-x86_64-cpython-313/egl_probe/glad/glad
+  copying egl_probe/glad/glad/egl.h -> build/lib.linux-x86_64-cpython-313/egl_probe/glad/glad
+  copying egl_probe/glad/glad/gl.h -> build/lib.linux-x86_64-cpython-313/egl_probe/glad/glad
+  copying egl_probe/glad/glad/glx.h -> build/lib.linux-x86_64-cpython-313/egl_probe/glad/glad
+  running build_ext
+  CMake Deprecation Warning at CMakeLists.txt:1 (cmake_minimum_required):
+    Compatibility with CMake < 3.10 will be removed from a future version of
+    CMake.
+
+    Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+    to tell CMake that the project requires at least <min> but has been updated
+    to work with policies introduced by <max> or earlier.
+
+
+  -- The C compiler identification is GNU 13.3.0
+  -- The CXX compiler identification is GNU 13.3.0
+  -- Detecting C compiler ABI info
+  -- Detecting C compiler ABI info - done
+  -- Check for working C compiler: /usr/bin/cc - skipped
+  -- Detecting C compile features
+  -- Detecting C compile features - done
+  -- Detecting CXX compiler ABI info
+  -- Detecting CXX compiler ABI info - done
+  -- Check for working CXX compiler: /usr/bin/c++ - skipped
+  -- Detecting CXX compile features
+  -- Detecting CXX compile features - done
+  -- Configuring done (0.7s)
+  -- Generating done (0.0s)
+  -- Build files have been written to: /tmp/pip-install-a0ddh4e_/egl-probe_b89e122b3b12483d90936829dd395475/build/lib.linux-x86_64-cpython-313/egl_probe/build
+  [ 12%] Building CXX object CMakeFiles/query_devices.dir/glad/egl.cpp.o
+  [ 25%] Building CXX object CMakeFiles/test_device.dir/glad/egl.cpp.o
+  [ 37%] Building CXX object CMakeFiles/query_devices.dir/glad/gl.cpp.o
+  [ 50%] Building CXX object CMakeFiles/query_devices.dir/query_devices.cpp.o
+  [ 62%] Building CXX object CMakeFiles/test_device.dir/glad/gl.cpp.o
+  [ 75%] Building CXX object CMakeFiles/test_device.dir/test_device.cpp.o
+  [ 87%] Linking CXX executable test_device
+  [100%] Linking CXX executable query_devices
+  [100%] Built target test_device
+  [100%] Built target query_devices
+  installing to build/bdist.linux-x86_64/wheel
+  running install
+  running install_lib
+  creating build/bdist.linux-x86_64/wheel
+  creating build/bdist.linux-x86_64/wheel/egl_probe
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/__init__.py -> build/bdist.linux-x86_64/wheel/./egl_probe
+  creating build/bdist.linux-x86_64/wheel/egl_probe/glad
+  creating build/bdist.linux-x86_64/wheel/egl_probe/glad/X11
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/Xmd.h -> build/bdist.linux-x86_64/wheel/./egl_probe/glad/X11
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/keysym.h -> build/bdist.linux-x86_64/wheel/./egl_probe/glad/X11
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/X.h -> build/bdist.linux-x86_64/wheel/./egl_probe/glad/X11
+  creating build/bdist.linux-x86_64/wheel/egl_probe/glad/X11/extensions
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/extensions/XKBstr.h -> build/bdist.linux-x86_64/wheel/./egl_probe/glad/X11/extensions
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/extensions/extutil.h -> build/bdist.linux-x86_64/wheel/./egl_probe/glad/X11/extensions
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/extensions/XKB.h -> build/bdist.linux-x86_64/wheel/./egl_probe/glad/X11/extensions
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/extensions/shape.h -> build/bdist.linux-x86_64/wheel/./egl_probe/glad/X11/extensions
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/extensions/shapeconst.h -> build/bdist.linux-x86_64/wheel/./egl_probe/glad/X11/extensions
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/extensions/XShm.h -> build/bdist.linux-x86_64/wheel/./egl_probe/glad/X11/extensions
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/extensions/Xext.h -> build/bdist.linux-x86_64/wheel/./egl_probe/glad/X11/extensions
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/extensions/shm.h -> build/bdist.linux-x86_64/wheel/./egl_probe/glad/X11/extensions
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/Xproto.h -> build/bdist.linux-x86_64/wheel/./egl_probe/glad/X11
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/Xfuncs.h -> build/bdist.linux-x86_64/wheel/./egl_probe/glad/X11
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/keysymdef.h -> build/bdist.linux-x86_64/wheel/./egl_probe/glad/X11
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/cursorfont.h -> build/bdist.linux-x86_64/wheel/./egl_probe/glad/X11
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/Xlibint.h -> build/bdist.linux-x86_64/wheel/./egl_probe/glad/X11
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/Xatom.h -> build/bdist.linux-x86_64/wheel/./egl_probe/glad/X11
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/Xlib.h -> build/bdist.linux-x86_64/wheel/./egl_probe/glad/X11
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/Xutil.h -> build/bdist.linux-x86_64/wheel/./egl_probe/glad/X11
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/Xosdefs.h -> build/bdist.linux-x86_64/wheel/./egl_probe/glad/X11
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/Xprotostr.h -> build/bdist.linux-x86_64/wheel/./egl_probe/glad/X11
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/XlibConf.h -> build/bdist.linux-x86_64/wheel/./egl_probe/glad/X11
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/XKBlib.h -> build/bdist.linux-x86_64/wheel/./egl_probe/glad/X11
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/X11/Xfuncproto.h -> build/bdist.linux-x86_64/wheel/./egl_probe/glad/X11
+  creating build/bdist.linux-x86_64/wheel/egl_probe/glad/glad
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/glad/gl.h -> build/bdist.linux-x86_64/wheel/./egl_probe/glad/glad
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/glad/egl.h -> build/bdist.linux-x86_64/wheel/./egl_probe/glad/glad
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/glad/glx.h -> build/bdist.linux-x86_64/wheel/./egl_probe/glad/glad
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/gl.cpp -> build/bdist.linux-x86_64/wheel/./egl_probe/glad
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/egl.cpp -> build/bdist.linux-x86_64/wheel/./egl_probe/glad
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/glx_dyn.cpp -> build/bdist.linux-x86_64/wheel/./egl_probe/glad
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/linmath.h -> build/bdist.linux-x86_64/wheel/./egl_probe/glad
+  creating build/bdist.linux-x86_64/wheel/egl_probe/glad/EGL
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/EGL/eglplatform.h -> build/bdist.linux-x86_64/wheel/./egl_probe/glad/EGL
+  creating build/bdist.linux-x86_64/wheel/egl_probe/glad/KHR
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/glad/KHR/khrplatform.h -> build/bdist.linux-x86_64/wheel/./egl_probe/glad/KHR
+  creating build/bdist.linux-x86_64/wheel/egl_probe/build
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/cmake_install.cmake -> build/bdist.linux-x86_64/wheel/./egl_probe/build
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/test_device -> build/bdist.linux-x86_64/wheel/./egl_probe/build
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/Makefile -> build/bdist.linux-x86_64/wheel/./egl_probe/build
+  creating build/bdist.linux-x86_64/wheel/egl_probe/build/CMakeFiles
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/Makefile2 -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/progress.marks -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles
+  creating build/bdist.linux-x86_64/wheel/egl_probe/build/CMakeFiles/pkgRedirects
+  creating build/bdist.linux-x86_64/wheel/egl_probe/build/CMakeFiles/CMakeScratch
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/cmake.check_cache -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles
+  creating build/bdist.linux-x86_64/wheel/egl_probe/build/CMakeFiles/3.31.6
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/3.31.6/CMakeSystem.cmake -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/3.31.6
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/3.31.6/CMakeCCompiler.cmake -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/3.31.6
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/3.31.6/CMakeDetermineCompilerABI_CXX.bin -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/3.31.6
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/3.31.6/CMakeCXXCompiler.cmake -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/3.31.6
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/3.31.6/CMakeDetermineCompilerABI_C.bin -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/3.31.6
+  creating build/bdist.linux-x86_64/wheel/egl_probe/build/CMakeFiles/3.31.6/CompilerIdC
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/3.31.6/CompilerIdC/a.out -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/3.31.6/CompilerIdC
+  creating build/bdist.linux-x86_64/wheel/egl_probe/build/CMakeFiles/3.31.6/CompilerIdC/tmp
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/3.31.6/CompilerIdC/CMakeCCompilerId.c -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/3.31.6/CompilerIdC
+  creating build/bdist.linux-x86_64/wheel/egl_probe/build/CMakeFiles/3.31.6/CompilerIdCXX
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/3.31.6/CompilerIdCXX/a.out -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/3.31.6/CompilerIdCXX
+  creating build/bdist.linux-x86_64/wheel/egl_probe/build/CMakeFiles/3.31.6/CompilerIdCXX/tmp
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/3.31.6/CompilerIdCXX/CMakeCXXCompilerId.cpp -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/3.31.6/CompilerIdCXX
+  creating build/bdist.linux-x86_64/wheel/egl_probe/build/CMakeFiles/test_device.dir
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/test_device.dir/build.make -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/test_device.dir
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/test_device.dir/flags.make -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/test_device.dir
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/test_device.dir/progress.make -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/test_device.dir
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/test_device.dir/compiler_depend.make -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/test_device.dir
+  creating build/bdist.linux-x86_64/wheel/egl_probe/build/CMakeFiles/test_device.dir/glad
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/test_device.dir/glad/gl.cpp.o -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/test_device.dir/glad
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/test_device.dir/glad/egl.cpp.o -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/test_device.dir/glad
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/test_device.dir/glad/egl.cpp.o.d -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/test_device.dir/glad
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/test_device.dir/glad/gl.cpp.o.d -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/test_device.dir/glad
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/test_device.dir/cmake_clean.cmake -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/test_device.dir
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/test_device.dir/link.d -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/test_device.dir
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/test_device.dir/DependInfo.cmake -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/test_device.dir
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/test_device.dir/test_device.cpp.o.d -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/test_device.dir
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/test_device.dir/compiler_depend.ts -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/test_device.dir
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/test_device.dir/depend.make -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/test_device.dir
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/test_device.dir/test_device.cpp.o -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/test_device.dir
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/test_device.dir/link.txt -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/test_device.dir
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/TargetDirectories.txt -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/CMakeDirectoryInformation.cmake -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/Makefile.cmake -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles
+  creating build/bdist.linux-x86_64/wheel/egl_probe/build/CMakeFiles/query_devices.dir
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/query_devices.dir/build.make -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/query_devices.dir
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/query_devices.dir/flags.make -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/query_devices.dir
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/query_devices.dir/progress.make -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/query_devices.dir
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/query_devices.dir/compiler_depend.make -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/query_devices.dir
+  creating build/bdist.linux-x86_64/wheel/egl_probe/build/CMakeFiles/query_devices.dir/glad
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/query_devices.dir/glad/gl.cpp.o -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/query_devices.dir/glad
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/query_devices.dir/glad/egl.cpp.o -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/query_devices.dir/glad
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/query_devices.dir/glad/egl.cpp.o.d -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/query_devices.dir/glad
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/query_devices.dir/glad/gl.cpp.o.d -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/query_devices.dir/glad
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/query_devices.dir/cmake_clean.cmake -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/query_devices.dir
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/query_devices.dir/query_devices.cpp.o -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/query_devices.dir
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/query_devices.dir/link.d -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/query_devices.dir
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/query_devices.dir/query_devices.cpp.o.d -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/query_devices.dir
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/query_devices.dir/DependInfo.cmake -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/query_devices.dir
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/query_devices.dir/compiler_depend.ts -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/query_devices.dir
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/query_devices.dir/depend.make -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/query_devices.dir
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/query_devices.dir/link.txt -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles/query_devices.dir
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeFiles/CMakeConfigureLog.yaml -> build/bdist.linux-x86_64/wheel/./egl_probe/build/CMakeFiles
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/query_devices -> build/bdist.linux-x86_64/wheel/./egl_probe/build
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/build/CMakeCache.txt -> build/bdist.linux-x86_64/wheel/./egl_probe/build
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/CMakeLists.txt -> build/bdist.linux-x86_64/wheel/./egl_probe
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/get_available_devices.py -> build/bdist.linux-x86_64/wheel/./egl_probe
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/test_device.cpp -> build/bdist.linux-x86_64/wheel/./egl_probe
+  copying build/lib.linux-x86_64-cpython-313/egl_probe/query_devices.cpp -> build/bdist.linux-x86_64/wheel/./egl_probe
+  running install_egg_info
+  Copying egl_probe.egg-info to build/bdist.linux-x86_64/wheel/./egl_probe-1.0.2-py3.13.egg-info
+  running install_scripts
+  creating build/bdist.linux-x86_64/wheel/egl_probe-1.0.2.dist-info/WHEEL
+  creating '/root/.cache/pip/wheels/44/3f/9a/0ea0ce5b5951b4c2c077e44ebfddafdb58d62128d0def27056/tmp95lxy2d_/.tmp-i4v5vblv/egl_probe-1.0.2-cp313-cp313-linux_x86_64.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+  adding 'egl_probe/CMakeLists.txt'
+  adding 'egl_probe/__init__.py'
+  adding 'egl_probe/get_available_devices.py'
+  adding 'egl_probe/query_devices.cpp'
+  adding 'egl_probe/test_device.cpp'
+  adding 'egl_probe/build/CMakeCache.txt'
+  adding 'egl_probe/build/Makefile'
+  adding 'egl_probe/build/cmake_install.cmake'
+  adding 'egl_probe/build/query_devices'
+  adding 'egl_probe/build/test_device'
+  adding 'egl_probe/build/CMakeFiles/CMakeConfigureLog.yaml'
+  adding 'egl_probe/build/CMakeFiles/CMakeDirectoryInformation.cmake'
+  adding 'egl_probe/build/CMakeFiles/Makefile.cmake'
+  adding 'egl_probe/build/CMakeFiles/Makefile2'
+  adding 'egl_probe/build/CMakeFiles/TargetDirectories.txt'
+  adding 'egl_probe/build/CMakeFiles/cmake.check_cache'
+  adding 'egl_probe/build/CMakeFiles/progress.marks'
+  adding 'egl_probe/build/CMakeFiles/3.31.6/CMakeCCompiler.cmake'
+  adding 'egl_probe/build/CMakeFiles/3.31.6/CMakeCXXCompiler.cmake'
+  adding 'egl_probe/build/CMakeFiles/3.31.6/CMakeDetermineCompilerABI_C.bin'
+  adding 'egl_probe/build/CMakeFiles/3.31.6/CMakeDetermineCompilerABI_CXX.bin'
+  adding 'egl_probe/build/CMakeFiles/3.31.6/CMakeSystem.cmake'
+  adding 'egl_probe/build/CMakeFiles/3.31.6/CompilerIdC/CMakeCCompilerId.c'
+  adding 'egl_probe/build/CMakeFiles/3.31.6/CompilerIdC/a.out'
+  adding 'egl_probe/build/CMakeFiles/3.31.6/CompilerIdCXX/CMakeCXXCompilerId.cpp'
+  adding 'egl_probe/build/CMakeFiles/3.31.6/CompilerIdCXX/a.out'
+  adding 'egl_probe/build/CMakeFiles/query_devices.dir/DependInfo.cmake'
+  adding 'egl_probe/build/CMakeFiles/query_devices.dir/build.make'
+  adding 'egl_probe/build/CMakeFiles/query_devices.dir/cmake_clean.cmake'
+  adding 'egl_probe/build/CMakeFiles/query_devices.dir/compiler_depend.make'
+  adding 'egl_probe/build/CMakeFiles/query_devices.dir/compiler_depend.ts'
+  adding 'egl_probe/build/CMakeFiles/query_devices.dir/depend.make'
+  adding 'egl_probe/build/CMakeFiles/query_devices.dir/flags.make'
+  adding 'egl_probe/build/CMakeFiles/query_devices.dir/link.d'
+  adding 'egl_probe/build/CMakeFiles/query_devices.dir/link.txt'
+  adding 'egl_probe/build/CMakeFiles/query_devices.dir/progress.make'
+  adding 'egl_probe/build/CMakeFiles/query_devices.dir/query_devices.cpp.o'
+  adding 'egl_probe/build/CMakeFiles/query_devices.dir/query_devices.cpp.o.d'
+  adding 'egl_probe/build/CMakeFiles/query_devices.dir/glad/egl.cpp.o'
+  adding 'egl_probe/build/CMakeFiles/query_devices.dir/glad/egl.cpp.o.d'
+  adding 'egl_probe/build/CMakeFiles/query_devices.dir/glad/gl.cpp.o'
+  adding 'egl_probe/build/CMakeFiles/query_devices.dir/glad/gl.cpp.o.d'
+  adding 'egl_probe/build/CMakeFiles/test_device.dir/DependInfo.cmake'
+  adding 'egl_probe/build/CMakeFiles/test_device.dir/build.make'
+  adding 'egl_probe/build/CMakeFiles/test_device.dir/cmake_clean.cmake'
+  adding 'egl_probe/build/CMakeFiles/test_device.dir/compiler_depend.make'
+  adding 'egl_probe/build/CMakeFiles/test_device.dir/compiler_depend.ts'
+  adding 'egl_probe/build/CMakeFiles/test_device.dir/depend.make'
+  adding 'egl_probe/build/CMakeFiles/test_device.dir/flags.make'
+  adding 'egl_probe/build/CMakeFiles/test_device.dir/link.d'
+  adding 'egl_probe/build/CMakeFiles/test_device.dir/link.txt'
+  adding 'egl_probe/build/CMakeFiles/test_device.dir/progress.make'
+  adding 'egl_probe/build/CMakeFiles/test_device.dir/test_device.cpp.o'
+  adding 'egl_probe/build/CMakeFiles/test_device.dir/test_device.cpp.o.d'
+  adding 'egl_probe/build/CMakeFiles/test_device.dir/glad/egl.cpp.o'
+  adding 'egl_probe/build/CMakeFiles/test_device.dir/glad/egl.cpp.o.d'
+  adding 'egl_probe/build/CMakeFiles/test_device.dir/glad/gl.cpp.o'
+  adding 'egl_probe/build/CMakeFiles/test_device.dir/glad/gl.cpp.o.d'
+  adding 'egl_probe/glad/egl.cpp'
+  adding 'egl_probe/glad/gl.cpp'
+  adding 'egl_probe/glad/glx_dyn.cpp'
+  adding 'egl_probe/glad/linmath.h'
+  adding 'egl_probe/glad/EGL/eglplatform.h'
+  adding 'egl_probe/glad/KHR/khrplatform.h'
+  adding 'egl_probe/glad/X11/X.h'
+  adding 'egl_probe/glad/X11/XKBlib.h'
+  adding 'egl_probe/glad/X11/Xatom.h'
+  adding 'egl_probe/glad/X11/Xfuncproto.h'
+  adding 'egl_probe/glad/X11/Xfuncs.h'
+  adding 'egl_probe/glad/X11/Xlib.h'
+  adding 'egl_probe/glad/X11/XlibConf.h'
+  adding 'egl_probe/glad/X11/Xlibint.h'
+  adding 'egl_probe/glad/X11/Xmd.h'
+  adding 'egl_probe/glad/X11/Xosdefs.h'
+  adding 'egl_probe/glad/X11/Xproto.h'
+  adding 'egl_probe/glad/X11/Xprotostr.h'
+  adding 'egl_probe/glad/X11/Xutil.h'
+  adding 'egl_probe/glad/X11/cursorfont.h'
+  adding 'egl_probe/glad/X11/keysym.h'
+  adding 'egl_probe/glad/X11/keysymdef.h'
+  adding 'egl_probe/glad/X11/extensions/XKB.h'
+  adding 'egl_probe/glad/X11/extensions/XKBstr.h'
+  adding 'egl_probe/glad/X11/extensions/XShm.h'
+  adding 'egl_probe/glad/X11/extensions/Xext.h'
+  adding 'egl_probe/glad/X11/extensions/extutil.h'
+  adding 'egl_probe/glad/X11/extensions/shape.h'
+  adding 'egl_probe/glad/X11/extensions/shapeconst.h'
+  adding 'egl_probe/glad/X11/extensions/shm.h'
+  adding 'egl_probe/glad/glad/egl.h'
+  adding 'egl_probe/glad/glad/gl.h'
+  adding 'egl_probe/glad/glad/glx.h'
+  adding 'egl_probe-1.0.2.dist-info/licenses/LICENSE'
+  adding 'egl_probe-1.0.2.dist-info/METADATA'
+  adding 'egl_probe-1.0.2.dist-info/WHEEL'
+  adding 'egl_probe-1.0.2.dist-info/top_level.txt'
+  adding 'egl_probe-1.0.2.dist-info/RECORD'
+  removing build/bdist.linux-x86_64/wheel
+  Building wheel for egl_probe (pyproject.toml): finished with status 'done'
+  Created wheel for egl_probe: filename=egl_probe-1.0.2-cp313-cp313-linux_x86_64.whl size=480055 sha256=03d1b8d8a4bf18b9e32b190218d25c309d0f931480c00669bb19a2927b4bb939
+  Stored in directory: /root/.cache/pip/wheels/44/3f/9a/0ea0ce5b5951b4c2c077e44ebfddafdb58d62128d0def27056
+Successfully built egl_probe
+Installing collected packages: egl_probe
+Successfully installed egl_probe-1.0.2
+
+$ /tmp/sg-recover-diagnostic-runtime-20261218T151556455989Z/venv/bin/python -m pip install -c /kaggle/working/sg-recover-camera-alignment/20261218T151556455989Z/host-constraints.txt robomimic==0.2.0 diffusers==0.35.1 einops==0.8.1 omegaconf==2.3.0 zarr==2.18.7 numcodecs==0.15.1 dill==0.3.9 matplotlib>=3.7,<4
+Collecting robomimic==0.2.0
+  Downloading robomimic-0.2.0.tar.gz (192 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting diffusers==0.35.1
+  Downloading diffusers-0.35.1-py3-none-any.whl.metadata (20 kB)
+Collecting einops==0.8.1
+  Downloading einops-0.8.1-py3-none-any.whl.metadata (13 kB)
+Collecting omegaconf==2.3.0
+  Downloading omegaconf-2.3.0-py3-none-any.whl.metadata (3.9 kB)
+Collecting zarr==2.18.7
+  Downloading zarr-2.18.7-py3-none-any.whl.metadata (5.8 kB)
+Collecting numcodecs==0.15.1
+  Downloading numcodecs-0.15.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.9 kB)
+Collecting dill==0.3.9
+  Downloading dill-0.3.9-py3-none-any.whl.metadata (10 kB)
+Requirement already satisfied: matplotlib<4,>=3.7 in /usr/local/lib/python3.13/dist-packages (3.10.0)
+Requirement already satisfied: numpy>=1.13.3 in /usr/local/lib/python3.13/dist-packages (from robomimic==0.2.0) (2.1.3)
+Requirement already satisfied: h5py in /usr/local/lib/python3.13/dist-packages (from robomimic==0.2.0) (3.14.0)
+Requirement already satisfied: psutil in /usr/local/lib/python3.13/dist-packages (from robomimic==0.2.0) (5.9.5)
+Requirement already satisfied: tqdm in /usr/local/lib/python3.13/dist-packages (from robomimic==0.2.0) (4.67.3)
+Requirement already satisfied: termcolor in /usr/local/lib/python3.13/dist-packages (from robomimic==0.2.0) (3.3.0)
+Requirement already satisfied: tensorboard in /usr/local/lib/python3.13/dist-packages (from robomimic==0.2.0) (2.21.0)
+Collecting tensorboardX (from robomimic==0.2.0)
+  Downloading tensorboardx-2.6.5-py3-none-any.whl.metadata (6.6 kB)
+Requirement already satisfied: imageio in /usr/local/lib/python3.13/dist-packages (from robomimic==0.2.0) (2.38.1)
+Requirement already satisfied: imageio-ffmpeg in /usr/local/lib/python3.13/dist-packages (from robomimic==0.2.0) (0.6.0)
+Requirement already satisfied: egl_probe>=1.0.1 in /tmp/sg-recover-diagnostic-runtime-20261218T151556455989Z/venv/lib/python3.13/site-packages (from robomimic==0.2.0) (1.0.2)
+Requirement already satisfied: torch in /usr/local/lib/python3.13/dist-packages (from robomimic==0.2.0) (2.11.0+cu130)
+Requirement already satisfied: torchvision in /usr/local/lib/python3.13/dist-packages (from robomimic==0.2.0) (0.26.0+cu130)
+Requirement already satisfied: importlib_metadata in /usr/local/lib/python3.13/dist-packages (from diffusers==0.35.1) (8.9.0)
+Requirement already satisfied: filelock in /usr/local/lib/python3.13/dist-packages (from diffusers==0.35.1) (4.2.4)
+Requirement already satisfied: huggingface-hub>=0.34.0 in /usr/local/lib/python3.13/dist-packages (from diffusers==0.35.1) (1.33.0)
+Requirement already satisfied: regex!=2019.12.17 in /usr/local/lib/python3.13/dist-packages (from diffusers==0.35.1) (2025.11.3)
+Requirement already satisfied: requests in /usr/local/lib/python3.13/dist-packages (from diffusers==0.35.1) (2.34.2)
+Requirement already satisfied: safetensors>=0.3.1 in /usr/local/lib/python3.13/dist-packages (from diffusers==0.35.1) (0.8.0)
+Requirement already satisfied: Pillow in /usr/local/lib/python3.13/dist-packages (from diffusers==0.35.1) (13.0.0)
+Collecting antlr4-python3-runtime==4.9.* (from omegaconf==2.3.0)
+  Downloading antlr4-python3-runtime-4.9.3.tar.gz (117 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: PyYAML>=5.1.0 in /usr/local/lib/python3.13/dist-packages (from omegaconf==2.3.0) (6.0.3)
+Collecting asciitree (from zarr==2.18.7)
+  Downloading asciitree-1.0.0-py3-none-any.whl.metadata (1.2 kB)
+Collecting fasteners (from zarr==2.18.7)
+  Downloading fasteners-0.20-py3-none-any.whl.metadata (4.8 kB)
+Requirement already satisfied: deprecated in /usr/local/lib/python3.13/dist-packages (from numcodecs==0.15.1) (3.0.1)
+Requirement already satisfied: contourpy>=1.0.1 in /usr/local/lib/python3.13/dist-packages (from matplotlib<4,>=3.7) (1.4.0)
+Requirement already satisfied: cycler>=0.10 in /usr/local/lib/python3.13/dist-packages (from matplotlib<4,>=3.7) (0.12.1)
+Requirement already satisfied: fonttools>=4.22.0 in /usr/local/lib/python3.13/dist-packages (from matplotlib<4,>=3.7) (4.67.0)
+Requirement already satisfied: kiwisolver>=1.3.1 in /usr/local/lib/python3.13/dist-packages (from matplotlib<4,>=3.7) (1.5.1)
+Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.13/dist-packages (from matplotlib<4,>=3.7) (26.3)
+Requirement already satisfied: pyparsing>=2.3.1 in /usr/local/lib/python3.13/dist-packages (from matplotlib<4,>=3.7) (3.3.3)
+Requirement already satisfied: python-dateutil>=2.7 in /usr/local/lib/python3.13/dist-packages (from matplotlib<4,>=3.7) (2.9.0.post0)
+Requirement already satisfied: click<9.0.0,>=8.4.2 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub>=0.34.0->diffusers==0.35.1) (8.5.0)
+Requirement already satisfied: fsspec>=2023.5.0 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub>=0.34.0->diffusers==0.35.1) (2025.12.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.6.0 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub>=0.34.0->diffusers==0.35.1) (1.7.0)
+Requirement already satisfied: httpx<1,>=0.23.0 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub>=0.34.0->diffusers==0.35.1) (0.28.1)
+Requirement already satisfied: typing-extensions>=4.1.0 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub>=0.34.0->diffusers==0.35.1) (4.16.0)
+Requirement already satisfied: anyio in /usr/local/lib/python3.13/dist-packages (from httpx<1,>=0.23.0->huggingface-hub>=0.34.0->diffusers==0.35.1) (4.15.1)
+Requirement already satisfied: certifi in /usr/local/lib/python3.13/dist-packages (from httpx<1,>=0.23.0->huggingface-hub>=0.34.0->diffusers==0.35.1) (2026.10.23)
+Requirement already satisfied: httpcore==1.* in /usr/local/lib/python3.13/dist-packages (from httpx<1,>=0.23.0->huggingface-hub>=0.34.0->diffusers==0.35.1) (1.0.9)
+Requirement already satisfied: idna in /usr/local/lib/python3.13/dist-packages (from httpx<1,>=0.23.0->huggingface-hub>=0.34.0->diffusers==0.35.1) (3.20)
+Requirement already satisfied: h11>=0.16 in /usr/local/lib/python3.13/dist-packages (from httpcore==1.*->httpx<1,>=0.23.0->huggingface-hub>=0.34.0->diffusers==0.35.1) (0.16.0)
+Requirement already satisfied: six>=1.5 in /usr/local/lib/python3.13/dist-packages (from python-dateutil>=2.7->matplotlib<4,>=3.7) (1.17.0)
+Requirement already satisfied: wrapt<3,>=1.16 in /usr/local/lib/python3.13/dist-packages (from deprecated->numcodecs==0.15.1) (2.5.1)
+Requirement already satisfied: zipp>=3.20 in /usr/local/lib/python3.13/dist-packages (from importlib_metadata->diffusers==0.35.1) (4.1.2)
+Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.13/dist-packages (from requests->diffusers==0.35.1) (3.4.9)
+Requirement already satisfied: urllib3<3,>=1.26 in /usr/local/lib/python3.13/dist-packages (from requests->diffusers==0.35.1) (2.8.0)
+Requirement already satisfied: absl-py>=0.4 in /usr/local/lib/python3.13/dist-packages (from tensorboard->robomimic==0.2.0) (2.0.0)
+Requirement already satisfied: grpcio<2.0,>=1.74.0 in /usr/local/lib/python3.13/dist-packages (from tensorboard->robomimic==0.2.0) (1.85.1)
+Requirement already satisfied: markdown>=2.6.8 in /usr/local/lib/python3.13/dist-packages (from tensorboard->robomimic==0.2.0) (3.11.2)
+Requirement already satisfied: protobuf<8.0.0,>=6.31.1 in /usr/local/lib/python3.13/dist-packages (from tensorboard->robomimic==0.2.0) (7.36.2)
+Requirement already satisfied: setuptools>=41.0.0 in /tmp/sg-recover-diagnostic-runtime-20261218T151556455989Z/venv/lib/python3.13/site-packages (from tensorboard->robomimic==0.2.0) (80.9.0)
+Requirement already satisfied: tensorboard-data-server<0.8.0,>=0.7.0 in /usr/local/lib/python3.13/dist-packages (from tensorboard->robomimic==0.2.0) (0.7.2)
+Requirement already satisfied: werkzeug>=1.0.1 in /usr/local/lib/python3.13/dist-packages (from tensorboard->robomimic==0.2.0) (3.1.9)
+Requirement already satisfied: markupsafe>=2.1.1 in /usr/local/lib/python3.13/dist-packages (from werkzeug>=1.0.1->tensorboard->robomimic==0.2.0) (3.0.4)
+Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.13/dist-packages (from torch->robomimic==0.2.0) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in /usr/local/lib/python3.13/dist-packages (from torch->robomimic==0.2.0) (3.7)
+Requirement already satisfied: jinja2 in /usr/local/lib/python3.13/dist-packages (from torch->robomimic==0.2.0) (3.1.6)
+Requirement already satisfied: cuda-toolkit==13.0.2 in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (13.0.2)
+Requirement already satisfied: cuda-bindings<14,>=13.0.3 in /usr/local/lib/python3.13/dist-packages (from torch->robomimic==0.2.0) (13.0.3)
+Requirement already satisfied: nvidia-cudnn-cu13==9.19.0.56 in /usr/local/lib/python3.13/dist-packages (from torch->robomimic==0.2.0) (9.19.0.56)
+Requirement already satisfied: nvidia-cusparselt-cu13==0.8.0 in /usr/local/lib/python3.13/dist-packages (from torch->robomimic==0.2.0) (0.8.0)
+Requirement already satisfied: nvidia-nccl-cu13==2.28.9 in /usr/local/lib/python3.13/dist-packages (from torch->robomimic==0.2.0) (2.28.9)
+Requirement already satisfied: nvidia-nvshmem-cu13==3.4.5 in /usr/local/lib/python3.13/dist-packages (from torch->robomimic==0.2.0) (3.4.5)
+Requirement already satisfied: triton==3.6.0 in /usr/local/lib/python3.13/dist-packages (from torch->robomimic==0.2.0) (3.6.0)
+Requirement already satisfied: nvidia-cublas==13.1.0.3.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (13.1.0.3)
+Requirement already satisfied: nvidia-cuda-runtime==13.0.96.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (13.0.96)
+Requirement already satisfied: nvidia-cufft==12.0.0.61.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (12.0.0.61)
+Requirement already satisfied: nvidia-cufile==1.15.1.6.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (1.15.1.6)
+Requirement already satisfied: nvidia-cuda-cupti==13.0.85.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (13.0.85)
+Requirement already satisfied: nvidia-curand==10.4.0.35.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (10.4.0.35)
+Requirement already satisfied: nvidia-cusolver==12.0.4.66.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (12.0.4.66)
+Requirement already satisfied: nvidia-cusparse==12.6.3.3.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (12.6.3.3)
+Requirement already satisfied: nvidia-nvjitlink==13.0.88.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (13.0.88)
+Requirement already satisfied: nvidia-cuda-nvrtc==13.0.88.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (13.0.88)
+Requirement already satisfied: nvidia-nvtx==13.0.85.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (13.0.85)
+Requirement already satisfied: cuda-pathfinder~=1.1 in /usr/local/lib/python3.13/dist-packages (from cuda-bindings<14,>=13.0.3->torch->robomimic==0.2.0) (1.8.4)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.13/dist-packages (from sympy>=1.13.3->torch->robomimic==0.2.0) (1.3.0)
+Downloading diffusers-0.35.1-py3-none-any.whl (4.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.1/4.1 MB 82.7 MB/s  0:00:00
+Downloading einops-0.8.1-py3-none-any.whl (64 kB)
+Downloading omegaconf-2.3.0-py3-none-any.whl (79 kB)
+Downloading zarr-2.18.7-py3-none-any.whl (211 kB)
+Downloading numcodecs-0.15.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (8.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.8/8.8 MB 115.0 MB/s  0:00:00
+Downloading dill-0.3.9-py3-none-any.whl (119 kB)
+Downloading asciitree-1.0.0-py3-none-any.whl (5.3 kB)
+Downloading fasteners-0.20-py3-none-any.whl (18 kB)
+Downloading tensorboardx-2.6.5-py3-none-any.whl (87 kB)
+Building wheels for collected packages: robomimic, antlr4-python3-runtime
+  Building wheel for robomimic (pyproject.toml): started
+  Building wheel for robomimic (pyproject.toml): finished with status 'done'
+  Created wheel for robomimic: filename=robomimic-0.2.0-py3-none-any.whl size=223312 sha256=6fb39fe021fa09bb1295890caa033f20ce50282f2a9fb7a894f2d1ddcbf01356
+  Stored in directory: /root/.cache/pip/wheels/02/43/93/74d4995a2b82c1b19e9f5992c3f3270fadc48e7983492212f8
+  Building wheel for antlr4-python3-runtime (pyproject.toml): started
+  Building wheel for antlr4-python3-runtime (pyproject.toml): finished with status 'done'
+  Created wheel for antlr4-python3-runtime: filename=antlr4_python3_runtime-4.9.3-py3-none-any.whl size=144590 sha256=324e498ccd0701d2f64b6900830668689c63b4cd99e3c202c5f519a2d0c48055
+  Stored in directory: /root/.cache/pip/wheels/d5/b3/74/a35b66048c9de6631cd74cbc9475e6feb3e69a467983446bd8
+Successfully built robomimic antlr4-python3-runtime
+Installing collected packages: asciitree, antlr4-python3-runtime, tensorboardX, omegaconf, fasteners, einops, dill, numcodecs, zarr, diffusers, robomimic
+  Attempting uninstall: omegaconf
+    Found existing installation: omegaconf 2.4.0
+    Not uninstalling omegaconf at /usr/local/lib/python3.13/dist-packages, outside environment /tmp/sg-recover-diagnostic-runtime-20261218T151556455989Z/venv
+    Can't uninstall 'omegaconf'. No files were found to uninstall.
+  Attempting uninstall: einops
+    Found existing installation: einops 0.8.2
+    Not uninstalling einops at /usr/local/lib/python3.13/dist-packages, outside environment /tmp/sg-recover-diagnostic-runtime-20261218T151556455989Z/venv
+    Can't uninstall 'einops'. No files were found to uninstall.
+  Attempting uninstall: dill
+    Found existing installation: dill 0.4.1
+    Not uninstalling dill at /usr/local/lib/python3.13/dist-packages, outside environment /tmp/sg-recover-diagnostic-runtime-20261218T151556455989Z/venv
+    Can't uninstall 'dill'. No files were found to uninstall.
+  Attempting uninstall: diffusers
+    Found existing installation: diffusers 0.42.0
+    Not uninstalling diffusers at /usr/local/lib/python3.13/dist-packages, outside environment /tmp/sg-recover-diagnostic-runtime-20261218T151556455989Z/venv
+    Can't uninstall 'diffusers'. No files were found to uninstall.
+
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+pathos 0.3.5 requires dill>=0.4.1, but you have dill 0.3.9 which is incompatible.
+multiprocess 0.70.19 requires dill>=0.4.1, but you have dill 0.3.9 which is incompatible.
+Successfully installed antlr4-python3-runtime-4.9.3 asciitree-1.0.0 diffusers-0.35.1 dill-0.3.9 einops-0.8.1 fasteners-0.20 numcodecs-0.15.1 omegaconf-2.3.0 robomimic-0.2.0 tensorboardX-2.6.5 zarr-2.18.7
+
+$ /tmp/sg-recover-diagnostic-runtime-20261218T151556455989Z/venv/bin/python -m pip freeze --local
+antlr4-python3-runtime==4.9.3
+asciitree==1.0.0
+cmake==3.31.6
+diffusers==0.35.1
+dill==0.3.9
+egl_probe==1.0.2
+einops==0.8.1
+fasteners==0.20
+numcodecs==0.15.1
+omegaconf==2.3.0
+robomimic==0.2.0
+setuptools==80.9.0
+tensorboardX==2.6.5
+wheel==0.45.1
+zarr==2.18.7
+
+$ /tmp/sg-recover-diagnostic-runtime-20261218T151556455989Z/venv/bin/python -c import torch; from diagnose_saved_policy import main; assert torch.cuda.is_available(); print("Diagnostic imports passed:", torch.cuda.get_device_name(0))
+Diagnostic imports passed: Tesla T4
+

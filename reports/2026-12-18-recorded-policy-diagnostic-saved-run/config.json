@@ -1,0 +1,13 @@
+{
+  "tasks": [
+    "can",
+    "square"
+  ],
+  "validation_windows": 4,
+  "fit_windows": 2,
+  "prediction_seeds": [
+    31001,
+    31002
+  ],
+  "mixed_precision": true
+}

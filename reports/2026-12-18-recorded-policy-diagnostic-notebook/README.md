@@ -1,5 +1,7 @@
 # Executed recorded-observation policy diagnostic
 
+The separate saved-run ZIP has subsequently been imported and independently verified in [the complete report record](../2026-12-18-recorded-policy-diagnostic-saved-run/README.md). Pending-archive descriptions below retain the state at notebook import.
+
 The owner supplied `sg-07-org.ipynb`, run `20261218T101542206861Z`. All five code cells executed with no notebook errors. The subprocess returned zero and completed all 24 planned frozen predictions in 194.00 seconds, excluding bootstrap. The notebook reports a 3.49 MB ZIP. The separate original report archive is not yet supplied.
 
 The unchanged notebook, 16 decoded original PNG figures, displayed summary and displayed metrics are preserved here. [inventory.json](inventory.json) records SHA-256 identities; [figure-map.json](figure-map.json) maps PNGs to the runner's sorted preview filenames. Displayed table values are rounded to the notebook's six-decimal representation, not substitutes for full-precision metric/prediction artifacts.

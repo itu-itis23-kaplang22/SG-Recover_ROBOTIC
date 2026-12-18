@@ -1,0 +1,18 @@
+{
+  "gpu": "Tesla T4",
+  "packages": {
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "numpy": "2.1.3",
+    "h5py": "3.14.0",
+    "scipy": "1.16.3",
+    "robomimic": "0.2.0",
+    "diffusers": "0.35.1"
+  },
+  "runner_sha256": "05975c65ed57381820939dd70501c94c0a846a1f2fb9860dd118fd34d46f8a7f",
+  "loader_sha256": "671a0e533ba5cf5dfff05faf1ccb7157910b15a7954e3cc2cb081dc3b8c0cad9",
+  "metrics_sha256": "e099a2f770fa81421ce5468161aa22dd30c271d5e70b2076fba1f10f6e958f0a",
+  "dataset_images_flipped": false,
+  "training_started": false,
+  "simulator_started": false
+}

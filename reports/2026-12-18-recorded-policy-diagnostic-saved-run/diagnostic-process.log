@@ -1,0 +1,52 @@
+can loading unchanged best EMA weights
+
+============= Initialized Observation Utils with Obs Spec =============
+
+using obs modality: low_dim with keys: ['robot0_eef_pos', 'robot0_gripper_qpos', 'robot0_eef_quat']
+using obs modality: rgb with keys: ['robot0_eye_in_hand_image', 'agentview_image']
+using obs modality: depth with keys: []
+using obs modality: scan with keys: []
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=None`.
+  warnings.warn(msg)
+Diffusion params: 2.556120e+08
+Vision params: 2.239418e+07
+can validation demo_133 seed 31001 prediction 1/24
+can validation demo_133 seed 31002 prediction 2/24
+can validation demo_182 seed 31001 prediction 3/24
+can validation demo_182 seed 31002 prediction 4/24
+can validation demo_66 seed 31001 prediction 5/24
+can validation demo_66 seed 31002 prediction 6/24
+can validation demo_188 seed 31001 prediction 7/24
+can validation demo_188 seed 31002 prediction 8/24
+can fit demo_176 seed 31001 prediction 9/24
+can fit demo_176 seed 31002 prediction 10/24
+can fit demo_72 seed 31001 prediction 11/24
+can fit demo_72 seed 31002 prediction 12/24
+square loading unchanged best EMA weights
+
+============= Initialized Observation Utils with Obs Spec =============
+
+using obs modality: low_dim with keys: ['robot0_eef_pos', 'robot0_gripper_qpos', 'robot0_eef_quat']
+using obs modality: rgb with keys: ['robot0_eye_in_hand_image', 'agentview_image']
+using obs modality: depth with keys: []
+using obs modality: scan with keys: []
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=None`.
+  warnings.warn(msg)
+Diffusion params: 2.556120e+08
+Vision params: 2.239418e+07
+square validation demo_133 seed 31001 prediction 13/24
+square validation demo_133 seed 31002 prediction 14/24
+square validation demo_182 seed 31001 prediction 15/24
+square validation demo_182 seed 31002 prediction 16/24
+square validation demo_66 seed 31001 prediction 17/24
+square validation demo_66 seed 31002 prediction 18/24
+square validation demo_188 seed 31001 prediction 19/24
+square validation demo_188 seed 31002 prediction 20/24
+square fit demo_176 seed 31001 prediction 21/24
+square fit demo_176 seed 31002 prediction 22/24
+square fit demo_72 seed 31001 prediction 23/24
+square fit demo_72 seed 31002 prediction 24/24

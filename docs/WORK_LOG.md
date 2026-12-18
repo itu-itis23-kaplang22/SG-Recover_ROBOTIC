@@ -2,6 +2,12 @@
 
 Dates use the Europe/Istanbul project calendar. This log records completed work; planned tasks are identified explicitly. Actual commits, raw outputs and evidence inventories supplement these narratives.
 
+## 2026-12-18 / Full diagnostic archive verified and intervention specified
+
+Imported all 71 report files from saved run `20261218T151556455989Z`, retained the original ZIP privately and recorded original/published hashes. Verified executed source/upstream and fit-normalizer identities, all 24 prediction shapes/finiteness, and independently recomputed physical position/rotation/sign metrics from raw predictions. Saved-run values agree with the earlier notebook's rounded displays; repeated windows/seeds are not new independent evidence.
+
+Derived per-window records and plots. Can validation demo_66 averages 8.87 cm position error, while fit demo_72 averages 8.55 cm. Square's 21/64 wrong validation command signs occur in two windows and vary across stochastic draws. Specified a Can-only, at-most-2,500-update proposed extension, explicit stage schedule/state continuation and before/after evaluation gates. The original schedule ended at zero learning rate; existing strict resume cannot be bypassed by editing max_steps. This is a planned experiment, not an implemented or executed new training stage. No source code changed in this import.
+
 ## 2026-12-18 / Recorded-observation diagnostic executed
 
 Preserved the supplied `sg-07-org.ipynb` unchanged, decoded 16 embedded PNG figures and extracted the displayed summary and full displayed executed-offset table. All 24 predictions completed on Tesla T4 with process return code zero in 194 seconds excluding setup. Checkpoint identities and normalizer gates passed. Model validation position errors are approximately 5 cm per task, better than a fit-only constant reference; Square validation command-sign agreement is 67.1875%. Previous-demonstrator-target persistence has lower errors on these selected windows.
