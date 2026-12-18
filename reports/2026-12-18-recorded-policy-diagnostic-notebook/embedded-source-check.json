@@ -1,0 +1,10 @@
+{
+  "sg_recover/training_data.py": true,
+  "sg_recover/training_records.py": true,
+  "sg_recover/statistics.py": true,
+  "sg_recover/policy_pilot.py": true,
+  "sg_recover/pilot_reports.py": true,
+  "sg_recover/policy_diagnostics.py": true,
+  "evaluate_policy_pilot.py": true,
+  "diagnose_saved_policy.py": true
+}

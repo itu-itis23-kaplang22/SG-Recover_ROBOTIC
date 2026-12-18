@@ -2,6 +2,12 @@
 
 Dates use the Europe/Istanbul project calendar. This log records completed work; planned tasks are identified explicitly. Actual commits, raw outputs and evidence inventories supplement these narratives.
 
+## 2026-12-18 / Recorded-observation diagnostic executed
+
+Preserved the supplied `sg-07-org.ipynb` unchanged, decoded 16 embedded PNG figures and extracted the displayed summary and full displayed executed-offset table. All 24 predictions completed on Tesla T4 with process return code zero in 194 seconds excluding setup. Checkpoint identities and normalizer gates passed. Model validation position errors are approximately 5 cm per task, better than a fit-only constant reference; Square validation command-sign agreement is 67.1875%. Previous-demonstrator-target persistence has lower errors on these selected windows.
+
+Inspected aggregate/horizon plots and individual action plots, including a delayed Square closing-command transition. Can correctly predicts closing signs on the selected recorded validation examples, so the prior live opening-dominated behavior is not evidence of universal inability to close. Archived the bounded interpretation and correlated-sample limitations. The owner is saving the output version; the full report ZIP remains pending import. No new training or simulation was launched during this review.
+
 ## 2026-12-18 / Full alignment report imported and bounded policy diagnosis prepared
 
 Imported all 84 files from saved run `20261217T203010090665Z`, preserving original/published identities and the private original ZIP. This differs from the earlier executed notebook run and repeats the same seeds; do not treat it as additional independent evidence. Verified runtime runner/adapter and pinned source hashes. Derived per-step position/gripper summaries and plots. Can's positive raw gripper command appeared on 2/400 steps; tracking differences include transient motion and do not independently prove a controller defect.

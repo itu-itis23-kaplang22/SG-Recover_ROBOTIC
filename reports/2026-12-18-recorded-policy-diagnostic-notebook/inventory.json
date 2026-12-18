@@ -1,0 +1,29 @@
+{
+  "original_notebook_sha256": "59bfbd99ca1ddb76ea28672142635afd903b0cd8793e525790228dfa98c60714",
+  "executed_notebook_unchanged": true,
+  "files": {
+    "displayed-metrics.csv": "99fce97377b8f3c2b20d981ab39e8ab07e5b94350473eb8ed96e6ed1dc30f2fb",
+    "displayed-metrics.html": "9998386424cae919188a7af2c34190f8712f90c6bba6a69d4402cf7b65116664",
+    "displayed-metrics.txt": "bf9d3d05d98607db185f59a22d9ee1b5c53e00cf39e5b501cb62473c15f7e08e",
+    "displayed-summary.json": "56ba17c5531aea1c99f1834cd0590b37c2b5c046e451ca06e34c30953b518b57",
+    "executed-notebook.ipynb": "59bfbd99ca1ddb76ea28672142635afd903b0cd8793e525790228dfa98c60714",
+    "figure-01.png": "983975c070107502b8aa1359242c347b6826881bc669cbea5fa132894e4c4eef",
+    "figure-02.png": "f96455eeacea980df113ea2685a32f700627de92a166acbd27a8d5c9103bfcdf",
+    "figure-03.png": "2663d00b8534878a764af53bd89b52c5a42e132580a78e96d205257bfcfe9ea7",
+    "figure-04.png": "35e3b290cc7744cbb58d66d7fdfd08f9d23d079541a35f960fb3f64fc4a13fbd",
+    "figure-05.png": "d983aa083d07d57dc4b2eb450e390f84abbb36ffb4d643cbbffdd731c5f88522",
+    "figure-06.png": "bbc8c261f3822aadb0e00ed5867041798039ac493819360e84cdff97b6946b38",
+    "figure-07.png": "b1b5c2c24293e9a4058f28c061f01dcec7b9f86bab196c93cc8c17bd06961829",
+    "figure-08.png": "a0e60b8df5e1a3cea6ba2444e2eb296c51758225781d150a539e5e3b40d5a110",
+    "figure-09.png": "da10db4d2c22e5bb11571e3a1302cb40902418f10e7f1a959280f8cd6e5f6565",
+    "figure-10.png": "9693138417629c462a58f0931a0b516bf270807800f24305fa3559bfcf1cc1a3",
+    "figure-11.png": "7e6004c3638ea9f0f4b35be0b8b05d0fa5fdfd45ec20a7db48785271a4776dfd",
+    "figure-12.png": "43fc606846a114207d0f6b637e771ba76864f1e22409aab82397d0499e281caa",
+    "figure-13.png": "495a9aadd6984f599125f6132ef9bcad3554f35d0b1be7462528b34447501609",
+    "figure-14.png": "b2ff63c15de82334ca8eab3760055fd0fc7a96e838e198d21512dc49a3ece1d7",
+    "figure-15.png": "4a6869e8ea875957c41c232f22b585f7667a4b881fe5ce54cc9eb382f3a960d0",
+    "figure-16.png": "64af5d132e035f7dcae1e74881e1f737a5cb91ffaa52345f96d0a29b145decdc",
+    "figure-map.json": "55cb1fc5bcff462f4efd7dfbfe2030397886337559da5dd6d6310327fb6b0753",
+    "embedded-source-check.json": "b76cdc5405bd7b4ec47bdce2df9a881c2c728f00348a11c5173d211231c9b2c1"
+  }
+}

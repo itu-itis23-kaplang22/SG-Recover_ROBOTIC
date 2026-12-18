@@ -4,6 +4,8 @@
 
 The corrected camera-input pilot completed one 400-step episode per task: Can 0/1 and Square 0/1, with no notebook execution errors. The executed source contains the row-convention correction; it was insufficient to produce success in these trials. The unchanged notebook, five figures, two videos and displayed summary are archived in [the December 17 evidence record](reports/2026-12-17-camera-alignment-pilot/README.md). The separately saved run report is now imported with complete per-step records: [saved-run evidence](reports/2026-12-17-camera-alignment-saved-run/README.md). Can produced positive gripper commands in only 2/400 steps; this is a diagnostic clue, not a proven actuator or learning defect. Notebook [07](notebooks/07_recorded_policy_diagnostic.ipynb) prepares 24 frozen recorded-observation predictions with physical metrics and diagnostic controls. All 60 local tests pass; its GPU execution remains pending.
 
+Notebook 07 has now executed successfully on Kaggle: 24/24 predictions, process return code zero, 194 seconds excluding setup. The original best checkpoint identities and normalizer comparison gates passed. Selected validation position errors are 0.050099 m (Can) and 0.052508 m (Square), with command-sign agreement 0.968750 and 0.671875. These are offline imitation metrics, not robot success. The model improves on a fit-mean control but retains substantial component errors. The unchanged notebook and 16 figures are archived in [the executed diagnostic record](reports/2026-12-18-recorded-policy-diagnostic-notebook/README.md). Full report ZIP import remains pending; no new training or simulator run is requested merely to obtain it.
+
 ### Historical milestones
 
 The following dated narrative records earlier states. References below to pending data, GPU training or corrected-pilot execution are historical, not the current task list.
@@ -50,7 +52,7 @@ Establish baseline manipulation capability and legacy/modern scene compatibility
 
 ## Next concrete step
 
-Run [notebook 07](notebooks/07_recorded_policy_diagnostic.ipynb) with the original demonstration Dataset and completed training output attached. Follow [the execution guide](docs/RECORDED_POLICY_DIAGNOSTIC.md), retain the saved version and return its small diagnostic report ZIP. Do not repeat data preparation, initial training or the completed alignment pilot to recover existing outputs. No new diagnostic or continuation run has been executed locally.
+Retain the completed notebook 07 output version and import its small diagnostic report ZIP. Review full-precision per-window predictions, then specify a bounded baseline-quality intervention with explicit continuation/schedule and measured evaluation gates. The recorded-observation check is complete; do not launch duplicate saved or interactive runs. Do not repeat data preparation, initial training or the completed alignment pilot to recover existing outputs. No new diagnostic or continuation run has been executed locally.
 
 ## Environments and scope
 
