@@ -1,0 +1,21 @@
+# Decision 0004: Fitting logpZO and RND on the frozen policy
+
+Date: December 21, 2026. Status: implemented and tested locally on CPU; GPU fitting pending.
+
+## Context
+
+FAIL-Detect fits its scores on features exported from the trained policy over its training demonstrations, using fp32 and 200 epochs. SG-Recover must keep demonstration fitting, calibration and evaluation separate. Its policies were trained on a 160/40 trajectory split, and project GPU time is limited before the December 30 presentation.
+
+## Decision
+
+1. **Fit-only data.** Fit both scores on the 160 fit trajectories only. Use the 40 validation trajectories only for held-out losses and scores. This matches the proposal and the policy's own split.
+2. **Upstream architecture, losses and score reductions unchanged.** This includes RND as the sum of per-step L2 distances and logpZO's padding into rows of 10. Where the proposal's notation differs, upstream wins and the difference is documented in [score models](../SCORE_MODELS.md).
+3. **fp16 autocast with gradient scaling for training only.** Feature extraction and all scoring run in fp32. A real-size logpZO step took 4.2 s on CPU, and the T4 runs fp16 much faster than fp32. NaN or inf losses abort the run instead of being skipped.
+4. **One bundle per task, bound to one policy checkpoint hash.** Loading against a different policy fails.
+5. **Seeded RND target.** The random target is part of the fitted model and is saved in the bundle; the seed only makes reruns reproducible.
+
+## Consequences
+
+- The scores are not an exact reproduction of FAIL-Detect's fp32, all-demonstrations fit. Detector numbers are reported as this project's measurements.
+- Can scores must be refitted if the SG-08 continuation becomes Can's final policy.
+- Sanity AUROCs check the fitted functions, not failure detection; detection needs labeled live rollouts and calibration.

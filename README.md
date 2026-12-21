@@ -18,6 +18,7 @@ Repository: [itu-itis23-kaplang22/SG-Recover_ROBOTIC](https://github.com/itu-iti
 | [Kaggle notebook guide](notebooks/README.md) | The first notebook to import and run |
 | [Data preparation](docs/DATA_PREPARATION.md) | Stream the required Can/Square data and create a private Kaggle Dataset |
 | [Simulator setup](docs/SIMULATOR_SETUP.md) | Reproduce the modern physics/camera smoke check |
+| [Score models](docs/SCORE_MODELS.md) | logpZO/RND definitions, fitting protocol, diagnostics and engine adapter |
 | [Upstream audit](docs/UPSTREAM_AUDIT.md) | Pinned FAIL-Detect source and compatibility findings |
 | [Work log](docs/WORK_LOG.md) | Development history, failures and decisions |
 | [Reports](reports/README.md) | Persistent validation evidence |

@@ -22,6 +22,10 @@ The first saved pilot completed Can 0/3, then stopped in report/display code bef
 
 After the initial Can/Square training stages complete, use [05_policy_rollout_pilot.ipynb](05_policy_rollout_pilot.ipynb) with GPU/Internet enabled. Attach both the prepared Dataset and the saved training notebook output containing the actual best.pt files. It verifies identities, performs a combined-runtime pose-hold gate, runs three frozen-policy episodes per task, records per-step outcomes and exports metrics, images and two videos in one small report ZIP. No local weight download or retraining is required. The GPU rollout workflow has not yet executed; see [pilot details and limits](../docs/POLICY_ROLLOUT_PILOT.md).
 
+## Fit the logpZO and RND scores
+
+Use [09_fit_score_models.ipynb](09_fit_score_models.ipynb) with GPU T4 x2 and Internet enabled. Attach the prepared Dataset and the saved output(s) holding each task's final policy (`best.pt` and `checkpoints.json`); if two outputs hold a Can policy, set `POLICY_DIRS['can']`. It verifies identities, encodes fit and validation windows with the frozen policy, fits both scores on fit windows only, and exports losses, score summaries and sanity AUROCs in a small ZIP. Score weights stay in the saved output. Not yet run on a GPU; see [score models](../docs/SCORE_MODELS.md).
+
 ## Start here
 
 Import [00_kaggle_preflight.ipynb](00_kaggle_preflight.ipynb) into a new private Kaggle notebook. Start with GPU disabled and Internet enabled, then run all cells.
