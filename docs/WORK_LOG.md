@@ -2,6 +2,14 @@
 
 Dates use the Europe/Istanbul project calendar. This log records completed work; planned tasks are identified explicitly. Actual commits, raw outputs and evidence inventories supplement these narratives.
 
+## 2026-12-21 / logpZO and RND score models (Büşra)
+
+Ported the FAIL-Detect score models from the pinned commit's `UQ_baselines` and `eval_load_baseline.py`: logpZO (flow matching from policy observation features to N(0, I), scored as ||O + v(O, 0)||²) and RND (frozen random U-Net target and trained predictor over observation and normalized action chunk, scored as the sum of per-step L2 distances). Added policy-feature extraction matching upstream `save_data.py`, a seeded build, bundles bound to the policy checkpoint hash, and `FrozenScoreModels`, which implements the engine's `Models` contract for live recovery.
+
+`scripts/train_score_models.py` verifies policy/data/split/source hashes, extracts fp32 features for all fit and validation windows, fits both scores on fit windows only (upstream Adam 1e-4, batch 128, 200 epochs, plus fp16 autocast), and records per-epoch held-out losses, score distributions and sanity AUROCs (shuffled features; mismatched observation/action pairs). Notebook 09 runs Can and Square on two GPUs at once and exports a small report; score weights stay in the saved output. Choices are recorded in [decision 0004](decisions/0004-score-model-fitting.md) and [score models](SCORE_MODELS.md).
+
+Eight new tests check padding against the verbatim upstream function, both score reductions, frozen RND targets, learning on structured data, bundle round trips and policy-hash refusal, the `Models` adapter (seeded sampling, `global_eps` reset, encoding reuse, batch-independent scores), AUROC and identity verification. They skip without torch, so core CI is unchanged. All 77 local tests passed on Python 3.14 with CPU torch 2.16. Two first-run failures were test defects (an encoding counted during setup; pure-noise data with nothing to learn) and were fixed in the tests. A CPU smoke run of the training loop, held-out losses, scoring and figures passed on synthetic data. GPU fitting, real-feature results, calibration and detection accuracy are pending.
+
 ## 2026-12-18 / Integrated Can continuation and paired comparison notebook
 
 Implemented a single standalone notebook for parent/source/runtime verification, full Can state restore, explicit stage-local schedule, exact serialized next-update gate, bounded continuation, recorded before/after action diagnostics, and three matched live trials per policy with all six videos. The pinned original trainer/data/normalizer sources retain their original hashes; a separate wrapper records parent/new identities and preserves optimizer moments, EMA age, scaler and random streams. The inherited display-only training camera flip is corrected in the stage preview without changing training data.

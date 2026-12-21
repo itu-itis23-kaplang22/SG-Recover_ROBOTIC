@@ -1,0 +1,40 @@
+{
+  "kind": "score_models_local_implementation_validation",
+  "date": "2026-12-21",
+  "python": "3.14.7",
+  "torch": "2.16.0+cpu",
+  "device": "cpu",
+  "test_command": "python -m unittest discover -s tests",
+  "test_count": 77,
+  "test_exit_code": 0,
+  "test_seconds": 46,
+  "new_tests": 8,
+  "upstream_score_commit": "b758e55f7c0c988188f2e4876ffc03ae8a3c30ed",
+  "real_size_parameters": {
+    "logpzo": 62100000.0,
+    "rnd_predictor": 66900000.0,
+    "rnd_target": 66900000.0
+  },
+  "real_size_logpzo_cpu_step_seconds_batch128": 4.16,
+  "gpu_fitting_executed": false,
+  "real_policy_features_used": false,
+  "failure_detection_measured": false,
+  "checks": [
+    "observation padding equals verbatim upstream adjust_xshape",
+    "logpZO score = ||O + v(O,0)||^2",
+    "RND = sum over steps of PairwiseDistance(p=2); target frozen",
+    "short fits reduce both losses on structured data",
+    "seeded build; bundle round trip; refusal of a different policy hash",
+    "Models adapter: seeded K-sample, global_eps reset, single encoding per observation, batch-independent scores",
+    "AUROC with ties",
+    "policy/data/split/source identity verification",
+    "CPU smoke run of training loop, held-out loss, scoring and figures (synthetic data)"
+  ],
+  "file_sha256": {
+    "src/sg_recover/scores.py": "7a36b8c21de4cf1948b6be0a7e176868f8d50c985f6b6fdb9abecb6e9d244409",
+    "scripts/train_score_models.py": "d560bdef4833e31bcded5356eea129bc2d9b5b81b4dbbd3a62c4a592b3148a8d",
+    "scripts/build_score_notebook.py": "aa567d07212ac4f43726755175e5123dc40ece9164cb3318e8c41acab55ff2b1",
+    "notebooks/09_fit_score_models.ipynb": "603c3ed3abc2c4f16e932b9482827b6d442e03bc838e8b66691689d8107ca2a3",
+    "tests/test_scores.py": "6ae9d7c9452d85621c0c4aa25d155eaa61c495d25174aa2774624e9e7c7528c5"
+  }
+}
