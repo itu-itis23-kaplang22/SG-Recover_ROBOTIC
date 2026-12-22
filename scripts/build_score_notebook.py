@@ -25,7 +25,7 @@ def cell(kind, text):
 
 cell('markdown', '''# SG-Recover: Fit logpZO and RND scores on the frozen policies
 
-**Private notebook · GPU T4 x2 · Internet enabled.** Attach (1) the prepared demonstration Dataset and (2) the saved notebook output(s) holding the **final** frozen policy for each task: a task folder with `best.pt` and `checkpoints.json`. Use the original SG-04 training output for Square. For Can, use the SG-08 continuation output if that policy replaces the initial one. Score models are valid only for the exact policy checkpoint they were fitted on: the saved bundle records its SHA-256 and refuses any other.
+**Private notebook · GPU T4 x2 · Internet enabled.** Attach (1) the prepared demonstration Dataset and (2) the saved notebook output(s) holding the **final** frozen policy for each task: a task folder with `best.pt` and `checkpoints.json`. **Do not run a task until its policy is final.** As of December 22 neither is: both initial SG-04 policies failed every recorded closed-loop episode, and further training would invalidate their scores. Can's SG-08 continuation output is the candidate replacement for its initial policy. Set `TASKS` below to the tasks that are ready. Score models are valid only for the exact policy checkpoint they were fitted on: the saved bundle records its SHA-256 and refuses any other.
 
 Use **Save Version → Save & Run All** once. For each task this:
 
@@ -49,7 +49,7 @@ import threading
 
 CONFIG = dict(epochs=200, batch_size=128, learning_rate=1e-4, seed=1103,
               mixed_precision=True, feature_batch_size=64, workers=2)
-TASKS = ['can', 'square']
+TASKS = ['can', 'square']  # Keep only tasks whose policy is final.
 # Normally auto-discovered. If several attached outputs hold a task's best.pt
 # (e.g. SG-04 and the SG-08 Can continuation), set the task folder explicitly:
 POLICY_DIRS = dict(can=None, square=None)
