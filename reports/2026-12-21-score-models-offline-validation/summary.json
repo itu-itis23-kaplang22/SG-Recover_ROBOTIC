@@ -33,8 +33,8 @@
   "file_sha256": {
     "src/sg_recover/scores.py": "7a36b8c21de4cf1948b6be0a7e176868f8d50c985f6b6fdb9abecb6e9d244409",
     "scripts/train_score_models.py": "d560bdef4833e31bcded5356eea129bc2d9b5b81b4dbbd3a62c4a592b3148a8d",
-    "scripts/build_score_notebook.py": "aa567d07212ac4f43726755175e5123dc40ece9164cb3318e8c41acab55ff2b1",
-    "notebooks/09_fit_score_models.ipynb": "19736238a9fdcc7249be5575254c5cd3f0f682aa771048ad805a6cd352618d73",
+    "scripts/build_score_notebook.py": "e7557b9087ff2c2c32ce1e5d934337b789923e53ee9de9463a41a31489140943",
+    "notebooks/09_fit_score_models.ipynb": "e954c1c7df5e22b9fdab28fda61e0cb5736102b6228d659eefa71030af42ee9e",
     "tests/test_scores.py": "d3c65387a284ff9968e19ce0d0d1dcae33b54add03c09b64feb204ccdd7c9df2"
   }
 }
