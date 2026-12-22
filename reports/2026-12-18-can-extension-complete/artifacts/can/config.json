@@ -1,0 +1,19 @@
+{
+  "tasks": [
+    "can"
+  ],
+  "seed": 1103,
+  "max_steps": 3500,
+  "batch_size": 1,
+  "accumulation_steps": 8,
+  "learning_rate": 3e-05,
+  "warmup_steps": 100,
+  "gradient_clip": 1.0,
+  "mixed_precision": true,
+  "amp_initial_scale": 1024.0,
+  "validation_samples": 16,
+  "validate_every": 500,
+  "checkpoint_every": 250,
+  "log_every": 10,
+  "wall_time_seconds": 7200
+}

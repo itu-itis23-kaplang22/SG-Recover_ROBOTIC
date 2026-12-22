@@ -1,0 +1,45 @@
+{
+  "kind": "can_checkpoint_comparison_panel",
+  "status": "completed_diagnostic",
+  "checkpoint": {
+    "file": "best.pt",
+    "step": 3500,
+    "bytes": 1112201791,
+    "sha256": "da151b03703763f29bff407b246b52c8750fa7a232c076b25310d86812f71595",
+    "identity": {
+      "python": "3.13.16",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "torchvision": "0.26.0+cu130",
+        "numpy": "2.1.3",
+        "scipy": "1.16.3",
+        "h5py": "3.14.0",
+        "robomimic": "0.2.0",
+        "diffusers": "0.35.1",
+        "einops": "0.8.1",
+        "zarr": "2.18.7"
+      },
+      "torch_cuda": "13.0",
+      "gpu": "Tesla T4",
+      "device_count": 2,
+      "source_manifest_sha256": "c5a374841f67858f2cb84c0f9946dbaef7bceed61946d81e453110fe56467430",
+      "trainer_sha256": "36e913d171101276d667e35030bf3c5b41ac1b48ba9161bef610a4ac6c00c82e",
+      "input_implementation_sha256": "ec319941869c9c0d731b8322a0e8d20f8b24e2746ec5cf1273db342f6c8cbf75",
+      "records_implementation_sha256": "10c58ad2ddf529f22f12e384c55fff533c537226f5313764bfc9f487ace40d6e",
+      "task": "can",
+      "source_data_sha256": "6eb74b811a47c94a4409aa6f8f070b172dd8bd2d5190d020209b515b97573e03",
+      "split_sha256": "e31c85edc47d99e601411f1170505008ab934a1fb7cbc2722f4caee7cb28371a",
+      "config_sha256": "661a5ef233af73a4d3ce0fca4f6c0055f486533f46c28d7879112190d6d81d3e",
+      "normalizer_sha256": "c77ad570d9bd2087fc23c0355a31e6eee56da6ce3d80767d5e912f537cc165e1",
+      "parent_checkpoint_sha256": "fb8c279ce06fb00938608a2fb7d7807bd0cc9032cf586c27224071a0708419e1",
+      "extension_runner_sha256": "6a296dd8656417eba3d7ed8f8db8b4c3060f5e59074b79b6f193bc8c95493ca2",
+      "stage_sha256": "64510cce78771efb4d58ea80196ec08e6517b4734201ec089122a288673fd26f"
+    },
+    "kind": "ema_policy_weights"
+  },
+  "completed_predictions": 24,
+  "training_started": false,
+  "simulator_started": false,
+  "planned_predictions": 24,
+  "elapsed_seconds": 154.30483496599982
+}

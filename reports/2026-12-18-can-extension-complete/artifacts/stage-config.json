@@ -1,0 +1,18 @@
+{
+  "additional_steps": 2500,
+  "learning_rate": 3e-05,
+  "warmup_steps": 100,
+  "flow_validation_windows": 16,
+  "validate_every": 500,
+  "checkpoint_every": 250,
+  "training_wall_seconds": 7200,
+  "prediction_seeds": [
+    31001,
+    31002
+  ],
+  "live_seeds": [
+    21001,
+    21002,
+    21003
+  ]
+}

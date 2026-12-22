@@ -2,6 +2,14 @@
 
 Dates use the Europe/Istanbul project calendar. This log records completed work; planned tasks are identified explicitly. Actual commits, raw outputs and evidence inventories supplement these narratives.
 
+## 2026-12-18 UTC run / Can extension completed and published evidence imported
+
+Imported 243 original evidence files from run `20261218T205342700319Z`, verified all 242 small-file inventory hashes/sizes and retained the complete raw ZIP privately. Preserved 64 PNGs, 12 SVGs, all six videos, source/license, numerical records and process logs without filtering. Independently checked raw physical metrics, source/config/normalizer identities, serialized continuation digests, all stage learning rates and complete episode logs. The first 1,000 optimizer CSV records exactly match the parent; all three canonical update/window logs contain 3,500 updates.
+
+The stage completed 2,500 additional updates, selecting global step 3,500. Matched recorded validation position error fell 4.78 to 3.22 cm and rotation error 11.28 to 7.95 degrees. Both original and extended policies completed three matched 400-step live trials with no task success. Documented offline improvement separately from unchanged manipulation success, and kept the scene/control/grasp diagnosis gate open. No recovery benchmark or further training was launched.
+
+Updated the main README, status, overview, report index and notebook guide with current measured results. Weight metadata records approximately 5.56 GB of new best/last payload outside the ZIP; actual weight bytes remain in the saved Kaggle output and were not verified locally. Original source data/model identities and raw archive bytes remain preserved.
+
 ## 2026-12-18 / Integrated Can continuation and paired comparison notebook
 
 Implemented a single standalone notebook for parent/source/runtime verification, full Can state restore, explicit stage-local schedule, exact serialized next-update gate, bounded continuation, recorded before/after action diagnostics, and three matched live trials per policy with all six videos. The pinned original trainer/data/normalizer sources retain their original hashes; a separate wrapper records parent/new identities and preserves optimizer moments, EMA age, scaler and random streams. The inherited display-only training camera flip is corrected in the stage preview without changing training data.

@@ -1,0 +1,98 @@
+[
+  {
+    "window_index": 14,
+    "demo": "demo_133",
+    "start": 13,
+    "requested_phase": 0.15,
+    "partition": "validation",
+    "cohort": "historic"
+  },
+  {
+    "window_index": 1364,
+    "demo": "demo_182",
+    "start": 44,
+    "requested_phase": 0.3833333333333333,
+    "partition": "validation",
+    "cohort": "historic"
+  },
+  {
+    "window_index": 2889,
+    "demo": "demo_66",
+    "start": 75,
+    "requested_phase": 0.6166666666666666,
+    "partition": "validation",
+    "cohort": "historic"
+  },
+  {
+    "window_index": 4320,
+    "demo": "demo_188",
+    "start": 93,
+    "requested_phase": 0.85,
+    "partition": "validation",
+    "cohort": "historic"
+  },
+  {
+    "window_index": 19,
+    "demo": "demo_176",
+    "start": 18,
+    "requested_phase": 0.15,
+    "partition": "fit",
+    "cohort": "historic"
+  },
+  {
+    "window_index": 17456,
+    "demo": "demo_72",
+    "start": 70,
+    "requested_phase": 0.85,
+    "partition": "fit",
+    "cohort": "historic"
+  },
+  {
+    "window_index": 530,
+    "demo": "demo_159",
+    "start": 23,
+    "requested_phase": 0.25,
+    "partition": "validation",
+    "cohort": "additional"
+  },
+  {
+    "window_index": 1148,
+    "demo": "demo_3",
+    "start": 30,
+    "requested_phase": 0.35,
+    "partition": "validation",
+    "cohort": "additional"
+  },
+  {
+    "window_index": 1734,
+    "demo": "demo_143",
+    "start": 57,
+    "requested_phase": 0.44999999999999996,
+    "partition": "validation",
+    "cohort": "additional"
+  },
+  {
+    "window_index": 2423,
+    "demo": "demo_50",
+    "start": 56,
+    "requested_phase": 0.5499999999999999,
+    "partition": "validation",
+    "cohort": "additional"
+  },
+  {
+    "window_index": 3012,
+    "demo": "demo_27",
+    "start": 74,
+    "requested_phase": 0.6499999999999999,
+    "partition": "validation",
+    "cohort": "additional"
+  },
+  {
+    "window_index": 3651,
+    "demo": "demo_99",
+    "start": 78,
+    "requested_phase": 0.75,
+    "partition": "validation",
+    "cohort": "additional"
+  }
+]

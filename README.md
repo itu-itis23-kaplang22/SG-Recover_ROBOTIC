@@ -2,7 +2,16 @@
 
 SG-Recover studies how a robot can respond to a failure alarm by returning to an eligible robot pose and selecting a fresh action chunk using scores learned from successful demonstrations.
 
-**Status:** the simulator-independent recovery core and modern Can/Square physics/camera checks are implemented. Trained policy/score integration, dataset compatibility, training, calibration and the main benchmark are still pending. The estimated overall progress is approximately **20%**, a scope estimate rather than a measured completion metric.
+**Status:** verified demonstrations, the full image policy, resumable GPU training and modern-simulator pilots are implemented. The latest Can extension reached step 3,500 and improved recorded-observation precision, but both original and extended policies achieved 0/3 in matched live trials. Baseline manipulation capability, scene compatibility, learned recovery scores, calibration and the main recovery benchmark remain unresolved. See [current status](STATUS.md) and the [complete Can result](reports/2026-12-18-can-extension-complete/README.md).
+
+| Latest Can comparison | Original | Extended |
+| --- | --- | --- |
+| Global optimizer updates | 1,000 | 3,500 |
+| Position error on the same recorded validation windows | 4.78 cm | 3.22 cm |
+| Rotation error on the same recorded validation windows | 11.28 degrees | 7.95 degrees |
+| Matched live task success | 0/3 | 0/3 |
+
+These offline errors are not task-success rates. All six episode videos, raw predictions, update logs, source identities and English reports are versioned; actual large checkpoints remain in saved Kaggle outputs.
 
 Repository: [itu-itis23-kaplang22/SG-Recover_ROBOTIC](https://github.com/itu-itis23-kaplang22/SG-Recover_ROBOTIC). Python package: `sg-recover`. Repository documentation, authored reports, notebook text and command messages use English.
 
@@ -26,12 +35,12 @@ Repository: [itu-itis23-kaplang22/SG-Recover_ROBOTIC](https://github.com/itu-iti
 
 ## Verified so far
 
-- **33 tests pass:** 19 recovery/statistics/integration checks, four bounded metadata-transfer checks and ten data preparation/integrity/schema/restart checks. The original 19 also passed in Linux/Python 3.12.
+- **69 local tests pass**, covering recovery/statistics, data integrity, action conventions, reports, continuation clocks, exact comparison pairing and real subprocess success/failure preservation with explicit replacement child fixtures. These fixtures are not GPU or robot results. The original 19 core checks also passed in Linux/Python 3.12.
 - **175 synthetic episode checks** cover seven methods, five conditions and five seeds. These use a software fixture, not robot physics or trained models.
 - **Can and Square physics/camera checks** each completed 100 control steps with two 84x84 cameras and a maximum pose-hold error below 1 cm after correcting the orientation frame. The renderer was Mesa llvmpipe through EGL.
 - Failed setup attempts, a native OSMesa crash and the earlier body-frame control error are preserved in the [simulator validation report](reports/2026-12-15-simulator-validation/README.md).
 
-These results validate software and environment setup. They do not establish learned-policy task success or an advantage for SG-Recover.
+Actual GPU initial training, the exact serialized continuation gate and the Can step-3,500 extension also completed. The matched live pilot remains unsuccessful; no recovery advantage is established.
 
 ## Repository layout
 
@@ -41,7 +50,7 @@ These results validate software and environment setup. They do not establish lea
 | `tests/` | Behavioral and bounded-transfer checks |
 | `configs/protocol.json` | Draft experiment protocol and disjoint seed ranges |
 | `scripts/` | Setup, validation, packaging and archive-inspection utilities |
-| `notebooks/` | English Kaggle preflight notebook and instructions |
+| `notebooks/` | English Kaggle data, setup, training, diagnosis and integrated continuation workflows |
 | `src/sg_recover/data.py` | Bounded selective ZIP extraction, HDF5 audits and trajectory splits |
 | `environments/` | Requested and resolved simulator dependencies |
 | `docs/` | Architecture, decisions and research records |
@@ -55,7 +64,7 @@ With Python 3.10 or newer:
 
 ```bash
 python -m venv .venv
-python -m pip install -e .
+python -m pip install -e ".[data,training-data,reporting]"
 python -m unittest discover -s tests -v
 ```
 
@@ -70,7 +79,7 @@ Activate the virtual environment before installing/running, or invoke its Python
 
 `smoke` writes a new `runs/synthetic-TIMESTAMP` directory containing `episodes.jsonl`, `manifest.json`, `summary.json` and `report.md`. It refuses to overwrite an existing run. Its outputs are explicitly marked `benchmark_results=false`.
 
-The development core environment used an existing PsychoPy Python with `--system-site-packages`; this is not a portable dependency lock. The separate modern Linux simulator environment has its own recorded package versions. The legacy training stack has not yet been validated.
+The development core environment used an existing PsychoPy Python with `--system-site-packages`; this is not a portable dependency lock. The separate modern Linux simulator environment has its own recorded package versions. The pinned full image policy has executed on Kaggle Tesla T4. The adapted training/runtime and modern simulator are not an exact legacy-scene reproduction.
 
 ## Methods
 

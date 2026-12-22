@@ -1,0 +1,14 @@
+{
+  "tasks": [
+    "can"
+  ],
+  "seeds": [
+    21001,
+    21002,
+    21003
+  ],
+  "max_steps": 400,
+  "mixed_precision": true,
+  "allow_paused_training": true,
+  "save_all_videos": true
+}

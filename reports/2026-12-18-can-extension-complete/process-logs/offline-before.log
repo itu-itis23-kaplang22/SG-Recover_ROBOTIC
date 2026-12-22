@@ -1,0 +1,39 @@
+
+============= Initialized Observation Utils with Obs Spec =============
+
+using obs modality: low_dim with keys: ['robot0_eef_quat', 'robot0_eef_pos', 'robot0_gripper_qpos']
+using obs modality: rgb with keys: ['agentview_image', 'robot0_eye_in_hand_image']
+using obs modality: depth with keys: []
+using obs modality: scan with keys: []
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=None`.
+  warnings.warn(msg)
+Diffusion params: 2.556120e+08
+Vision params: 2.239418e+07
+Can recorded panel 1 / 24 demo_133 31001
+Can recorded panel 2 / 24 demo_133 31002
+Can recorded panel 3 / 24 demo_182 31001
+Can recorded panel 4 / 24 demo_182 31002
+Can recorded panel 5 / 24 demo_66 31001
+Can recorded panel 6 / 24 demo_66 31002
+Can recorded panel 7 / 24 demo_188 31001
+Can recorded panel 8 / 24 demo_188 31002
+Can recorded panel 9 / 24 demo_176 31001
+Can recorded panel 10 / 24 demo_176 31002
+Can recorded panel 11 / 24 demo_72 31001
+Can recorded panel 12 / 24 demo_72 31002
+Can recorded panel 13 / 24 demo_159 31001
+Can recorded panel 14 / 24 demo_159 31002
+Can recorded panel 15 / 24 demo_3 31001
+Can recorded panel 16 / 24 demo_3 31002
+Can recorded panel 17 / 24 demo_143 31001
+Can recorded panel 18 / 24 demo_143 31002
+Can recorded panel 19 / 24 demo_50 31001
+Can recorded panel 20 / 24 demo_50 31002
+Can recorded panel 21 / 24 demo_27 31001
+Can recorded panel 22 / 24 demo_27 31002
+Can recorded panel 23 / 24 demo_99 31001
+Can recorded panel 24 / 24 demo_99 31002
+/kaggle/working/sg-recover-can-extension/20261218T205342700319Z/runtime-code/sg_recover/policy_diagnostics.py:109: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.set(title=task, xlabel='Full horizon offset', ylabel='Mean position error (m)'); ax.legend(); ax.grid(alpha=.2)

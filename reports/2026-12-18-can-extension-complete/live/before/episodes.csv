@@ -1,0 +1,4 @@
+task,seed,status,success,control_steps,plans,termination,reward_sum,inference_seconds,wall_seconds,peak_gpu_allocated_gib,error
+can,21001,completed,False,400,50,environment_done,0.0,274.0416580600008,374.31335523900043,1.1522622108459473,
+can,21002,completed,False,400,50,environment_done,0.0,273.85070387700216,364.06613590399957,1.1522622108459473,
+can,21003,completed,False,400,50,environment_done,0.0,272.75085731299987,356.9438867260005,1.1522622108459473,
