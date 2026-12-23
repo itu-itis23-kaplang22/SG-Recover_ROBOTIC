@@ -1,0 +1,43 @@
+{
+  "purpose": "Local validation of frozen Can matched-start comparison",
+  "tests_discovered": 111,
+  "tests_passed": 94,
+  "tests_skipped": 17,
+  "tests_failed": 0,
+  "test_duration_seconds": 35.224,
+  "skipped_reason": "Optional Torch-dependent tests unavailable locally",
+  "new_diagnostic_tests_passed": 8,
+  "documents_checked": 79,
+  "notebooks_checked": 14,
+  "notebook_code_cells_checked": 63,
+  "broken_local_links": [],
+  "embedded_implementation_files_equal_to_checkout": 9,
+  "real_gpu_inference_verified": false,
+  "checkpoint_deserialization_verified": false,
+  "real_simulator_execution_verified": false,
+  "training_started": false,
+  "baseline_checkpoint_sha256": "da151b03703763f29bff407b246b52c8750fa7a232c076b25310d86812f71595",
+  "source_identity_note": "Canonical LF hashes; dependency base and per-file hashes are embedded in the notebook",
+  "sources": [
+    {
+      "canonical_lf_sha256": "82a5b69edc8334a9990c1892d217f84f09f4d7b33e4cfcf91a0384fa181aefc4",
+      "path": "notebooks/12_can_matched_policy_comparison.ipynb"
+    },
+    {
+      "canonical_lf_sha256": "f023a5e03d15144c73dd3022ccd7ff465a2dec25d04360cda0867a55b70cf02a",
+      "path": "scripts/build_matched_policy_notebook.py"
+    },
+    {
+      "canonical_lf_sha256": "7193708ca6b8dd6451ba73dc257ba18a4c07dc2bde8ab5a19623982fe8a5ec1e",
+      "path": "scripts/compare_can_policy.py"
+    },
+    {
+      "canonical_lf_sha256": "991147fdf7d0a4547b0f21ee5a3e7cfb780d1f1d8b7884be26685f6ffee9c44e",
+      "path": "src/sg_recover/matched_policy.py"
+    },
+    {
+      "canonical_lf_sha256": "dc87aea43f9aaa02504942320e7035cb38a75c4b1ad9dcaea85529251f2b34cd",
+      "path": "tests/test_matched_policy.py"
+    }
+  ]
+}

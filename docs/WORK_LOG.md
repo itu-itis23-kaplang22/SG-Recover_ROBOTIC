@@ -1,5 +1,9 @@
 ## Gonca / CPU Can replay report verified
 
+## Gonca / frozen Can matched-start comparison prepared
+
+Prepared notebook 12 following the verified notebook-11 3/3 human-command replay. It pins the notebook-08 step-3,500 EMA checkpoint, verifies Dataset/split/source/checkpoint hashes, repeats reference controls and compares stored, live-RGB-only and live-all inputs with common noise seeds. Offline sampler ablation is 100 versus 20 steps; closed-loop comparison remains 100 steps, FP32 and eight actions per replan from exactly the checked starts. Logs include raw input/prediction arrays, physical action errors, contact/finger/height traces, videos, plots and source identities. Setup/process errors proceed to inventory/ZIP before preview. Runtime is isolated Python 3.12.3 with the verified simulator family and an official Torch/vision CUDA pair; cross-runtime compatibility and real GPU/replay execution remain unverified until the cloud result. Büşra's training code is unchanged. [Run instructions](CAN_MATCHED_POLICY_COMPARISON.md).
+
 Imported notebook 11 run `20261223T170248926159Z`: 3/3 human-action replays succeeded from matched fit-demonstration starts. All 63 inventory entries and eight runtime-source hashes were verified; CSV lengths, final success flags and median recorded EEF errors were independently checked. Median recorded EEF errors were 0.316–0.503 mm. This is not learned-policy success or a held-out benchmark. Preserved all original videos, plots, XML and telemetry with an English interpretation and next-experiment plan in [the report](../reports/2026-12-23-can-replay-diagnostic/README.md). Next: frozen-policy comparison on identical starts, while Büşra owns fast Can training; keep visual-domain shift and learning/closed-loop errors as open hypotheses.
 
 # Research and development work log
