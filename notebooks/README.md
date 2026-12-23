@@ -1,6 +1,6 @@
 ## Run two independent follow-ups in parallel
 
-[Notebook 13](13_can_appearance_comparison.ipynb): GPU T4 x2, prepared Dataset and full SG-08 output; compare current/recorded appearance with the same frozen policy. [Notebook 14](14_physical_rewind_probe.ipynb): CPU/None, Internet, no inputs; check physical robot-only rewind and scripted engine accounting. Both save ZIPs before previews and never train models. [Instructions and limits](../docs/PARALLEL_NOTEBOOKS.md). These new cloud runs are prepared; do not report their completion before inspecting outputs.
+[Notebook 13](13_can_appearance_comparison.ipynb): GPU T4 x2, prepared Dataset and full SG-08 output; compare current/recorded appearance with the same frozen policy. [Notebook 14](14_physical_rewind_probe.ipynb): CPU/None, Internet, no inputs; check physical robot-only rewind and scripted engine accounting. Both save ZIPs before previews and never train models. [Instructions and limits](../docs/PARALLEL_NOTEBOOKS.md). Notebook 14 passed its physical component check; [verified result](../reports/2026-12-23-physical-rewind-complete/README.md). Notebook 13 awaits report inspection. This is not learned recovery success.
 
 # Kaggle notebooks
 

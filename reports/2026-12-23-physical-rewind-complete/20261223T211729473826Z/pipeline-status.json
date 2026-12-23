@@ -1,0 +1,7 @@
+{
+  "setup_ok": true,
+  "returncode": 0,
+  "training_started": false,
+  "learned_policy_loaded": false,
+  "real_detector_used": false
+}

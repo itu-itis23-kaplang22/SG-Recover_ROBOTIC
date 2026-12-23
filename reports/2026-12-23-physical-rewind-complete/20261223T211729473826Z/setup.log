@@ -1,0 +1,226 @@
+$ /usr/bin/python3 -m pip install --target /tmp/sg-recover-physical-rewind-20261223T211729473826Z/bootstrap uv==0.9.18
+Collecting uv==0.9.18
+  Downloading uv-0.9.18-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+Downloading uv-0.9.18-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (22.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 22.2/22.2 MB 69.8 MB/s  0:00:00
+Installing collected packages: uv
+Successfully installed uv-0.9.18
+
+$ /usr/bin/python3 -m uv python install 3.12.3
+Downloading cpython-3.12.3-linux-x86_64-gnu (download) (64.2MiB)
+ Downloaded cpython-3.12.3-linux-x86_64-gnu (download)
+Installed Python 3.12.3 in 1.35s
+ + cpython-3.12.3-linux-x86_64-gnu (python3.12)
+warning: `/root/.local/bin` is not on your PATH. To use installed Python executables, run `export PATH="/root/.local/bin:$PATH"` or `uv python update-shell`.
+
+$ /usr/bin/python3 -m uv venv --python 3.12.3 --seed /tmp/sg-recover-physical-rewind-20261223T211729473826Z/venv
+warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?
+Using CPython 3.12.3
+Creating virtual environment with seed packages at: /tmp/sg-recover-physical-rewind-20261223T211729473826Z/venv
+ + pip==26.3.1
+Activate with: source /tmp/sg-recover-physical-rewind-20261223T211729473826Z/venv/bin/activate
+
+$ /tmp/sg-recover-physical-rewind-20261223T211729473826Z/venv/bin/python -m pip install -r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt
+Collecting robosuite==1.5.1 (from -r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 3))
+  Downloading robosuite-1.5.1-py3-none-any.whl.metadata (6.6 kB)
+Collecting mujoco==3.3.7 (from -r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 4))
+  Downloading mujoco-3.3.7-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (41 kB)
+Collecting numpy==1.26.4 (from -r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 5))
+  Downloading numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Collecting scipy==1.15.3 (from -r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 6))
+  Downloading scipy-1.15.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Collecting numba==0.61.2 (from -r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 7))
+  Downloading numba-0.61.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.8 kB)
+Collecting Pillow==11.3.0 (from -r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 8))
+  Downloading pillow-11.3.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.0 kB)
+Collecting llvmlite==0.44.0 (from -r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 9))
+  Downloading llvmlite-0.44.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.0 kB)
+Collecting opencv-python==4.11.0.86 (from -r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 10))
+  Downloading opencv_python-4.11.0.86-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (20 kB)
+Collecting h5py==3.12.1 (from -r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 11))
+  Downloading h5py-3.12.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.5 kB)
+Collecting imageio<3,>=2.31 (from -r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 12))
+  Downloading imageio-2.39.0-py3-none-any.whl.metadata (10.0 kB)
+Collecting imageio-ffmpeg<0.7,>=0.5 (from -r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 13))
+  Downloading imageio_ffmpeg-0.6.0-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting matplotlib<4,>=3.7 (from -r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 14))
+  Downloading matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+Collecting PyOpenGL<4,>=3.1.7 (from -r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 15))
+  Downloading pyopengl-3.1.10-py3-none-any.whl.metadata (3.3 kB)
+Collecting mink>=0.0.5 (from robosuite==1.5.1->-r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 3))
+  Downloading mink-1.5.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (10 kB)
+Collecting pynput (from robosuite==1.5.1->-r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 3))
+  Downloading pynput-1.8.2-py2.py3-none-any.whl.metadata (32 kB)
+Collecting termcolor (from robosuite==1.5.1->-r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 3))
+  Downloading termcolor-3.4.0-py3-none-any.whl.metadata (8.1 kB)
+Collecting pytest (from robosuite==1.5.1->-r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 3))
+  Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting tqdm (from robosuite==1.5.1->-r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 3))
+  Downloading tqdm-4.70.2-py3-none-any.whl.metadata (57 kB)
+Collecting absl-py (from mujoco==3.3.7->-r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 4))
+  Downloading absl_py-2.5.1-py3-none-any.whl.metadata (3.3 kB)
+Collecting etils[epath] (from mujoco==3.3.7->-r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 4))
+  Downloading etils-1.15.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting glfw (from mujoco==3.3.7->-r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 4))
+  Downloading glfw-2.11.1-py2.py3-none-manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+Collecting packaging (from imageio<3,>=2.31->-r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 12))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting contourpy>=1.0.1 (from matplotlib<4,>=3.7->-r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 14))
+  Downloading contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Collecting cycler>=0.10 (from matplotlib<4,>=3.7->-r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 14))
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.28.2 (from matplotlib<4,>=3.7->-r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 14))
+  Downloading fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib<4,>=3.7->-r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 14))
+  Downloading kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting pyparsing>=3 (from matplotlib<4,>=3.7->-r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 14))
+  Downloading pyparsing-3.3.4-py3-none-any.whl.metadata (5.8 kB)
+Collecting python-dateutil>=2.7 (from matplotlib<4,>=3.7->-r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 14))
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting contourpy>=1.0.1 (from matplotlib<4,>=3.7->-r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 14))
+  Downloading contourpy-1.3.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+Collecting mink>=0.0.5 (from robosuite==1.5.1->-r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 3))
+  Downloading mink-1.4.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.4 kB)
+INFO: pip is looking at multiple versions of mink to determine which version is compatible with other requirements. This could take a while.
+  Downloading mink-1.3.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.4 kB)
+  Downloading mink-1.2.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.4 kB)
+  Downloading mink-1.1.1-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.4 kB)
+  Downloading mink-1.1.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+Collecting qpsolvers>=4.3.1 (from qpsolvers[daqp]>=4.3.1->mink>=0.0.5->robosuite==1.5.1->-r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 3))
+  Downloading qpsolvers-4.14.0-py3-none-any.whl.metadata (14 kB)
+Collecting typing_extensions (from mink>=0.0.5->robosuite==1.5.1->-r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 3))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting tzdata (from python-dateutil>=2.7->matplotlib<4,>=3.7->-r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 14))
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting daqp>=0.8.2 (from qpsolvers[daqp]>=4.3.1->mink>=0.0.5->robosuite==1.5.1->-r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 3))
+  Downloading daqp-0.12.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (1.4 kB)
+Collecting fsspec (from etils[epath]->mujoco==3.3.7->-r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 4))
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting zipp (from etils[epath]->mujoco==3.3.7->-r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 4))
+  Downloading zipp-4.1.2-py3-none-any.whl.metadata (3.6 kB)
+Collecting six (from pynput->robosuite==1.5.1->-r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 3))
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting evdev>=1.3 (from pynput->robosuite==1.5.1->-r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 3))
+  Downloading evdev-2.0.0.tar.gz (33 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting python-xlib>=0.17 (from pynput->robosuite==1.5.1->-r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 3))
+  Downloading python_xlib-0.33-py2.py3-none-any.whl.metadata (6.2 kB)
+Collecting iniconfig>=2 (from pytest->robosuite==1.5.1->-r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 3))
+  Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting pluggy<2,>=1.6 (from pytest->robosuite==1.5.1->-r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 3))
+  Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.15 (from pytest->robosuite==1.5.1->-r /kaggle/working/sg-recover-physical-rewind/20261223T211729473826Z/requirements.txt (line 3))
+  Downloading pygments-2.21.1-py3-none-any.whl.metadata (2.5 kB)
+Downloading robosuite-1.5.1-py3-none-any.whl (152.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 152.0/152.0 MB 104.2 MB/s  0:00:01
+Downloading mujoco-3.3.7-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.9/6.9 MB 117.3 MB/s  0:00:00
+Downloading numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.0/18.0 MB 122.9 MB/s  0:00:00
+Downloading scipy-1.15.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (37.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 37.3/37.3 MB 112.2 MB/s  0:00:00
+Downloading numba-0.61.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 77.1 MB/s  0:00:00
+Downloading llvmlite-0.44.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (42.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 42.4/42.4 MB 132.8 MB/s  0:00:00
+Downloading pillow-11.3.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.6/6.6 MB 98.1 MB/s  0:00:00
+Downloading opencv_python-4.11.0.86-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (63.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 63.0/63.0 MB 121.8 MB/s  0:00:00
+Downloading h5py-3.12.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (5.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.4/5.4 MB 112.3 MB/s  0:00:00
+Downloading imageio-2.39.0-py3-none-any.whl (328 kB)
+Downloading imageio_ffmpeg-0.6.0-py3-none-manylinux2014_x86_64.whl (29.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 29.5/29.5 MB 136.7 MB/s  0:00:00
+Downloading matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 132.1 MB/s  0:00:00
+Downloading pyopengl-3.1.10-py3-none-any.whl (3.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.2/3.2 MB 73.6 MB/s  0:00:00
+Downloading contourpy-1.3.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (362 kB)
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.7/6.7 MB 100.0 MB/s  0:00:00
+Downloading kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 32.8 MB/s  0:00:00
+Downloading mink-1.1.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (70 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading pyparsing-3.3.4-py3-none-any.whl (124 kB)
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading qpsolvers-4.14.0-py3-none-any.whl (108 kB)
+Downloading daqp-0.12.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 28.1 MB/s  0:00:00
+Downloading absl_py-2.5.1-py3-none-any.whl (137 kB)
+Downloading etils-1.15.0-py3-none-any.whl (177 kB)
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading glfw-2.11.1-py2.py3-none-manylinux_2_28_x86_64.whl (248 kB)
+Downloading pynput-1.8.2-py2.py3-none-any.whl (92 kB)
+Downloading python_xlib-0.33-py2.py3-none-any.whl (182 kB)
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Downloading pygments-2.21.1-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 25.9 MB/s  0:00:00
+Downloading termcolor-3.4.0-py3-none-any.whl (11 kB)
+Downloading tqdm-4.70.2-py3-none-any.whl (80 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Downloading zipp-4.1.2-py3-none-any.whl (10 kB)
+Building wheels for collected packages: evdev
+  Building wheel for evdev (pyproject.toml): started
+  Building wheel for evdev (pyproject.toml): finished with status 'done'
+  Created wheel for evdev: filename=evdev-2.0.0-cp312-cp312-linux_x86_64.whl size=116275 sha256=d043b2181572d64bc9c57ce16584adac38f8207752d253e7711cdc5f3676abb8
+  Stored in directory: /root/.cache/pip/wheels/e3/08/e1/b6fb36519f6945984c2bdf5e215e80410726b12100d3449219
+Successfully built evdev
+Installing collected packages: PyOpenGL, glfw, daqp, zipp, tzdata, typing_extensions, tqdm, termcolor, six, pyparsing, pygments, pluggy, Pillow, packaging, numpy, llvmlite, kiwisolver, iniconfig, imageio-ffmpeg, fsspec, fonttools, evdev, etils, cycler, absl-py, scipy, python-xlib, python-dateutil, pytest, opencv-python, numba, imageio, h5py, contourpy, qpsolvers, pynput, matplotlib, mujoco, mink, robosuite
+
+Successfully installed Pillow-11.3.0 PyOpenGL-3.1.10 absl-py-2.5.1 contourpy-1.3.3 cycler-0.12.1 daqp-0.12.1 etils-1.15.0 evdev-2.0.0 fonttools-4.69.1 fsspec-2026.9.0 glfw-2.11.1 h5py-3.12.1 imageio-2.39.0 imageio-ffmpeg-0.6.0 iniconfig-2.3.1 kiwisolver-1.5.1 llvmlite-0.44.0 matplotlib-3.11.2 mink-1.1.0 mujoco-3.3.7 numba-0.61.2 numpy-1.26.4 opencv-python-4.11.0.86 packaging-26.4 pluggy-1.7.0 pygments-2.21.1 pynput-1.8.2 pyparsing-3.3.4 pytest-9.2.0 python-dateutil-4.0.0 python-xlib-0.33 qpsolvers-4.14.0 robosuite-1.5.1 scipy-1.15.3 six-1.17.0 termcolor-3.4.0 tqdm-4.70.2 typing_extensions-4.16.0 tzdata-2026.6 zipp-4.1.2
+
+$ /tmp/sg-recover-physical-rewind-20261223T211729473826Z/venv/bin/python -m pip freeze
+absl-py==2.5.1
+contourpy==1.3.3
+cycler==0.12.1
+daqp==0.12.1
+etils==1.15.0
+evdev==2.0.0
+fonttools==4.69.1
+fsspec==2026.9.0
+glfw==2.11.1
+h5py==3.12.1
+ImageIO==2.39.0
+imageio-ffmpeg==0.6.0
+iniconfig==2.3.1
+kiwisolver==1.5.1
+llvmlite==0.44.0
+matplotlib==3.11.2
+mink==1.1.0
+mujoco==3.3.7
+numba==0.61.2
+numpy==1.26.4
+opencv-python==4.11.0.86
+packaging==26.4
+pillow==11.3.0
+pluggy==1.7.0
+Pygments==2.21.1
+pynput==1.8.2
+PyOpenGL==3.1.10
+pyparsing==3.3.4
+pytest==9.2.0
+python-dateutil==4.0.0
+python-xlib==0.33
+qpsolvers==4.14.0
+robosuite==1.5.1
+scipy==1.15.3
+six==1.17.0
+termcolor==3.4.0
+tqdm==4.70.2
+typing_extensions==4.16.0
+tzdata==2026.6
+uv==0.9.18
+zipp==4.1.2
+

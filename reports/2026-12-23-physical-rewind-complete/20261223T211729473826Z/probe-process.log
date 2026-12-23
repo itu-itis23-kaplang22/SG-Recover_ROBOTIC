@@ -1,0 +1,26 @@
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /tmp/sg-recover-physical-rewind-20261223T211729473826Z/venv/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+[robosuite WARNING] Could not import robosuite_models. Some robots may not be available. If you want to use these robots, please install robosuite_models from source (https://github.com/ARISE-Initiative/robosuite_models) or through pip install. (__init__.py:30)
+[robosuite WARNING] Could not load the mink-based whole-body IK. Make sure you install related import properly, otherwise you will not be able to use the default IK controller setting for GR1 robot. (__init__.py:40)
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-physical-rewind-20261223T211729473826Z/venv/lib/python3.12/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-physical-rewind-20261223T211729473826Z/venv/lib/python3.12/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+{
+  "kind": "physical_robot_only_rewind_probe",
+  "status": "passed_component_probe",
+  "training_started": false,
+  "learned_policy_loaded": false,
+  "real_detector_used": false,
+  "real_calibration_used": false,
+  "benchmark": false,
+  "rewind_motion_steps": 30,
+  "physical_control_steps": 70,
+  "final_position_error_m": 0.00010647994088345362,
+  "scripted_engine": {
+    "steps": 80,
+    "rewinds": 1,
+    "rewind_steps": 30,
+    "detector": "scripted third-monitor alarm; not learned logpZO"
+  },
+  "passed": true
+}
