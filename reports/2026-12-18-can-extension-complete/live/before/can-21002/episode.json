@@ -1,0 +1,13 @@
+{
+  "task": "can",
+  "seed": 21002,
+  "status": "completed",
+  "success": false,
+  "control_steps": 400,
+  "plans": 50,
+  "termination": "environment_done",
+  "reward_sum": 0.0,
+  "inference_seconds": 273.85070387700216,
+  "peak_gpu_allocated_gib": 1.1522622108459473,
+  "wall_seconds": 364.06613590399957
+}

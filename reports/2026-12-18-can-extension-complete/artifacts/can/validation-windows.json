@@ -1,0 +1,114 @@
+[
+  {
+    "window_index": 14,
+    "demo": "demo_133",
+    "start": 13,
+    "requested_phase": 0.15,
+    "partition": "validation"
+  },
+  {
+    "window_index": 220,
+    "demo": "demo_86",
+    "start": 22,
+    "requested_phase": 0.19666666666666666,
+    "partition": "validation"
+  },
+  {
+    "window_index": 529,
+    "demo": "demo_159",
+    "start": 22,
+    "requested_phase": 0.24333333333333332,
+    "partition": "validation"
+  },
+  {
+    "window_index": 725,
+    "demo": "demo_186",
+    "start": 27,
+    "requested_phase": 0.29,
+    "partition": "validation"
+  },
+  {
+    "window_index": 1036,
+    "demo": "demo_137",
+    "start": 39,
+    "requested_phase": 0.33666666666666667,
+    "partition": "validation"
+  },
+  {
+    "window_index": 1364,
+    "demo": "demo_182",
+    "start": 44,
+    "requested_phase": 0.3833333333333333,
+    "partition": "validation"
+  },
+  {
+    "window_index": 1619,
+    "demo": "demo_111",
+    "start": 41,
+    "requested_phase": 0.42999999999999994,
+    "partition": "validation"
+  },
+  {
+    "window_index": 1966,
+    "demo": "demo_6",
+    "start": 50,
+    "requested_phase": 0.4766666666666667,
+    "partition": "validation"
+  },
+  {
+    "window_index": 2210,
+    "demo": "demo_101",
+    "start": 63,
+    "requested_phase": 0.5233333333333333,
+    "partition": "validation"
+  },
+  {
+    "window_index": 2535,
+    "demo": "demo_174",
+    "start": 63,
+    "requested_phase": 0.57,
+    "partition": "validation"
+  },
+  {
+    "window_index": 2889,
+    "demo": "demo_66",
+    "start": 75,
+    "requested_phase": 0.6166666666666666,
+    "partition": "validation"
+  },
+  {
+    "window_index": 3119,
+    "demo": "demo_49",
+    "start": 64,
+    "requested_phase": 0.6633333333333333,
+    "partition": "validation"
+  },
+  {
+    "window_index": 3402,
+    "demo": "demo_109",
+    "start": 81,
+    "requested_phase": 0.71,
+    "partition": "validation"
+  },
+  {
+    "window_index": 3651,
+    "demo": "demo_99",
+    "start": 78,
+    "requested_phase": 0.7566666666666666,
+    "partition": "validation"
+  },
+  {
+    "window_index": 3990,
+    "demo": "demo_149",
+    "start": 103,
+    "requested_phase": 0.8033333333333333,
+    "partition": "validation"
+  },
+  {
+    "window_index": 4320,
+    "demo": "demo_188",
+    "start": 93,
+    "requested_phase": 0.85,
+    "partition": "validation"
+  }
+]

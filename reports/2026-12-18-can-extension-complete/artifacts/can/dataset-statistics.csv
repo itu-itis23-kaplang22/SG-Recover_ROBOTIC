@@ -1,0 +1,3 @@
+partition,trajectories,steps,minimum_length,mean_length,maximum_length
+fit,160,18590,82,116.1875,151
+validation,40,4617,85,115.425,146

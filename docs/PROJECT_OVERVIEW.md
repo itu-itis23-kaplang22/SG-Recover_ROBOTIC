@@ -19,6 +19,7 @@ An alarm or a low score does not guarantee failure/safety. The research question
 - The recovery/ranking/calibration core has offline behavioral tests, but is not yet validated with the real trained policy end to end.
 - The full 278M-parameter policy runs on Tesla T4. The latest report confirms completion of the initial 1,000-step stage for both tasks, with exact serialized continuation tests passing.
 - Can's displayed held-out flow MSE improved to approximately 0.1214 on eight fixed windows. The old deployed interface achieved 0/3 for each task, but video/source review found that live RGB rows were inverted relative to stored training images. Notebook 06 subsequently completed one corrected-input trial per task, both unsuccessful at 400 steps. The correction alone did not establish baseline capability; recorded-observation diagnostics and interface checks are the next gate.
+- The Can extension subsequently reached step 3,500. On identical expanded recorded validation windows, position error fell from 4.78 cm to 3.22 cm and rotation error from 11.28 to 7.95 degrees. The matched modern-simulator pilot remained 0/3 before and 0/3 after. [Complete evidence](../reports/2026-12-18-can-extension-complete/README.md) includes all six videos and verified update/source records. Offline learning improvement has not established baseline task capability.
 - Executed notebook outputs and complete report/video evidence are archived. Pilots loaded checkpoints from saved cloud outputs and recorded hash checks; actual weight bytes remain external to Git.
 
 ## Progress estimate
@@ -30,8 +31,8 @@ The configured first training stage completed all 2,000 optimizer updates across
 ## Next decisions
 
 1. Preserve and verify actual weights in durable cloud outputs; retain the measured storage and continuation evidence.
-2. Follow [the baseline diagnosis plan](BASELINE_DIAGNOSIS.md): compare frozen predictions on recorded held-out observations and inspect the completed pilot action records before another live run or training extension.
-3. Select longer training/checkpoint settings from measured validation and rollout behavior; freeze the resulting encoder/policy before score fitting.
+2. The recorded-observation diagnostic and bounded Can extension are complete. Inspect preserved live grasp/contact, command tracking and scene/interface behavior; establish compatibility before a matched-state demonstration-action replay or another long training expansion.
+3. Establish reliable baseline manipulation behavior, choose the resulting checkpoint from measured diagnostics/rollouts and freeze policy/encoder before score fitting. The step-3,500 model is an experimental candidate, not yet a validated manipulation baseline.
 4. Train logpZO/RND using fit-only features, calibrate the alarm with separate successful rollouts and integrate physical robot-only rewind/candidate selection.
 5. Run a throughput/perturbation pilot, lock the paired protocol within the available compute budget, then run main comparisons and statistical analyses.
 6. Write the final English report, plots, slides and reproducibility guide from those actual results.

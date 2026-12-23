@@ -1,5 +1,9 @@
 # Notebook 08: continue Can, compare policies and preserve evidence
 
+## Executed result: run of December 18, 2026 UTC
+
+Notebook 08 completed all phases: Can reached global update 3,500 and improved recorded-observation errors, while matched live success remained 0/3 for both policies. [Complete report and six videos](../reports/2026-12-18-can-extension-complete/README.md). The full GPU continuation is now externally verified; preparation-time pending statements below are historical. Preserve the saved output for actual new weights; do not repeat training merely to recover this report.
+
 [08_can_continue_compare.ipynb](../notebooks/08_can_continue_compare.ipynb) is a standalone Kaggle workflow implementing the [bounded extension plan](CAN_BASELINE_EXTENSION_PLAN.md). It continues Can only, preserving the original model as the control. It does not fit recovery scores or claim successful manipulation before measured results exist.
 
 ## Kaggle steps
@@ -65,4 +69,4 @@ To resume a paused extension later, keep the original inputs and additionally at
 
 ## Verification boundary
 
-Local CPU tests cover the stage clock and config invariants, distinct panel selections, explicit Can-only/paused checkpoint eligibility, exact pairing, partial/complete report rendering, ZIP exclusion/byte preservation, embedded-source synchronization and the real subprocess orchestrator with clearly labeled replacement child fixtures for success/failure. These fixtures are not training or robot experiments. Actual full-state GPU restore, optimization and modern-simulator execution of notebook 08 remain to be verified on Kaggle.
+Local CPU tests cover the stage clock and config invariants, distinct panel selections, explicit Can-only/paused checkpoint eligibility, exact pairing, partial/complete report rendering, ZIP exclusion/byte preservation, embedded-source synchronization and the real subprocess orchestrator with clearly labeled replacement child fixtures for success/failure. These fixtures are not training or robot experiments. Actual full-state GPU restore, optimization and modern-simulator execution of notebook 08 were subsequently verified in the archived Kaggle run. All phases completed; the live outcome remained 0/3 for each policy. Local orchestration fixtures and the actual external experiment remain separate evidence categories.

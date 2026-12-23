@@ -1,0 +1,469 @@
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /tmp/sg-recover-extension-runtime-20261218T205342700319Z/venv/lib/python3.13/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+[robosuite WARNING] Could not import robosuite_models. Some robots may not be available. If you want to use these robots, please install robosuite_models from source (https://github.com/ARISE-Initiative/robosuite_models) or through pip install. (__init__.py:30)
+[robosuite WARNING] Could not load the mink-based whole-body IK. Make sure you install related import properly, otherwise you will not be able to use the default IK controller setting for GR1 robot. (__init__.py:40)
+can: constructing simulator (egl)
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-extension-runtime-20261218T205342700319Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+can: simulator reset; starting 20 control steps
+can: 20/20 control steps
+square: constructing simulator (egl)
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-extension-runtime-20261218T205342700319Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+square: simulator reset; starting 20 control steps
+square: 20/20 control steps
+{"can": "passed", "square": "passed"}
+
+============= Initialized Observation Utils with Obs Spec =============
+
+using obs modality: low_dim with keys: ['robot0_eef_quat', 'robot0_eef_pos', 'robot0_gripper_qpos']
+using obs modality: rgb with keys: ['agentview_image', 'robot0_eye_in_hand_image']
+using obs modality: depth with keys: []
+using obs modality: scan with keys: []
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=None`.
+  warnings.warn(msg)
+Diffusion params: 2.556120e+08
+Vision params: 2.239418e+07
+Can recorded panel 1 / 24 demo_133 31001
+Can recorded panel 2 / 24 demo_133 31002
+Can recorded panel 3 / 24 demo_182 31001
+Can recorded panel 4 / 24 demo_182 31002
+Can recorded panel 5 / 24 demo_66 31001
+Can recorded panel 6 / 24 demo_66 31002
+Can recorded panel 7 / 24 demo_188 31001
+Can recorded panel 8 / 24 demo_188 31002
+Can recorded panel 9 / 24 demo_176 31001
+Can recorded panel 10 / 24 demo_176 31002
+Can recorded panel 11 / 24 demo_72 31001
+Can recorded panel 12 / 24 demo_72 31002
+Can recorded panel 13 / 24 demo_159 31001
+Can recorded panel 14 / 24 demo_159 31002
+Can recorded panel 15 / 24 demo_3 31001
+Can recorded panel 16 / 24 demo_3 31002
+Can recorded panel 17 / 24 demo_143 31001
+Can recorded panel 18 / 24 demo_143 31002
+Can recorded panel 19 / 24 demo_50 31001
+Can recorded panel 20 / 24 demo_50 31002
+Can recorded panel 21 / 24 demo_27 31001
+Can recorded panel 22 / 24 demo_27 31002
+Can recorded panel 23 / 24 demo_99 31001
+Can recorded panel 24 / 24 demo_99 31002
+/kaggle/working/sg-recover-can-extension/20261218T205342700319Z/runtime-code/sg_recover/policy_diagnostics.py:109: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.set(title=task, xlabel='Full horizon offset', ylabel='Mean position error (m)'); ax.legend(); ax.grid(alpha=.2)
+
+============= Initialized Observation Utils with Obs Spec =============
+
+using obs modality: low_dim with keys: ['robot0_eef_quat', 'robot0_gripper_qpos', 'robot0_eef_pos']
+using obs modality: rgb with keys: ['robot0_eye_in_hand_image', 'agentview_image']
+using obs modality: depth with keys: []
+using obs modality: scan with keys: []
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=None`.
+  warnings.warn(msg)
+Diffusion params: 2.556120e+08
+Vision params: 2.239418e+07
+Can global step 1010 new stage step 10 loss 0.066294 lr 3e-06
+Can global step 1020 new stage step 20 loss 0.085921 lr 6e-06
+Can global step 1030 new stage step 30 loss 0.09168 lr 9e-06
+Can global step 1040 new stage step 40 loss 0.073728 lr 1.2e-05
+Can global step 1050 new stage step 50 loss 0.044736 lr 1.5e-05
+Can global step 1060 new stage step 60 loss 0.157766 lr 1.8e-05
+Can global step 1070 new stage step 70 loss 0.078347 lr 2.1e-05
+Can global step 1080 new stage step 80 loss 0.118776 lr 2.4e-05
+Can global step 1090 new stage step 90 loss 0.098433 lr 2.7000000000000002e-05
+Can global step 1100 new stage step 100 loss 0.101512 lr 3e-05
+Can global step 1110 new stage step 110 loss 0.113612 lr 2.9998714913610106e-05
+Can global step 1120 new stage step 120 loss 0.090092 lr 2.9994859874633358e-05
+Can global step 1130 new stage step 130 loss 0.228053 lr 2.9988435543610846e-05
+Can global step 1140 new stage step 140 loss 0.096291 lr 2.9979443021318607e-05
+Can global step 1150 new stage step 150 loss 0.121079 lr 2.9967883848579052e-05
+Can global step 1160 new stage step 160 loss 0.086 lr 2.995376000599692e-05
+Can global step 1170 new stage step 170 loss 0.116593 lr 2.9937073913619926e-05
+Can global step 1180 new stage step 180 loss 0.121392 lr 2.99178284305241e-05
+Can global step 1190 new stage step 190 loss 0.166011 lr 2.9896026854323896e-05
+Can global step 1200 new stage step 200 loss 0.094308 lr 2.9871672920607158e-05
+Can global step 1210 new stage step 210 loss 0.121438 lr 2.9844770802295056e-05
+Can global step 1220 new stage step 220 loss 0.078953 lr 2.981532510892707e-05
+Can global step 1230 new stage step 230 loss 0.106178 lr 2.978334088587117e-05
+Can global step 1240 new stage step 240 loss 0.138539 lr 2.974882361345932e-05
+Can global step 1250 new stage step 250 loss 0.096665 lr 2.9711779206048457e-05
+Can global step 1260 new stage step 260 loss 0.065652 lr 2.9672214011007087e-05
+Can global step 1270 new stage step 270 loss 0.076801 lr 2.963013480762769e-05
+Can global step 1280 new stage step 280 loss 0.117128 lr 2.958554880596515e-05
+Can global step 1290 new stage step 290 loss 0.185294 lr 2.9538463645601317e-05
+Can global step 1300 new stage step 300 loss 0.135291 lr 2.9488887394336025e-05
+Can global step 1310 new stage step 310 loss 0.170417 lr 2.9436828546804707e-05
+Can global step 1320 new stage step 320 loss 0.082879 lr 2.9382296023022895e-05
+Can global step 1330 new stage step 330 loss 0.108781 lr 2.9325299166857802e-05
+Can global step 1340 new stage step 340 loss 0.069887 lr 2.9265847744427305e-05
+Can global step 1350 new stage step 350 loss 0.108192 lr 2.9203951942426587e-05
+Can global step 1360 new stage step 360 loss 0.07673 lr 2.913962236638268e-05
+Can global step 1370 new stage step 370 loss 0.067338 lr 2.9072870038837266e-05
+Can global step 1380 new stage step 380 loss 0.088726 lr 2.9003706397458025e-05
+Can global step 1390 new stage step 390 loss 0.058955 lr 2.8932143293078863e-05
+Can global step 1400 new stage step 400 loss 0.058918 lr 2.8858192987669303e-05
+Can global step 1410 new stage step 410 loss 0.099663 lr 2.8781868152233476e-05
+Can global step 1420 new stage step 420 loss 0.067472 lr 2.8703181864639013e-05
+Can global step 1430 new stage step 430 loss 0.156784 lr 2.862214760737622e-05
+Can global step 1440 new stage step 440 loss 0.069856 lr 2.853877926524791e-05
+Can global step 1450 new stage step 450 loss 0.085129 lr 2.8453091122990325e-05
+Can global step 1460 new stage step 460 loss 0.077413 lr 2.8365097862825516e-05
+Can global step 1470 new stage step 470 loss 0.053362 lr 2.827481456194563e-05
+Can global step 1480 new stage step 480 loss 0.111373 lr 2.818225668992948e-05
+Can global step 1490 new stage step 490 loss 0.141795 lr 2.808744010609196e-05
+Can global step 1500 new stage step 500 loss 0.164739 lr 2.7990381056766583e-05
+Can global step 1510 new stage step 510 loss 0.200583 lr 2.7891096172521794e-05
+Can global step 1520 new stage step 520 loss 0.23813 lr 2.7789602465311384e-05
+Can global step 1530 new stage step 530 loss 0.06312 lr 2.7685917325559602e-05
+Can global step 1540 new stage step 540 loss 0.063112 lr 2.7580058519181363e-05
+Can global step 1550 new stage step 550 loss 0.066815 lr 2.747204418453818e-05
+Can global step 1560 new stage step 560 loss 0.096931 lr 2.7361892829330234e-05
+Can global step 1570 new stage step 570 loss 0.093119 lr 2.7249623327425187e-05
+Can global step 1580 new stage step 580 loss 0.073494 lr 2.7135254915624213e-05
+Can global step 1590 new stage step 590 loss 0.097158 lr 2.701880719036591e-05
+Can global step 1600 new stage step 600 loss 0.078136 lr 2.6900300104368527e-05
+Can global step 1610 new stage step 610 loss 0.048616 lr 2.6779753963211172e-05
+Can global step 1620 new stage step 620 loss 0.051187 lr 2.6657189421854564e-05
+Can global step 1630 new stage step 630 loss 0.121907 lr 2.6532627481101895e-05
+Can global step 1640 new stage step 640 loss 0.178459 lr 2.6406089484000465e-05
+Can global step 1650 new stage step 650 loss 0.0879 lr 2.627759711218466e-05
+Can global step 1660 new stage step 660 loss 0.074599 lr 2.6147172382160913e-05
+Can global step 1670 new stage step 670 loss 0.120823 lr 2.6014837641535285e-05
+Can global step 1680 new stage step 680 loss 0.050958 lr 2.5880615565184315e-05
+Can global step 1690 new stage step 690 loss 0.062113 lr 2.574452915136982e-05
+Can global step 1700 new stage step 700 loss 0.066791 lr 2.5606601717798212e-05
+Can global step 1710 new stage step 710 loss 0.058364 lr 2.5466856897625203e-05
+Can global step 1720 new stage step 720 loss 0.108734 lr 2.5325318635406308e-05
+Can global step 1730 new stage step 730 loss 0.072227 lr 2.518201118299413e-05
+Can global step 1740 new stage step 740 loss 0.132115 lr 2.5036959095382875e-05
+Can global step 1750 new stage step 750 loss 0.20185 lr 2.4890187226501034e-05
+Can global step 1760 new stage step 760 loss 0.087968 lr 2.4741720724952754e-05
+Can global step 1770 new stage step 770 loss 0.191585 lr 2.4591585029708772e-05
+Can global step 1780 new stage step 780 loss 0.078388 lr 2.4439805865747564e-05
+Can global step 1790 new stage step 790 loss 0.101476 lr 2.4286409239647515e-05
+Can global step 1800 new stage step 800 loss 0.121372 lr 2.413142143513081e-05
+Can global step 1810 new stage step 810 loss 0.043152 lr 2.3974869008559886e-05
+Can global step 1820 new stage step 820 loss 0.072029 lr 2.3816778784387097e-05
+Can global step 1830 new stage step 830 loss 0.066775 lr 2.3657177850558507e-05
+Can global step 1840 new stage step 840 loss 0.090558 lr 2.3496093553872494e-05
+Can global step 1850 new stage step 850 loss 0.048305 lr 2.3333553495294033e-05
+Can global step 1860 new stage step 860 loss 0.069227 lr 2.316958552522541e-05
+Can global step 1870 new stage step 870 loss 0.103906 lr 2.3004217738734173e-05
+Can global step 1880 new stage step 880 loss 0.098749 lr 2.2837478470739234e-05
+Can global step 1890 new stage step 890 loss 0.077034 lr 2.266939629115578e-05
+Can global step 1900 new stage step 900 loss 0.068955 lr 2.25e-05
+Can global step 1910 new stage step 910 loss 0.067473 lr 2.2329318622454327e-05
+Can global step 1920 new stage step 920 loss 0.202598 lr 2.2157381403894126e-05
+Can global step 1930 new stage step 930 loss 0.073276 lr 2.198421780487667e-05
+Can global step 1940 new stage step 940 loss 0.074248 lr 2.1809857496093203e-05
+Can global step 1950 new stage step 950 loss 0.144819 lr 2.163433035328502e-05
+Can global step 1960 new stage step 960 loss 0.091281 lr 2.145766645212443e-05
+Can global step 1970 new stage step 970 loss 0.101248 lr 2.1279896063061422e-05
+Can global step 1980 new stage step 980 loss 0.098674 lr 2.1101049646137008e-05
+Can global step 1990 new stage step 990 loss 0.035094 lr 2.092115784576401e-05
+Can global step 2000 new stage step 1000 loss 0.058225 lr 2.074025148547635e-05
+Can global step 2010 new stage step 1010 loss 0.06315 lr 2.0558361562647547e-05
+Can global step 2020 new stage step 1020 loss 0.059604 lr 2.03755192431795e-05
+Can global step 2030 new stage step 1030 loss 0.062061 lr 2.0191755856162396e-05
+Can global step 2040 new stage step 1040 loss 0.104601 lr 2.0007102888506563e-05
+Can global step 2050 new stage step 1050 loss 0.076929 lr 1.9821591979547425e-05
+Can global step 2060 new stage step 1060 loss 0.073455 lr 1.963525491562421e-05
+Can global step 2070 new stage step 1070 loss 0.067255 lr 1.9448123624633565e-05
+Can global step 2080 new stage step 1080 loss 0.061727 lr 1.9260230170558843e-05
+Can global step 2090 new stage step 1090 loss 0.079691 lr 1.9071606747976112e-05
+Can global step 2100 new stage step 1100 loss 0.073429 lr 1.888228567653781e-05
+Can global step 2110 new stage step 1110 loss 0.064791 lr 1.8692299395434897e-05
+Can global step 2120 new stage step 1120 loss 0.056781 lr 1.8501680457838582e-05
+Can global step 2130 new stage step 1130 loss 0.06411 lr 1.8310461525322523e-05
+Can global step 2140 new stage step 1140 loss 0.173121 lr 1.8118675362266388e-05
+Can global step 2150 new stage step 1150 loss 0.099137 lr 1.7926354830241928e-05
+Can global step 2160 new stage step 1160 loss 0.137873 lr 1.7733532882382217e-05
+Can global step 2170 new stage step 1170 loss 0.079453 lr 1.7540242557735366e-05
+Can global step 2180 new stage step 1180 loss 0.074046 lr 1.7346516975603466e-05
+Can global step 2190 new stage step 1190 loss 0.063701 lr 1.715238932986769e-05
+Can global step 2200 new stage step 1200 loss 0.031299 lr 1.6957892883300778e-05
+Can global step 2210 new stage step 1210 loss 0.08775 lr 1.6763060961867568e-05
+Can global step 2220 new stage step 1220 loss 0.064103 lr 1.6567926949014805e-05
+Can global step 2230 new stage step 1230 loss 0.053345 lr 1.637252427995104e-05
+Can global step 2240 new stage step 1240 loss 0.098044 lr 1.6176886435917676e-05
+Can global step 2250 new stage step 1250 loss 0.061723 lr 1.5981046938452147e-05
+Can global step 2260 new stage step 1260 loss 0.044098 lr 1.578503934364416e-05
+Can global step 2270 new stage step 1270 loss 0.056465 lr 1.558889723638603e-05
+Can global step 2280 new stage step 1280 loss 0.083495 lr 1.53926542246181e-05
+Can global step 2290 new stage step 1290 loss 0.121347 lr 1.5196343933570166e-05
+Can global step 2300 new stage step 1300 loss 0.038158 lr 1.5e-05
+Can global step 2310 new stage step 1310 loss 0.064818 lr 1.4803656066429836e-05
+Can global step 2320 new stage step 1320 loss 0.109199 lr 1.4607345775381906e-05
+Can global step 2330 new stage step 1330 loss 0.06156 lr 1.4411102763613975e-05
+Can global step 2340 new stage step 1340 loss 0.085318 lr 1.4214960656355843e-05
+Can global step 2350 new stage step 1350 loss 0.093734 lr 1.4018953061547854e-05
+Can global step 2360 new stage step 1360 loss 0.271582 lr 1.3823113564082329e-05
+Can global step 2370 new stage step 1370 loss 0.065938 lr 1.3627475720048966e-05
+Can global step 2380 new stage step 1380 loss 0.038322 lr 1.3432073050985201e-05
+Can global step 2390 new stage step 1390 loss 0.32196 lr 1.3236939038132438e-05
+Can global step 2400 new stage step 1400 loss 0.070224 lr 1.304210711669923e-05
+Can global step 2410 new stage step 1410 loss 0.064223 lr 1.2847610670132313e-05
+Can global step 2420 new stage step 1420 loss 0.113076 lr 1.2653483024396535e-05
+Can global step 2430 new stage step 1430 loss 0.083835 lr 1.2459757442264631e-05
+Can global step 2440 new stage step 1440 loss 0.065508 lr 1.2266467117617787e-05
+Can global step 2450 new stage step 1450 loss 0.036529 lr 1.2073645169758078e-05
+Can global step 2460 new stage step 1460 loss 0.067162 lr 1.1881324637733613e-05
+Can global step 2470 new stage step 1470 loss 0.032223 lr 1.1689538474677485e-05
+Can global step 2480 new stage step 1480 loss 0.067358 lr 1.1498319542161424e-05
+Can global step 2490 new stage step 1490 loss 0.056733 lr 1.1307700604565104e-05
+Can global step 2500 new stage step 1500 loss 0.056593 lr 1.1117714323462188e-05
+Can global step 2510 new stage step 1510 loss 0.047733 lr 1.0928393252023887e-05
+Can global step 2520 new stage step 1520 loss 0.135724 lr 1.073976982944116e-05
+Can global step 2530 new stage step 1530 loss 0.034206 lr 1.0551876375366438e-05
+Can global step 2540 new stage step 1540 loss 0.052777 lr 1.036474508437579e-05
+Can global step 2550 new stage step 1550 loss 0.072596 lr 1.017840802045258e-05
+Can global step 2560 new stage step 1560 loss 0.167967 lr 9.992897111493438e-06
+Can global step 2570 new stage step 1570 loss 0.093456 lr 9.808244143837603e-06
+Can global step 2580 new stage step 1580 loss 0.054686 lr 9.624480756820495e-06
+Can global step 2590 new stage step 1590 loss 0.182399 lr 9.441638437352455e-06
+Can global step 2600 new stage step 1600 loss 0.06308 lr 9.259748514523654e-06
+Can global step 2610 new stage step 1610 loss 0.074961 lr 9.078842154235994e-06
+Can global step 2620 new stage step 1620 loss 0.038463 lr 8.898950353863e-06
+Can global step 2630 new stage step 1630 loss 0.046549 lr 8.720103936938582e-06
+Can global step 2640 new stage step 1640 loss 0.096014 lr 8.54233354787557e-06
+Can global step 2650 new stage step 1650 loss 0.085102 lr 8.365669646714983e-06
+Can global step 2660 new stage step 1660 loss 0.061062 lr 8.190142503906798e-06
+Can global step 2670 new stage step 1670 loss 0.079423 lr 8.015782195123329e-06
+Can global step 2680 new stage step 1680 loss 0.131882 lr 7.842618596105873e-06
+Can global step 2690 new stage step 1690 loss 0.026335 lr 7.67068137754568e-06
+Can global step 2700 new stage step 1700 loss 0.08834 lr 7.500000000000004e-06
+Can global step 2710 new stage step 1710 loss 0.061555 lr 7.330603708844221e-06
+Can global step 2720 new stage step 1720 loss 0.144826 lr 7.1625215292607685e-06
+Can global step 2730 new stage step 1730 loss 0.031828 lr 6.995782261265828e-06
+Can global step 2740 new stage step 1740 loss 0.069001 lr 6.830414474774594e-06
+Can global step 2750 new stage step 1750 loss 0.038586 lr 6.666446504705971e-06
+Can global step 2760 new stage step 1760 loss 0.073012 lr 6.503906446127511e-06
+Can global step 2770 new stage step 1770 loss 0.066111 lr 6.3428221494414976e-06
+Can global step 2780 new stage step 1780 loss 0.10671 lr 6.1832212156129045e-06
+Can global step 2790 new stage step 1790 loss 0.051393 lr 6.0251309914401145e-06
+Can global step 2800 new stage step 1800 loss 0.084781 lr 5.86857856486919e-06
+Can global step 2810 new stage step 1810 loss 0.17056 lr 5.713590760352489e-06
+Can global step 2820 new stage step 1820 loss 0.066572 lr 5.560194134252441e-06
+Can global step 2830 new stage step 1830 loss 0.106624 lr 5.40841497029123e-06
+Can global step 2840 new stage step 1840 loss 0.054473 lr 5.258279275047247e-06
+Can global step 2850 new stage step 1850 loss 0.086864 lr 5.109812773498968e-06
+Can global step 2860 new stage step 1860 loss 0.038872 lr 4.963040904617131e-06
+Can global step 2870 new stage step 1870 loss 0.160244 lr 4.817988817005873e-06
+Can global step 2880 new stage step 1880 loss 0.053696 lr 4.674681364593688e-06
+Can global step 2890 new stage step 1890 loss 0.11028 lr 4.533143102374801e-06
+Can global step 2900 new stage step 1900 loss 0.070207 lr 4.393398282201788e-06
+Can global step 2910 new stage step 1910 loss 0.051865 lr 4.255470848630186e-06
+Can global step 2920 new stage step 1920 loss 0.030679 lr 4.119384434815689e-06
+Can global step 2930 new stage step 1930 loss 0.05598 lr 3.98516235846472e-06
+Can global step 2940 new stage step 1940 loss 0.11333 lr 3.852827617839085e-06
+Can global step 2950 new stage step 1950 loss 0.065372 lr 3.722402887815341e-06
+Can global step 2960 new stage step 1960 loss 0.078157 lr 3.5939105159995363e-06
+Can global step 2970 new stage step 1970 loss 0.077117 lr 3.4673725188981083e-06
+Can global step 2980 new stage step 1980 loss 0.044331 lr 3.3428105781454364e-06
+Can global step 2990 new stage step 1990 loss 0.073618 lr 3.2202460367888293e-06
+Can global step 3000 new stage step 2000 loss 0.065588 lr 3.0996998956314744e-06
+Can global step 3010 new stage step 2010 loss 0.061019 lr 2.981192809634092e-06
+Can global step 3020 new stage step 2020 loss 0.075764 lr 2.86474508437579e-06
+Can global step 3030 new stage step 2030 loss 0.054567 lr 2.7503766725748165e-06
+Can global step 3040 new stage step 2040 loss 0.030084 lr 2.6381071706697648e-06
+Can global step 3050 new stage step 2050 loss 0.10849 lr 2.52795581546182e-06
+Can global step 3060 new stage step 2060 loss 0.057622 lr 2.419941480818641e-06
+Can global step 3070 new stage step 2070 loss 0.079806 lr 2.314082674440402e-06
+Can global step 3080 new stage step 2080 loss 0.053686 lr 2.2103975346886172e-06
+Can global step 3090 new stage step 2090 loss 0.039778 lr 2.1089038274782097e-06
+Can global step 3100 new stage step 2100 loss 0.048543 lr 2.0096189432334194e-06
+Can global step 3110 new stage step 2110 loss 0.037824 lr 1.9125598939080424e-06
+Can global step 3120 new stage step 2120 loss 0.096877 lr 1.817743310070521e-06
+Can global step 3130 new stage step 2130 loss 0.063913 lr 1.7251854380543735e-06
+Can global step 3140 new stage step 2140 loss 0.051354 lr 1.6349021371744833e-06
+Can global step 3150 new stage step 2150 loss 0.086264 lr 1.5469088770096762e-06
+Can global step 3160 new stage step 2160 loss 0.067184 lr 1.461220734752094e-06
+Can global step 3170 new stage step 2170 loss 0.055589 lr 1.3778523926237797e-06
+Can global step 3180 new stage step 2180 loss 0.084768 lr 1.2968181353609854e-06
+Can global step 3190 new stage step 2190 loss 0.054809 lr 1.2181318477665272e-06
+Can global step 3200 new stage step 2200 loss 0.074675 lr 1.1418070123306989e-06
+Can global step 3210 new stage step 2210 loss 0.114974 lr 1.0678567069211365e-06
+Can global step 3220 new stage step 2220 loss 0.117652 lr 9.962936025419755e-07
+Can global step 3230 new stage step 2230 loss 0.096731 lr 9.271299611627393e-07
+Can global step 3240 new stage step 2240 loss 0.055186 lr 8.603776336173236e-07
+Can global step 3250 new stage step 2250 loss 0.035808 lr 7.960480575734163e-07
+Can global step 3260 new stage step 2260 loss 0.028398 lr 7.341522555726971e-07
+Can global step 3270 new stage step 2270 loss 0.032798 lr 6.747008331422006e-07
+Can global step 3280 new stage step 2280 loss 0.050884 lr 6.177039769771042e-07
+Can global step 3290 new stage step 2290 loss 0.069034 lr 5.631714531952925e-07
+Can global step 3300 new stage step 2300 loss 0.077067 lr 5.11112605663977e-07
+Can global step 3310 new stage step 2310 loss 0.062606 lr 4.615363543986856e-07
+Can global step 3320 new stage step 2320 loss 0.037619 lr 4.1445119403485165e-07
+Can global step 3330 new stage step 2330 loss 0.04347 lr 3.698651923723101e-07
+Can global step 3340 new stage step 2340 loss 0.039351 lr 3.277859889929147e-07
+Can global step 3350 new stage step 2350 loss 0.116149 lr 2.8822079395154357e-07
+Can global step 3360 new stage step 2360 loss 0.064035 lr 2.5117638654068243e-07
+Can global step 3370 new stage step 2370 loss 0.048068 lr 2.1665911412883376e-07
+Can global step 3380 new stage step 2380 loss 0.036492 lr 1.8467489107293513e-07
+Can global step 3390 new stage step 2390 loss 0.067469 lr 1.5522919770494637e-07
+Can global step 3400 new stage step 2400 loss 0.044043 lr 1.2832707939284428e-07
+Can global step 3410 new stage step 2410 loss 0.0433 lr 1.0397314567610561e-07
+Can global step 3420 new stage step 2420 loss 0.063152 lr 8.217156947590066e-08
+Can global step 3430 new stage step 2430 loss 0.054439 lr 6.292608638007513e-08
+Can global step 3440 new stage step 2440 loss 0.06097 lr 4.623999400308054e-08
+Can global step 3450 new stage step 2450 loss 0.059806 lr 3.211615142094781e-08
+Can global step 3460 new stage step 2460 loss 0.053506 lr 2.05569786813925e-08
+Can global step 3470 new stage step 2470 loss 0.127354 lr 1.1564456389156486e-08
+Can global step 3480 new stage step 2480 loss 0.034764 lr 5.1401253666411016e-09
+Can global step 3490 new stage step 2490 loss 0.074399 lr 1.285086389894996e-09
+Can global step 3500 new stage step 2500 loss 0.055497 lr 0.0
+TRAINING STAGE STATUS: completed_stage
+
+============= Initialized Observation Utils with Obs Spec =============
+
+using obs modality: low_dim with keys: ['robot0_gripper_qpos', 'robot0_eef_pos', 'robot0_eef_quat']
+using obs modality: rgb with keys: ['agentview_image', 'robot0_eye_in_hand_image']
+using obs modality: depth with keys: []
+using obs modality: scan with keys: []
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=None`.
+  warnings.warn(msg)
+Diffusion params: 2.556120e+08
+Vision params: 2.239418e+07
+Can recorded panel 1 / 24 demo_133 31001
+Can recorded panel 2 / 24 demo_133 31002
+Can recorded panel 3 / 24 demo_182 31001
+Can recorded panel 4 / 24 demo_182 31002
+Can recorded panel 5 / 24 demo_66 31001
+Can recorded panel 6 / 24 demo_66 31002
+Can recorded panel 7 / 24 demo_188 31001
+Can recorded panel 8 / 24 demo_188 31002
+Can recorded panel 9 / 24 demo_176 31001
+Can recorded panel 10 / 24 demo_176 31002
+Can recorded panel 11 / 24 demo_72 31001
+Can recorded panel 12 / 24 demo_72 31002
+Can recorded panel 13 / 24 demo_159 31001
+Can recorded panel 14 / 24 demo_159 31002
+Can recorded panel 15 / 24 demo_3 31001
+Can recorded panel 16 / 24 demo_3 31002
+Can recorded panel 17 / 24 demo_143 31001
+Can recorded panel 18 / 24 demo_143 31002
+Can recorded panel 19 / 24 demo_50 31001
+Can recorded panel 20 / 24 demo_50 31002
+Can recorded panel 21 / 24 demo_27 31001
+Can recorded panel 22 / 24 demo_27 31002
+Can recorded panel 23 / 24 demo_99 31001
+Can recorded panel 24 / 24 demo_99 31002
+/kaggle/working/sg-recover-can-extension/20261218T205342700319Z/runtime-code/sg_recover/policy_diagnostics.py:109: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.set(title=task, xlabel='Full horizon offset', ylabel='Mean position error (m)'); ax.legend(); ax.grid(alpha=.2)
+can loading best EMA policy
+
+============= Initialized Observation Utils with Obs Spec =============
+
+using obs modality: low_dim with keys: ['robot0_gripper_qpos', 'robot0_eef_quat', 'robot0_eef_pos']
+using obs modality: rgb with keys: ['agentview_image', 'robot0_eye_in_hand_image']
+using obs modality: depth with keys: []
+using obs modality: scan with keys: []
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=None`.
+  warnings.warn(msg)
+Diffusion params: 2.556120e+08
+Vision params: 2.239418e+07
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /tmp/sg-recover-extension-runtime-20261218T205342700319Z/venv/lib/python3.13/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+[robosuite WARNING] Could not import robosuite_models. Some robots may not be available. If you want to use these robots, please install robosuite_models from source (https://github.com/ARISE-Initiative/robosuite_models) or through pip install. (__init__.py:30)
+[robosuite WARNING] Could not load the mink-based whole-body IK. Make sure you install related import properly, otherwise you will not be able to use the default IK controller setting for GR1 robot. (__init__.py:40)
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-extension-runtime-20261218T205342700319Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+can 21001 step 40 success False
+can 21001 step 80 success False
+can 21001 step 120 success False
+can 21001 step 160 success False
+can 21001 step 200 success False
+can 21001 step 240 success False
+can 21001 step 280 success False
+can 21001 step 320 success False
+can 21001 step 360 success False
+can 21001 step 400 success False
+can 21001 environment_done success False
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-extension-runtime-20261218T205342700319Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+can 21002 step 40 success False
+can 21002 step 80 success False
+can 21002 step 120 success False
+can 21002 step 160 success False
+can 21002 step 200 success False
+can 21002 step 240 success False
+can 21002 step 280 success False
+can 21002 step 320 success False
+can 21002 step 360 success False
+can 21002 step 400 success False
+can 21002 environment_done success False
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-extension-runtime-20261218T205342700319Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+can 21003 step 40 success False
+can 21003 step 80 success False
+can 21003 step 120 success False
+can 21003 step 160 success False
+can 21003 step 200 success False
+can 21003 step 240 success False
+can 21003 step 280 success False
+can 21003 step 320 success False
+can 21003 step 360 success False
+can 21003 step 400 success False
+can 21003 environment_done success False
+FINAL STATUS: completed_pilot
+can loading best EMA policy
+
+============= Initialized Observation Utils with Obs Spec =============
+
+using obs modality: low_dim with keys: ['robot0_eef_pos', 'robot0_gripper_qpos', 'robot0_eef_quat']
+using obs modality: rgb with keys: ['robot0_eye_in_hand_image', 'agentview_image']
+using obs modality: depth with keys: []
+using obs modality: scan with keys: []
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=None`.
+  warnings.warn(msg)
+Diffusion params: 2.556120e+08
+Vision params: 2.239418e+07
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /tmp/sg-recover-extension-runtime-20261218T205342700319Z/venv/lib/python3.13/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+[robosuite WARNING] Could not import robosuite_models. Some robots may not be available. If you want to use these robots, please install robosuite_models from source (https://github.com/ARISE-Initiative/robosuite_models) or through pip install. (__init__.py:30)
+[robosuite WARNING] Could not load the mink-based whole-body IK. Make sure you install related import properly, otherwise you will not be able to use the default IK controller setting for GR1 robot. (__init__.py:40)
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-extension-runtime-20261218T205342700319Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+can 21001 step 40 success False
+can 21001 step 80 success False
+can 21001 step 120 success False
+can 21001 step 160 success False
+can 21001 step 200 success False
+can 21001 step 240 success False
+can 21001 step 280 success False
+can 21001 step 320 success False
+can 21001 step 360 success False
+can 21001 step 400 success False
+can 21001 environment_done success False
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-extension-runtime-20261218T205342700319Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+can 21002 step 40 success False
+can 21002 step 80 success False
+can 21002 step 120 success False
+can 21002 step 160 success False
+can 21002 step 200 success False
+can 21002 step 240 success False
+can 21002 step 280 success False
+can 21002 step 320 success False
+can 21002 step 360 success False
+can 21002 step 400 success False
+can 21002 environment_done success False
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-extension-runtime-20261218T205342700319Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+can 21003 step 40 success False
+can 21003 step 80 success False
+can 21003 step 120 success False
+can 21003 step 160 success False
+can 21003 step 200 success False
+can 21003 step 240 success False
+can 21003 step 280 success False
+can 21003 step 320 success False
+can 21003 step 360 success False
+can 21003 step 400 success False
+can 21003 environment_done success False
+FINAL STATUS: completed_pilot
+PIPELINE STATUS: completed REPORT ZIP: /kaggle/working/sg-recover-can-extension-report.zip
