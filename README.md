@@ -2,7 +2,7 @@
 
 SG-Recover studies how a robot can respond to a failure alarm by returning to an eligible robot pose and selecting a fresh action chunk using scores learned from successful demonstrations.
 
-**Status:** verified demonstrations, the full image policy, resumable GPU training and modern-simulator pilots are implemented. The latest Can extension reached step 3,500 and improved recorded-observation precision, but both original and extended policies achieved 0/3 in matched live trials. Baseline manipulation capability, scene compatibility, learned recovery scores, calibration and the main recovery benchmark remain unresolved. See [current status](STATUS.md) and the [complete Can result](reports/2026-12-18-can-extension-complete/README.md).
+**Status:** notebook 12 completed a matched Can diagnosis: human commands succeeded 3/3, the frozen learned policy 0/3, with no grasp recorded. Image interventions measured a visual-domain effect; the sole cause is unresolved. Score fitting, successful-rollout calibration, live recovery and the main paired benchmark remain outstanding. See the [latest verified result](reports/2026-12-23-can-matched-policy/README.md), [proposal completion audit](docs/PROPOSAL_PROGRESS_AUDIT.md) and [current status](STATUS.md).
 
 | Latest Can comparison | Original | Extended |
 | --- | --- | --- |

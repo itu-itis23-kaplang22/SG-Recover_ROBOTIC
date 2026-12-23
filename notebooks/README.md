@@ -2,7 +2,7 @@
 
 ## Gonca: compare the frozen model after successful human replay
 
-Use [12_can_matched_policy_comparison.ipynb](12_can_matched_policy_comparison.ipynb), GPU and Internet on, with the prepared Demonstrations Dataset and the full notebook-08 output including step-3,500 Can best.pt/checkpoints.json. It repeats the three successful human controls, compares stored/live-image predictions and runs the frozen policy from the same checked starts. No training is launched. Download sg-recover-can-matched-policy-report.zip. [Guide and limits](../docs/CAN_MATCHED_POLICY_COMPARISON.md). This new cloud workflow is prepared, not yet executed.
+Use [12_can_matched_policy_comparison.ipynb](12_can_matched_policy_comparison.ipynb), GPU and Internet on, with the prepared Demonstrations Dataset and the full notebook-08 output including step-3,500 Can best.pt/checkpoints.json. It repeats the three successful human controls, compares stored/live-image predictions and runs the frozen policy from the same checked starts. No training is launched. Download sg-recover-can-matched-policy-report.zip. [Guide and limits](../docs/CAN_MATCHED_POLICY_COMPARISON.md). This cloud workflow completed: human controls 3/3, frozen learned policy 0/3 with no grasp. [Verified report](../reports/2026-12-23-can-matched-policy/README.md).
 
 ## Gonca: run the CPU interface diagnostic
 

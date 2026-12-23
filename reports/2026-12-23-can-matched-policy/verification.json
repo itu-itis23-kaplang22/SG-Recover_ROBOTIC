@@ -1,0 +1,13 @@
+{
+  "kind": "independent_frozen_can_report_audit",
+  "archive_sha256": "fa41826de3e2bebd767bda49792d81f8ac94d8407928ebf1bf9e07d9a81047c5",
+  "inventory_files_verified": 225,
+  "runtime_sources_verified": 11,
+  "offline_action_rows_independently_recomputed": 864,
+  "maximum_metric_recomputation_difference": 7.268796409665157e-06,
+  "policy_control_steps_verified": 1200,
+  "reference_successes": 3,
+  "policy_successes": 0,
+  "policy_grasped_episodes": 0,
+  "interpretation": "Completed fit-start diagnosis, not a held-out benchmark. Image intervention degrades average predicted action precision; recorded-input error and failure to grasp remain. No single root cause is proven."
+}

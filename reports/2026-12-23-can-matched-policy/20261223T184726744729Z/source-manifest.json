@@ -1,0 +1,17 @@
+{
+  "kind": "frozen_can_comparison_runtime_sources",
+  "dependency_base_commit": "bdc6e6653068fa3a52933cac341077e2dff3b269",
+  "files": {
+    "sg_recover/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sg_recover/training_data.py": "ec319941869c9c0d731b8322a0e8d20f8b24e2746ec5cf1273db342f6c8cbf75",
+    "sg_recover/training_records.py": "10c58ad2ddf529f22f12e384c55fff533c537226f5313764bfc9f487ace40d6e",
+    "sg_recover/statistics.py": "1f330d1bff2b46f6c635ede064fc43e84e8f8d5002b7dc95dcc71c2ffb2c105b",
+    "sg_recover/policy_pilot.py": "5d66e31c2adcfc3250b9c70541b280b5b173c960d7b717f5a057f959d48a8cab",
+    "sg_recover/live_rollout.py": "12f8028155ce4b8bb44d24da5d2b002ff1a0166b1685521b7e23b6357bc8485f",
+    "sg_recover/fast_policy.py": "f08eeeca30e542a38399eb96a89f7eb4050849aaca1eaacd5d8cacd8f9034d55",
+    "sg_recover/replay_diagnostics.py": "afaa9ddb5da5d8fa9095cf6f834cef4bbfb02ddad6533348df23da3fdd6677dd",
+    "sg_recover/matched_policy.py": "991147fdf7d0a4547b0f21ee5a3e7cfb780d1f1d8b7884be26685f6ffee9c44e",
+    "diagnose_can_replay.py": "0af00cb0d59e13a3d000ef3f7716f8e9f25ac946bb7979602f54c0b3afb2aa45",
+    "compare_can_policy.py": "7193708ca6b8dd6451ba73dc257ba18a4c07dc2bde8ab5a19623982fe8a5ec1e"
+  }
+}
