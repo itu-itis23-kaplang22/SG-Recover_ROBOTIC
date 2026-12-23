@@ -1,0 +1,17 @@
+{
+  "python": "3.12.3 (main, Apr 15 2024, 18:25:56) [Clang 17.0.6 ]",
+  "packages": {
+    "robosuite": "1.5.1",
+    "mujoco": "3.3.7",
+    "numpy": "1.26.4",
+    "scipy": "1.15.3",
+    "h5py": "3.12.1",
+    "numba": "0.61.2",
+    "Pillow": "11.3.0",
+    "imageio": "2.39.0",
+    "imageio-ffmpeg": "0.6.0"
+  },
+  "runner_sha256": "0af00cb0d59e13a3d000ef3f7716f8e9f25ac946bb7979602f54c0b3afb2aa45",
+  "training_started": false,
+  "policy_loaded": false
+}

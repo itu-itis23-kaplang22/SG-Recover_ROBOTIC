@@ -1,3 +1,7 @@
+## Gonca / CPU Can replay report verified
+
+Imported notebook 11 run `20261223T170248926159Z`: 3/3 human-action replays succeeded from matched fit-demonstration starts. All 63 inventory entries and eight runtime-source hashes were verified; CSV lengths, final success flags and median recorded EEF errors were independently checked. Median recorded EEF errors were 0.316–0.503 mm. This is not learned-policy success or a held-out benchmark. Preserved all original videos, plots, XML and telemetry with an English interpretation and next-experiment plan in [the report](../reports/2026-12-23-can-replay-diagnostic/README.md). Next: frozen-policy comparison on identical starts, while Büşra owns fast Can training; keep visual-domain shift and learning/closed-loop errors as open hypotheses.
+
 # Research and development work log
 
 Dates use the Europe/Istanbul project calendar. This log records completed work; planned tasks are identified explicitly. Actual commits, raw outputs and evidence inventories supplement these narratives.

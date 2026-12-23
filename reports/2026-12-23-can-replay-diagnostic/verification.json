@@ -1,0 +1,32 @@
+{
+  "kind": "independent_can_replay_report_audit",
+  "archive_sha256": "77b146ee28fedf0a288dd5b0f83af90d71ebed332d0a8e9cadae27fb1cd19c72",
+  "verified_inventory_files": 63,
+  "runtime_source_hashes_verified": 8,
+  "episodes": [
+    {
+      "demo": "demo_176",
+      "steps": 133,
+      "success": true,
+      "median_recorded_eef_error_mm": 0.5030577683905239,
+      "max_can_rise_cm": 24.625602055281348
+    },
+    {
+      "demo": "demo_152",
+      "steps": 116,
+      "success": true,
+      "median_recorded_eef_error_mm": 0.315758308426642,
+      "max_can_rise_cm": 23.91782032402081
+    },
+    {
+      "demo": "demo_35",
+      "steps": 108,
+      "success": true,
+      "median_recorded_eef_error_mm": 0.4885659728403461,
+      "max_can_rise_cm": 22.393818963519507
+    }
+  ],
+  "policy_success_rate_measured": false,
+  "interpretation": "Three human-action replays succeeded from matched fit-demonstration starts. This does not establish learned-policy success, unseen-start generalization, full scene identity, or camera-domain equivalence.",
+  "next_experiment": "Compare frozen learned policy and recorded actions on these same three starts, then assess the selected trained checkpoint on held-out starts using a fixed sampler configuration."
+}

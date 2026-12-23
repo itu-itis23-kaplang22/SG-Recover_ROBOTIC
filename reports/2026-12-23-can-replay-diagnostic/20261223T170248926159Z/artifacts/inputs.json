@@ -1,0 +1,11 @@
+{
+  "source_data_sha256": "6eb74b811a47c94a4409aa6f8f070b172dd8bd2d5190d020209b515b97573e03",
+  "split_sha256": "e31c85edc47d99e601411f1170505008ab934a1fb7cbc2722f4caee7cb28371a",
+  "selected_demos": [
+    "demo_176",
+    "demo_152",
+    "demo_35"
+  ],
+  "partition": "fit",
+  "purpose": "interface debugging, not held-out policy evaluation"
+}
