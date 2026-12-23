@@ -1,0 +1,32 @@
+{
+  "kind": "fast_can_training_local_implementation_validation",
+  "date": "2026-12-23",
+  "device": "cpu",
+  "test_count": 94,
+  "new_tests": 17,
+  "test_failures": 0,
+  "test_environments": {
+    "python 3.14, torch 2.16.0+cpu": 77,
+    "python 3.12, torch 2.16.0+cpu, robosuite 1.5.1, mujoco 3.3.7": 17
+  },
+  "upstream_commit": "b758e55f7c0c988188f2e4876ffc03ae8a3c30ed",
+  "scripted_demonstrations": 3,
+  "scripted_demonstration_successes": 3,
+  "replay": {
+    "replays": 2,
+    "valid": 2,
+    "successes": 2
+  },
+  "step_seconds": {
+    "render_every_step": 0.11,
+    "render_used_frames": 0.043
+  },
+  "reduced_policy_parameters": 24208744,
+  "training_loss_first_last": [
+    1.8237,
+    1.4122
+  ],
+  "training_updates": 28,
+  "gpu_executed": false,
+  "human_demonstrations_replayed": false
+}

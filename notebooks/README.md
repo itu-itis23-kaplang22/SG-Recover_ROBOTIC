@@ -63,3 +63,7 @@ The owner has now supplied the successful cloud output: [verified input audit](.
 ## Train and report in one notebook
 
 Use [04_train_image_policy.ipynb](04_train_image_policy.ipynb) with GPU and Internet enabled, attach the same prepared Dataset, and save/run the complete version. It includes the input audit, full upstream image policy, actual checkpoint-resume pilot, initial training for both tasks, CSV/JSON metrics, visualizations, reports and a small report ZIP. Notebook 03 does not need to be run separately. Large checkpoints stay in saved notebook outputs. Read [training instructions and validation limits](../docs/IMAGE_POLICY_TRAINING.md) before interpreting the results. The first GPU attempt reached optimization but failed the continuation gate; the corrected device-placement workflow awaits a new run.
+
+## Train Can faster, with live tests
+
+Use [10_train_can_fast.ipynb](10_train_can_fast.ipynb) with GPU T4 x2 and Internet enabled. Attach the prepared Dataset and the full saved output of notebook 08, then use Save & Run All once. It checks the simulator with recorded demonstrations, trains for up to 8 hours, tests snapshots live, and confirms the best one on fresh starts. Keep its full saved output: `artifacts/can/best.pt` is the policy for notebook 09, and `last.pt` allows more training.

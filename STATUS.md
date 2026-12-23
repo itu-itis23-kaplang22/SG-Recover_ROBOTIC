@@ -8,6 +8,8 @@ On the same expanded recorded validation panel, position error improved from 4.7
 
 All 69 local implementation tests previously passed, and the integrated GPU workflow has now executed externally. No code changed during this evidence import. The next gate is diagnosis of live grasp/control/scene behavior before another long training run or score/calibration work.
 
+Fast Can training (December 23): [notebook 10](notebooks/10_train_can_fast.ipynb) is **the next run**. It first replays recorded demonstrations to test the simulator, then trains Can from step 3,500 at the official batch size while testing it live, and keeps the weights that succeed most. The policy has seen its data only about 1.6 times so far; the official recipe is 800. All 94 local tests pass and the scripts ran end to end on CPU; nothing has run on a GPU. See [decision 0005](docs/decisions/0005-fast-can-training.md).
+
 Score models (December 21): logpZO and RND are implemented from the pinned FAIL-Detect source, with a `Models` adapter for the recovery engine and [notebook 09](notebooks/09_fit_score_models.ipynb) to fit them on the frozen policies. All 77 local tests pass; GPU fitting has not run. Scores are tied to one policy checkpoint: do not fit a task until its policy is final. Neither is final yet: every policy so far, including the step-3,500 Can policy, failed all its recorded closed-loop episodes. See [score models](docs/SCORE_MODELS.md).
 
 ### Historical milestones

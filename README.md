@@ -28,6 +28,7 @@ Repository: [itu-itis23-kaplang22/SG-Recover_ROBOTIC](https://github.com/itu-iti
 | [Data preparation](docs/DATA_PREPARATION.md) | Stream the required Can/Square data and create a private Kaggle Dataset |
 | [Simulator setup](docs/SIMULATOR_SETUP.md) | Reproduce the modern physics/camera smoke check |
 | [Score models](docs/SCORE_MODELS.md) | logpZO/RND definitions, fitting protocol, diagnostics and engine adapter |
+| [Fast Can training](docs/decisions/0005-fast-can-training.md) | Simulator check, larger batches and selection by live success (notebook 10) |
 | [Upstream audit](docs/UPSTREAM_AUDIT.md) | Pinned FAIL-Detect source and compatibility findings |
 | [Work log](docs/WORK_LOG.md) | Development history, failures and decisions |
 | [Reports](reports/README.md) | Persistent validation evidence |
