@@ -1,0 +1,14 @@
+{
+  "kind": "can_extension_training",
+  "status": "completed_stage",
+  "training_started": true,
+  "tasks": [
+    "can"
+  ],
+  "completed_steps": 3500,
+  "completed_additional_steps": 2500,
+  "requested_additional_steps": 2500,
+  "selected_best_step": 3500,
+  "selected_best_flow_mse": 0.09805864095687866,
+  "elapsed_seconds": 3210.439257186
+}

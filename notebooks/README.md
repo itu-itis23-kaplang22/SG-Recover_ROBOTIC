@@ -1,8 +1,12 @@
 # Kaggle notebooks
 
+## Executed result: run of December 18, 2026 UTC
+
+Notebook 08 completed all phases: Can reached global update 3,500 and improved recorded-observation errors, while matched live success remained 0/3 for both policies. [Complete report and six videos](../reports/2026-12-18-can-extension-complete/README.md). The full GPU continuation is now externally verified; preparation-time pending statements below are historical. Preserve the saved output for actual new weights; do not repeat training merely to recover this report.
+
 ## Continue Can and compare in one run
 
-Use [08_can_continue_compare.ipynb](08_can_continue_compare.ipynb): GPU T4 x2, Internet, the prepared Dataset and original completed SG-04 output including actual `can/last.pt`. It restores full training state, verifies serialized continuation, runs up to 2,500 additional Can updates and compares original/selected policies on recorded windows and three matched live seeds each. Every trial has video. Keep the full saved output for last/best weights; download the small report ZIP for review. See [the complete guide](../docs/CAN_CONTINUATION_NOTEBOOK.md). This new integrated GPU workflow has not yet executed.
+Use [08_can_continue_compare.ipynb](08_can_continue_compare.ipynb): GPU T4 x2, Internet, the prepared Dataset and original completed SG-04 output including actual `can/last.pt`. It restores full training state, verifies serialized continuation, runs up to 2,500 additional Can updates and compares original/selected policies on recorded windows and three matched live seeds each. Every trial has video. Keep the full saved output for last/best weights; download the small report ZIP for review. See [the complete guide](../docs/CAN_CONTINUATION_NOTEBOOK.md). This workflow has now executed; see the archived result above.
 
 ## Next executable step: recorded-observation diagnosis
 

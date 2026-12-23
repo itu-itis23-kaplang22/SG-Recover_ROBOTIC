@@ -1,0 +1,50 @@
+{
+  "kind": "can_extension_pipeline",
+  "status": "completed",
+  "phases": [
+    {
+      "phase": "simulator-preflight",
+      "status": "completed",
+      "returncode": 0,
+      "elapsed_seconds": 23.437528464000025
+    },
+    {
+      "phase": "offline-before",
+      "status": "completed",
+      "returncode": 0,
+      "elapsed_seconds": 169.655976027
+    },
+    {
+      "phase": "continue-training",
+      "status": "completed",
+      "returncode": 0,
+      "elapsed_seconds": 3217.4211677920002
+    },
+    {
+      "phase": "offline-after",
+      "status": "completed",
+      "returncode": 0,
+      "elapsed_seconds": 158.42505625000013
+    },
+    {
+      "phase": "live-before",
+      "status": "completed",
+      "returncode": 0,
+      "elapsed_seconds": 1117.4487300760002
+    },
+    {
+      "phase": "live-after",
+      "status": "completed",
+      "returncode": 0,
+      "elapsed_seconds": 1106.530627004
+    }
+  ],
+  "training_started": true,
+  "original_weights_modified": false,
+  "task_success_claimed": false,
+  "training_requested": true,
+  "training_status": "completed_stage",
+  "completed_additional_steps": 2500,
+  "selected_best_step": 3500,
+  "elapsed_seconds": 5800.0848435
+}

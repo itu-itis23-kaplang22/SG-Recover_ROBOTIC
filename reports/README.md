@@ -6,6 +6,10 @@ Reports state their purpose, commands, versions/config, actual result, limits an
 
 | Report | Type | Learned-policy benchmark result? |
 |---|---|---|
+| [2026-12-18-can-extension-complete](2026-12-18-can-extension-complete/README.md) | Full-state Can continuation to step 3,500, paired action metrics and six videos | Small baseline pilot only: original 0/3, extended 0/3; no recovery benchmark |
+| [2026-12-18-recorded-policy-diagnostic-saved-run](2026-12-18-recorded-policy-diagnostic-saved-run/README.md) | Complete frozen fit/validation prediction audit | Offline diagnostics, not robot success |
+| [2026-12-17-camera-alignment-saved-run](2026-12-17-camera-alignment-saved-run/README.md) | Corrected live input pilot and full action records | One unsuccessful trial per task; no recovery benchmark |
+| [2026-12-16-kaggle-initial-training-complete](2026-12-16-kaggle-initial-training-complete/README.md) | Initial 1,000 updates/task and exact continuation gates | Training evidence, not manipulation success |
 | `2026-12-15-core-validation/` | Original core tests and 175 synthetic episodes | No |
 | `2026-12-15-simulator-setup/` | Environment, hardware, install attempts and versions | No |
 | `2026-12-15-simulator-validation/` | Real Can/Square physics/camera/hold checks and failures | No |

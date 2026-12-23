@@ -1,0 +1,8 @@
+{
+  "can": {
+    "checkpoint_sha256": "25baec48a76eaf37b43669b4d09466aeb401f9ae4f3acb99f09f251d9fb6fd05",
+    "checkpoint_bytes": 1112201407,
+    "training_step": 1000,
+    "source_data_sha256": "6eb74b811a47c94a4409aa6f8f070b172dd8bd2d5190d020209b515b97573e03"
+  }
+}

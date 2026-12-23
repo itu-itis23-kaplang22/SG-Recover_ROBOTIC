@@ -1,6 +1,6 @@
 # Proposed bounded Can baseline extension
 
-This specification has subsequently been implemented in [notebook 08](../notebooks/08_can_continue_compare.ipynb). See [the execution guide](CAN_CONTINUATION_NOTEBOOK.md). The proposal-time descriptions below retain the decision record; actual new GPU execution remains pending.
+This specification has subsequently been implemented in [notebook 08](../notebooks/08_can_continue_compare.ipynb). See [the execution guide](CAN_CONTINUATION_NOTEBOOK.md). The proposal-time descriptions below retain the decision record. The [completed run](../reports/2026-12-18-can-extension-complete/README.md) reached update 3,500 with improved offline precision and unchanged 0/3 live task success.
 
 ## Decision and current evidence
 
