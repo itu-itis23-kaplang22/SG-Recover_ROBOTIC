@@ -14,6 +14,8 @@ An alarm or a low score does not guarantee failure/safety. The research question
 
 ## Current evidence
 
+Latest notebook 12: human controls 3/3, frozen Can policy 0/3 with no grasp, all from matched starts. Stored/live RGB inputs differ in predicted-action precision. [Verified result](../reports/2026-12-23-can-matched-policy/README.md). The [full proposal audit](PROPOSAL_PROGRESS_AUDIT.md) records the 45% work estimate, exact remaining commitments and methodological deviations; earlier milestone statements below remain historical.
+
 - Data preparation, source/file identities, trajectory separation and streaming inputs have passed recorded checks.
 - Both modern simulator tasks passed camera/physics pose-hold checks.
 - The recovery/ranking/calibration core has offline behavioral tests, but is not yet validated with the real trained policy end to end.
@@ -24,7 +26,7 @@ An alarm or a low score does not guarantee failure/safety. The research question
 
 ## Progress estimate
 
-Approximately **40% of the overall project scope**, a rough engineering/research-work estimate rather than a measured completion fraction, model accuracy or success rate. Planning, data/environment setup and initial implementation/training are substantial, while score fitting, live-policy recovery integration, calibration, controlled evaluation and result-based deliverables remain outstanding.
+Approximately **45% of the overall project scope (roughly 40–50%)**, a rough engineering/research-work estimate rather than a measured completion fraction, model accuracy or success rate. Planning, data/environment setup and initial implementation/training are substantial, while score fitting, live-policy recovery integration, calibration, controlled evaluation and result-based deliverables remain outstanding.
 
 The configured first training stage completed all 2,000 optimizer updates across both tasks. Completing that narrow budget is not overall project completion and is not evidence of sufficient policy quality.
 

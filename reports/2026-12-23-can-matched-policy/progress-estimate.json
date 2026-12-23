@@ -1,0 +1,61 @@
+{
+  "kind": "proposal_scope_engineering_estimate",
+  "estimated_percent": 45,
+  "not_accuracy_or_success_rate": true,
+  "not_objective_measured_fraction": true,
+  "basis": "Conservative credit for implementation plus verified execution against the full proposal scope; no credit for unobserved experiments.",
+  "proposal_sha256": "104a1c17852f51604367b232772422486f6759813d6b542ed89c4fa95416b847",
+  "reviewed_branch": "gonca/can-interface-diagnostic",
+  "reviewed_commit": "7f23cf4",
+  "scope_limit": "Local checkout and supplied reports; pending collaborator GPU outputs are not counted.",
+  "work_packages": [
+    {
+      "name": "Data and input contracts",
+      "weight": 10,
+      "earned": 10,
+      "evidence": "Verified Can/Square files, 160/40 split, two-camera windows and physical action conversion."
+    },
+    {
+      "name": "Simulator and visual interface",
+      "weight": 10,
+      "earned": 8,
+      "evidence": "Pose holds and Can human replays pass; appearance differences remain under investigation."
+    },
+    {
+      "name": "Learned manipulation baseline",
+      "weight": 20,
+      "earned": 10,
+      "evidence": "Both initial stages and Can continuation run; no successful learned Can matched-start episode in the new report."
+    },
+    {
+      "name": "Learned failure/selection scores",
+      "weight": 10,
+      "earned": 4,
+      "evidence": "logpZO/RND source and local tests exist; real-feature fitting and failure detection remain unverified."
+    },
+    {
+      "name": "Successful-rollout conformal calibration",
+      "weight": 10,
+      "earned": 2,
+      "evidence": "Band implementation exists; no supplied independent real-policy calibration collection."
+    },
+    {
+      "name": "Live recovery integration",
+      "weight": 15,
+      "earned": 6,
+      "evidence": "Seven-method core and rewind/ranking/abort behavior have synthetic tests, not real-policy end-to-end validation."
+    },
+    {
+      "name": "Main experiments and statistical conclusions",
+      "weight": 15,
+      "earned": 1,
+      "evidence": "Draft protocol and statistical utilities exist; prescribed paired recovery trials and ablations not supplied."
+    },
+    {
+      "name": "Reproducibility and final deliverables",
+      "weight": 10,
+      "earned": 4,
+      "evidence": "Extensive source/config/report/video preservation; final research report, slides and contribution synthesis pending."
+    }
+  ]
+}

@@ -28,7 +28,7 @@ An isolated Python 3.12.3 environment under /tmp uses the notebook-11 simulator 
 
 The report includes available runtime/upstream source, dependency versions, source and checkpoint hashes, partial errors, original/replay/policy movies, PNG/SVG figures, CSV/JSONL telemetry and raw predictions/inputs in NPY/NPZ. Weights, Dataset copies, temporary environments and caches are excluded. Setup/process errors are caught so the archive cell runs before optional preview. A terminated Kaggle host cannot be made persistent by notebook exception handling; preserve the saved version.
 
-Local tests cover image interventions, row convention, observation/action alignment, no-reset starts, closed-loop termination, physical metrics, missing-record status and archive creation after missing input. GPU inference, checkpoint deserialization and real simulator execution of notebook 12 remain pending until its cloud report is inspected.
+Local tests cover image interventions, row convention, observation/action alignment, no-reset starts, closed-loop termination, physical metrics, missing-record status and archive creation after missing input. GPU inference, checkpoint deserialization and the real simulator workflow subsequently executed in run 20261223T184726744729Z: human controls 3/3, frozen policy 0/3, no policy grasp. See the [verified result](../reports/2026-12-23-can-matched-policy/README.md). Local tests alone did not establish these cloud outcomes.
 
 ## Interpreting the outcome
 

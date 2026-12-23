@@ -1,0 +1,52 @@
+[
+  {
+    "matched": true,
+    "errors": {
+      "eef_position_m": 5.635475559608569e-16,
+      "eef_orientation_deg": 1.2194326777763645e-05,
+      "gripper_joint_m": 0.0,
+      "can_position_m": 0.0,
+      "can_orientation_deg": 0.0
+    },
+    "passed": {
+      "eef_position_m": true,
+      "eef_orientation_deg": true,
+      "gripper_joint_m": true,
+      "can_position_m": true,
+      "can_orientation_deg": true
+    },
+    "tolerances": {
+      "eef_position_m": 0.01,
+      "eef_orientation_deg": 5.0,
+      "gripper_joint_m": 0.002,
+      "can_position_m": 0.01,
+      "can_orientation_deg": 5.0
+    },
+    "scope": "Named robot/gripper/Can start transfer; full legacy scene/controller equivalence is not established"
+  },
+  {
+    "matched": true,
+    "errors": {
+      "eef_position_m": 7.046650891818319e-16,
+      "eef_orientation_deg": 1.2313298636799906e-05,
+      "gripper_joint_m": 0.0,
+      "can_position_m": 0.0,
+      "can_orientation_deg": 0.0
+    },
+    "passed": {
+      "eef_position_m": true,
+      "eef_orientation_deg": true,
+      "gripper_joint_m": true,
+      "can_position_m": true,
+      "can_orientation_deg": true
+    },
+    "tolerances": {
+      "eef_position_m": 0.01,
+      "eef_orientation_deg": 5.0,
+      "gripper_joint_m": 0.002,
+      "can_position_m": 0.01,
+      "can_orientation_deg": 5.0
+    },
+    "scope": "Named robot/gripper/Can start transfer; full legacy scene/controller equivalence is not established"
+  }
+]

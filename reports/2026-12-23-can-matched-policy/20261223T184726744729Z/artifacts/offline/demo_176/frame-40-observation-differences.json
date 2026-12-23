@@ -1,0 +1,17 @@
+{
+  "agentview_image": {
+    "mean_abs_rgb": 26.491874527588813
+  },
+  "robot0_eye_in_hand_image": {
+    "mean_abs_rgb": 10.682539682539682
+  },
+  "robot0_eef_pos": {
+    "l2_difference": 5.900916318210353e-16
+  },
+  "robot0_eef_quat": {
+    "l2_difference": 1.0897469044972801e-07
+  },
+  "robot0_gripper_qpos": {
+    "l2_difference": 0.0
+  }
+}

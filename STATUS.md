@@ -1,5 +1,11 @@
 # Project status
 
+## Latest verified result: matched Can diagnosis
+
+Notebook 12 completed run `20261223T184726744729Z`: human controls 3/3, the frozen step-3,500 Can policy 0/3 from matched starts, no recorded grasp in any policy episode. All 864 offline action rows and 1,200 policy telemetry steps were independently checked. Stored versus live RGB raised mean executed position error from 3.410 to 3.911 cm at 100 sampler steps; appearance sensitivity is measured, but no unique failure cause or recovery gain is established. [Full result and nine videos](reports/2026-12-23-can-matched-policy/README.md).
+
+The full-proposal engineering/research-work estimate is approximately **45% (roughly 40–50%)**, not a model success rate. [Proposal commitment audit](docs/PROPOSAL_PROGRESS_AUDIT.md) separates implementation from real execution and lists the remaining scoring, calibration, live recovery, paired benchmark and final deliverables. Next: controlled current-versus-recorded appearance comparison; Büşra separately owns Can training. The sections below retain earlier milestone statements and should be read in that chronology.
+
 ## Latest verified progress
 
 Notebook 08 completed all six GPU/modern-simulator phases in run `20261218T205342700319Z`. Can completed 2,500 additional updates, reaching step 3,500; the fixed validation panel selected that step's EMA. Exact serialized continuation passed. Source/data/config/normalizer identities, 3,500 canonical update/window rows, 48 generated prediction chunks and all six episode logs were verified. The [complete report](reports/2026-12-18-can-extension-complete/README.md) preserves 243 original files, 64 PNGs, 12 SVGs and six videos.
