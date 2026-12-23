@@ -2,6 +2,20 @@
 
 Dates use the Europe/Istanbul project calendar. This log records completed work; planned tasks are identified explicitly. Actual commits, raw outputs and evidence inventories supplement these narratives.
 
+## 2026-12-23 / Second Kaggle smoke test passed (Büşra)
+
+Version 2 of the private Kaggle notebook SG-10 ran for 22 minutes on two T4s and passed all five checks. Values are from its log:
+
+- Replay: 10 of 10 demonstrations succeeded.
+- Training: 1,275 updates at batch size 64, none skipped, about 253 samples/s. Eight hours would give about 417 passes over the data.
+- Memory: 6.9 of 14.6 GiB at peak.
+- Checkpoints: saving takes 19 s. Training reloaded the state at step 4,775 and continued to step 5,200.
+- Live tests: 16 episodes without errors, about 72 s each, 0 successes. This was about six minutes of training, so it says nothing about the long run.
+
+The simulator does not yet look like the demonstrations. Their recorded scene uses the wood-tiles floor, cream-plaster walls and two lights; robosuite 1.5.1 uses a grey floor, grey walls and one brighter light. In a local render, applying the recorded floor, walls and lights left the physics state unchanged and brought average agentview colours within about 2 of 255 of a recorded frame, compared with differences of up to 47 before. Its effect on policy success is untested.
+
+**Planned next:** decide on the simulator appearance, then start the long run.
+
 ## 2026-12-23 / First Kaggle smoke test: replay passed, training did not start (Büşra)
 
 On Kaggle, 10 of 10 recorded demonstrations replayed successfully in the modern simulator (median hand position error 0.3–0.5 mm). Training then stopped at startup, so GPU memory, speed, checkpoint reload and live tests were not measured. The setup cell reused the variable `parent`, which overwrote the starting-weights folder. It is now called `starting_weights`, and a new test fails if any notebook cell overwrites a value set by an earlier cell. All 100 local tests pass, and running the cells in order offline gives the right folder in both modes.
