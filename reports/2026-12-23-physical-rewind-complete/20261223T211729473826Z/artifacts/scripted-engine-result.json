@@ -1,0 +1,150 @@
+{
+  "method": "blind_retry",
+  "seed": 1103,
+  "condition": "nominal",
+  "success": false,
+  "steps": 80,
+  "rewind_steps": 30,
+  "rewinds": 1,
+  "alarms": 1,
+  "reason": "budget",
+  "wall_seconds": 13.066510703999995,
+  "selection_seconds": [
+    0.00018940000001066437,
+    0.00019575999999688065,
+    0.00020603100000471386,
+    0.00019079000003330293,
+    0.00017631999998002357,
+    0.00017098900002565642,
+    0.00019914000000653687
+  ],
+  "events": [
+    {
+      "kind": "monitor",
+      "step": 0,
+      "phase": 0,
+      "score": 0.0,
+      "threshold": 1.0,
+      "high": false
+    },
+    {
+      "kind": "action",
+      "step": 0,
+      "phase": 0,
+      "candidates": 1,
+      "selected": 0,
+      "recovery": false
+    },
+    {
+      "kind": "monitor",
+      "step": 8,
+      "phase": 8,
+      "score": 0.0,
+      "threshold": 1.0,
+      "high": false
+    },
+    {
+      "kind": "action",
+      "step": 8,
+      "phase": 8,
+      "candidates": 1,
+      "selected": 0,
+      "recovery": false
+    },
+    {
+      "kind": "monitor",
+      "step": 16,
+      "phase": 16,
+      "score": 2.0,
+      "threshold": 1.0,
+      "high": true
+    },
+    {
+      "kind": "rewind",
+      "step": 16,
+      "phase": 16,
+      "checkpoint_phase": 0,
+      "checkpoint_uid": 0
+    },
+    {
+      "kind": "monitor",
+      "step": 46,
+      "phase": 0,
+      "score": 0.0,
+      "threshold": 1.0,
+      "high": false
+    },
+    {
+      "kind": "action",
+      "step": 46,
+      "phase": 0,
+      "candidates": 1,
+      "selected": 0,
+      "recovery": true
+    },
+    {
+      "kind": "monitor",
+      "step": 54,
+      "phase": 8,
+      "score": 0.0,
+      "threshold": 1.0,
+      "high": false
+    },
+    {
+      "kind": "action",
+      "step": 54,
+      "phase": 8,
+      "candidates": 1,
+      "selected": 0,
+      "recovery": true
+    },
+    {
+      "kind": "monitor",
+      "step": 62,
+      "phase": 16,
+      "score": 0.0,
+      "threshold": 1.0,
+      "high": false
+    },
+    {
+      "kind": "action",
+      "step": 62,
+      "phase": 16,
+      "candidates": 1,
+      "selected": 0,
+      "recovery": true
+    },
+    {
+      "kind": "monitor",
+      "step": 70,
+      "phase": 24,
+      "score": 0.0,
+      "threshold": 1.0,
+      "high": false
+    },
+    {
+      "kind": "action",
+      "step": 70,
+      "phase": 24,
+      "candidates": 1,
+      "selected": 0,
+      "recovery": true
+    },
+    {
+      "kind": "monitor",
+      "step": 78,
+      "phase": 32,
+      "score": 0.0,
+      "threshold": 1.0,
+      "high": false
+    },
+    {
+      "kind": "action",
+      "step": 78,
+      "phase": 32,
+      "candidates": 1,
+      "selected": 0,
+      "recovery": true
+    }
+  ]
+}

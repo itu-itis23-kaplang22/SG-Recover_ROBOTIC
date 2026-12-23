@@ -1,0 +1,20 @@
+{
+  "kind": "independent_physical_rewind_audit",
+  "archive_sha256": "e25cc5dde105d5bd340e266e402024ed5623744444646132fe970f724cae4a1d",
+  "inventory_files_verified": 32,
+  "runtime_source_hashes_verified": 14,
+  "physical_telemetry_rows_verified": 70,
+  "physical_csv_rows_verified": 70,
+  "physical_rewind_steps": 30,
+  "final_return_position_error_m_recomputed": 0.00010647994088345362,
+  "return_reference": "Double-precision checkpoint target from final rewind command, not float32 hold target",
+  "current_gripper_command_preserved": true,
+  "engine_steps": 80,
+  "engine_rewind_steps": 30,
+  "engine_rewinds": 1,
+  "first_post_rewind_monitor_step": 46,
+  "maximum_observed_can_displacement_from_first_logged_step_m": 5.923655884842707e-05,
+  "component_passed": true,
+  "learned_recovery_success_measured": false,
+  "limits": "One nominal seed and scripted alarm; no real detector, fitted band, learned policy, perturbation benchmark or collision-free guarantee."
+}

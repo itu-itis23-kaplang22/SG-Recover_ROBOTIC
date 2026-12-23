@@ -1,0 +1,165 @@
+{
+  "files": [
+    {
+      "path": "artifacts/final.png",
+      "bytes": 20632,
+      "sha256": "184695ec291ffea661d2c0b88795c469bbebdb7cebb9bbe5a367776305afa05d"
+    },
+    {
+      "path": "artifacts/initial.png",
+      "bytes": 20699,
+      "sha256": "25bc0dde2e30f4e9e1681d0bde885cb9e6b379b3055d70e86e564c815fb5689f"
+    },
+    {
+      "path": "artifacts/physical-rewind.mp4",
+      "bytes": 21244,
+      "sha256": "354869ca0cf370cef13ea218733f912cbdfe357b15cd5d6c5b4661006a272c85"
+    },
+    {
+      "path": "artifacts/physical-steps.csv",
+      "bytes": 9218,
+      "sha256": "eecfdf92ce49b4536aa1041e2e8d1f9ba2e0a32f4cc41965089965c711e1cec2"
+    },
+    {
+      "path": "artifacts/report.md",
+      "bytes": 853,
+      "sha256": "361ccf8f8d90d5a4990abe12f8e602a2daf2bdd7ea480cc9e925c174a74bd300"
+    },
+    {
+      "path": "artifacts/rewind-traces.png",
+      "bytes": 59596,
+      "sha256": "f9936f80739c2175b6f41c93f779a93d4dd2cb48fddd3a6a43287937c38fdce8"
+    },
+    {
+      "path": "artifacts/rewind-traces.svg",
+      "bytes": 60583,
+      "sha256": "b79cc9c5cab225535809b813ce1f79edf1105d7b995c4deccef9430328ac9f07"
+    },
+    {
+      "path": "artifacts/scripted-engine-result.json",
+      "bytes": 2680,
+      "sha256": "0a9ce6b9ba1cbbf57f82c5d0bf0225c0769da428108296592a5dafae6530c192"
+    },
+    {
+      "path": "artifacts/steps.jsonl",
+      "bytes": 25946,
+      "sha256": "6e10f9a361da7c4997a79ad462fbe87585b509b6d31bd9f00ef00543959bd280"
+    },
+    {
+      "path": "artifacts/summary.json",
+      "bytes": 522,
+      "sha256": "7730fec96fa014191978beb17c72658a02f127d30e67dd5b730400bc57acdfad"
+    },
+    {
+      "path": "environment-metadata.json",
+      "bytes": 1180,
+      "sha256": "7601cd81267065d3fc5654284be8824b8d804fe8ac57fa63449bbf52ade41aca"
+    },
+    {
+      "path": "import-probe.log",
+      "bytes": 838,
+      "sha256": "61916ccd5a802b78a60510f2691fd646a33d3fc8e19621853ee9d3a8e73dae68"
+    },
+    {
+      "path": "pipeline-status.json",
+      "bytes": 136,
+      "sha256": "0c99943afa132ddee3b863e5db746d213129ee45f0b93658011662ba22338363"
+    },
+    {
+      "path": "probe-process.log",
+      "bytes": 1807,
+      "sha256": "65353c2f95867ce8591a06aa843a538771328add4295bd888c33eec286b099ad"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 382,
+      "sha256": "10ca20195534e367e12919d94081b3dd2a5343aa8f7dab5ad80ac9f7592515a9"
+    },
+    {
+      "path": "resolved-packages.txt",
+      "bytes": 656,
+      "sha256": "97e9472217dd513821fa9afd0830de42477673f4411f4453d28993b938d490be"
+    },
+    {
+      "path": "runtime-code/diagnose_can_replay.py",
+      "bytes": 14277,
+      "sha256": "0af00cb0d59e13a3d000ef3f7716f8e9f25ac946bb7979602f54c0b3afb2aa45"
+    },
+    {
+      "path": "runtime-code/probe_live_rewind.py",
+      "bytes": 6859,
+      "sha256": "3efe763255997e73b2ba956d39ecc6066099a826e17e299384342f9b8dabd434"
+    },
+    {
+      "path": "runtime-code/sg_recover/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime-code/sg_recover/calibration.py",
+      "bytes": 2699,
+      "sha256": "a700824a5d6fb51968422fdbb0172201efcde04d62b3d1025cbdef69a6a7128f"
+    },
+    {
+      "path": "runtime-code/sg_recover/engine.py",
+      "bytes": 9433,
+      "sha256": "953673301eb06a0fd88945f60d0b18a0e59125d08204298016c0a6d452c1a6ed"
+    },
+    {
+      "path": "runtime-code/sg_recover/live_recovery.py",
+      "bytes": 4445,
+      "sha256": "0d5664ccf2373d311c6116766b58658e0788b3a9a699592e7ee0384f613e69dc"
+    },
+    {
+      "path": "runtime-code/sg_recover/live_rollout.py",
+      "bytes": 8132,
+      "sha256": "12f8028155ce4b8bb44d24da5d2b002ff1a0166b1685521b7e23b6357bc8485f"
+    },
+    {
+      "path": "runtime-code/sg_recover/policy_pilot.py",
+      "bytes": 8103,
+      "sha256": "5d66e31c2adcfc3250b9c70541b280b5b173c960d7b717f5a057f959d48a8cab"
+    },
+    {
+      "path": "runtime-code/sg_recover/ranking.py",
+      "bytes": 1650,
+      "sha256": "fcc945af0626e43706dc9774231d606a5df4bafdf424ac6bfb990dca53e1819b"
+    },
+    {
+      "path": "runtime-code/sg_recover/replay_diagnostics.py",
+      "bytes": 8660,
+      "sha256": "afaa9ddb5da5d8fa9095cf6f834cef4bbfb02ddad6533348df23da3fdd6677dd"
+    },
+    {
+      "path": "runtime-code/sg_recover/rewind.py",
+      "bytes": 2398,
+      "sha256": "f5daa3c452d6b423cdd78d6a4dc7ed93359282478a4097284e549bc1cf5a4f49"
+    },
+    {
+      "path": "runtime-code/sg_recover/statistics.py",
+      "bytes": 2186,
+      "sha256": "1f330d1bff2b46f6c635ede064fc43e84e8f8d5002b7dc95dcc71c2ffb2c105b"
+    },
+    {
+      "path": "runtime-code/sg_recover/training_data.py",
+      "bytes": 12945,
+      "sha256": "ec319941869c9c0d731b8322a0e8d20f8b24e2746ec5cf1273db342f6c8cbf75"
+    },
+    {
+      "path": "runtime-code/sg_recover/training_records.py",
+      "bytes": 6558,
+      "sha256": "10c58ad2ddf529f22f12e384c55fff533c537226f5313764bfc9f487ace40d6e"
+    },
+    {
+      "path": "setup.log",
+      "bytes": 19582,
+      "sha256": "75c742f6268e8c745ed83108fad74d60db252561956cf7791437d5af3b05b582"
+    },
+    {
+      "path": "source-manifest.json",
+      "bytes": 1473,
+      "sha256": "c6b630271cfa2f5fc69ebe25f61b17a25b810cb2438e24423d4a08cf8cbee7c6"
+    }
+  ],
+  "training_started": false
+}

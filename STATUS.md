@@ -1,5 +1,9 @@
 # Project status
 
+## Physical rewind component now verified
+
+Notebook 14 passed on Kaggle: 70 logged motion steps, 30-step physical rewind, approximately 0.106 mm final position error. A separate scripted-alarm engine probe charged one 30-step rewind inside an 80-step cumulative budget. [Verified report](reports/2026-12-23-physical-rewind-complete/README.md). This is physical adapter/component validation, not learned policy, detector, calibration or recovery success. Notebook 13's appearance report is still pending review. Earlier milestone narratives below remain historical.
+
 ## Latest verified result: matched Can diagnosis
 
 Notebook 12 completed run `20261223T184726744729Z`: human controls 3/3, the frozen step-3,500 Can policy 0/3 from matched starts, no recorded grasp in any policy episode. All 864 offline action rows and 1,200 policy telemetry steps were independently checked. Stored versus live RGB raised mean executed position error from 3.410 to 3.911 cm at 100 sampler steps; appearance sensitivity is measured, but no unique failure cause or recovery gain is established. [Full result and nine videos](reports/2026-12-23-can-matched-policy/README.md).
