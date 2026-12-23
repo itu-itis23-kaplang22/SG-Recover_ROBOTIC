@@ -2,6 +2,12 @@
 
 Dates use the Europe/Istanbul project calendar. This log records completed work; planned tasks are identified explicitly. Actual commits, raw outputs and evidence inventories supplement these narratives.
 
+## Gonca / CPU Can interface diagnostic prepared
+
+Added a standalone notebook 11 for the agreed simulator/interface task. It requires only the prepared Dataset and CPU/Internet, produces stored-reference videos, transfers named robot/gripper/Can qpos and qvel, checks start position/orientation/finger/object fields and records grasp contact, actual finger joints, Can height and tracking. It reuses the current absolute/world factory and contributor live-scene mapping without changing notebook 10. Source, runtime, errors, plots, videos, CSV/JSONL and a final inventory are archived before optional preview. No verdict launches model training.
+
+Local validation covers numerical start checks, quaternion equivalence, named velocity widths, partial-error report export, controller/source parity and report ZIP creation despite missing setup/input. Initial local checks caught and corrected a syntax typo and supplied an IPython display stub for the non-Jupyter archive fixture. Real human replay/rendering remains pending on Kaggle; no policy improvement is claimed.
+
 ## 2026-12-23 / Fast Can training notebook with live tests (Büşra)
 
 Built notebook 10 after the notebook 08 result (0/3 live before and after). It replays recorded demonstrations to test the simulator, then trains Can from the step-3,500 weights at the official batch size with images held in GPU memory, while the second GPU runs live episodes. Weights are selected by live success and confirmed on separate starts. Reasons and settings are in [decision 0005](decisions/0005-fast-can-training.md).

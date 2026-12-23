@@ -1,0 +1,41 @@
+{
+  "purpose": "Local validation of the CPU-only Can interface diagnostic",
+  "tests_discovered": 103,
+  "tests_passed": 86,
+  "tests_skipped": 17,
+  "tests_failed": 0,
+  "test_duration_seconds": 65.156,
+  "skipped_reason": "Optional Torch-dependent tests unavailable in the local runtime",
+  "new_diagnostic_tests_passed": 9,
+  "documents_checked": 76,
+  "notebooks_checked": 13,
+  "notebook_code_cells_checked": 58,
+  "broken_local_links": [],
+  "cloud_execution_verified": false,
+  "human_demonstration_replay_verified": false,
+  "simulator_rendering_verified": false,
+  "training_started": false,
+  "dependency_base_commit": "d3e140a205ba37fc6687df2eb9fa16ea390eb526",
+  "sources": [
+    {
+      "canonical_lf_sha256": "29a272a85efac2c7fdf8db135a805a2c53c6aa5f252897a4ea8a6455bf7dfd50",
+      "path": "notebooks/11_can_replay_diagnostic.ipynb"
+    },
+    {
+      "canonical_lf_sha256": "d04fbc666476eabbae0c93924447516095064b179792f78fd0996470d8a49564",
+      "path": "scripts/build_replay_diagnostic_notebook.py"
+    },
+    {
+      "canonical_lf_sha256": "0af00cb0d59e13a3d000ef3f7716f8e9f25ac946bb7979602f54c0b3afb2aa45",
+      "path": "scripts/diagnose_can_replay.py"
+    },
+    {
+      "canonical_lf_sha256": "afaa9ddb5da5d8fa9095cf6f834cef4bbfb02ddad6533348df23da3fdd6677dd",
+      "path": "src/sg_recover/replay_diagnostics.py"
+    },
+    {
+      "canonical_lf_sha256": "6da23a42c4bdba45940b2e3979c82ec5ccfd0266ca7a20d86cf72c657d30c285",
+      "path": "tests/test_replay_diagnostic.py"
+    }
+  ]
+}

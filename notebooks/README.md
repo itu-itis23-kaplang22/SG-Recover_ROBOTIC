@@ -1,5 +1,9 @@
 # Kaggle notebooks
 
+## Gonca: run the CPU interface diagnostic
+
+Use [11_can_replay_diagnostic.ipynb](11_can_replay_diagnostic.ipynb), Accelerator NONE and Internet on, with only SG-Recover Demonstrations attached. It replays three recorded Can demonstrations, validates multiple start fields and preserves physical telemetry, images and reference/replay videos. It never loads policy weights or starts training, and always reaches report archival after handled setup/replay failures. Download the can-replay-diagnostic report ZIP. See [the short guide](../docs/CAN_INTERFACE_DIAGNOSTIC.md). Büşra's notebook-10 training workflow remains separate.
+
 ## Executed result: run of December 18, 2026 UTC
 
 Notebook 08 completed all phases: Can reached global update 3,500 and improved recorded-observation errors, while matched live success remained 0/3 for both policies. [Complete report and six videos](../reports/2026-12-18-can-extension-complete/README.md). The full GPU continuation is now externally verified; preparation-time pending statements below are historical. Preserve the saved output for actual new weights; do not repeat training merely to recover this report.
