@@ -1,5 +1,9 @@
 # Kaggle notebooks
 
+## Gonca: compare the frozen model after successful human replay
+
+Use [12_can_matched_policy_comparison.ipynb](12_can_matched_policy_comparison.ipynb), GPU and Internet on, with the prepared Demonstrations Dataset and the full notebook-08 output including step-3,500 Can best.pt/checkpoints.json. It repeats the three successful human controls, compares stored/live-image predictions and runs the frozen policy from the same checked starts. No training is launched. Download sg-recover-can-matched-policy-report.zip. [Guide and limits](../docs/CAN_MATCHED_POLICY_COMPARISON.md). This new cloud workflow is prepared, not yet executed.
+
 ## Gonca: run the CPU interface diagnostic
 
 Use [11_can_replay_diagnostic.ipynb](11_can_replay_diagnostic.ipynb), Accelerator NONE and Internet on, with only SG-Recover Demonstrations attached. It replays three recorded Can demonstrations, validates multiple start fields and preserves physical telemetry, images and reference/replay videos. It never loads policy weights or starts training, and always reaches report archival after handled setup/replay failures. Download the can-replay-diagnostic report ZIP. See [the short guide](../docs/CAN_INTERFACE_DIAGNOSTIC.md). Büşra's notebook-10 training workflow remains separate.
