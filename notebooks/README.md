@@ -1,3 +1,7 @@
+## Run two independent follow-ups in parallel
+
+[Notebook 13](13_can_appearance_comparison.ipynb): GPU T4 x2, prepared Dataset and full SG-08 output; compare current/recorded appearance with the same frozen policy. [Notebook 14](14_physical_rewind_probe.ipynb): CPU/None, Internet, no inputs; check physical robot-only rewind and scripted engine accounting. Both save ZIPs before previews and never train models. [Instructions and limits](../docs/PARALLEL_NOTEBOOKS.md). These new cloud runs are prepared; do not report their completion before inspecting outputs.
+
 # Kaggle notebooks
 
 ## Gonca: compare the frozen model after successful human replay

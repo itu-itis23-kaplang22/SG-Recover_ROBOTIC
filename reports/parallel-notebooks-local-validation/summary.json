@@ -1,0 +1,67 @@
+{
+  "kind": "parallel_notebooks_local_validation",
+  "tests_discovered": 121,
+  "tests_passed": 104,
+  "tests_skipped": 17,
+  "tests_failed": 0,
+  "test_duration_seconds": 34.943,
+  "new_tests_passed": 10,
+  "skip_reason": "Optional Torch-dependent tests unavailable locally",
+  "documents_checked": 83,
+  "notebooks_checked": 16,
+  "notebook_code_cells_checked": 73,
+  "broken_local_links": [],
+  "all_embedded_sources_match_checkout": true,
+  "real_appearance_policy_comparison_executed": false,
+  "real_physical_rewind_probe_executed": false,
+  "local_simulator_probe_blocker": "Local simulator lacks h5py and report dependencies; temporary installation did not complete. No physics outcome claimed.",
+  "kaggle_jobs_started_by_assistant": 0,
+  "training_started": false,
+  "contributor_appearance_source": "Reviewed origin/fast-can-training commit 11b898f, verbatim demo_look.py",
+  "sources": [
+    {
+      "path": "notebooks/13_can_appearance_comparison.ipynb",
+      "canonical_lf_sha256": "c153bd897d0e6d86993540907f3cbbe1d6c0eff1b8047a959fa1c0e859f61d9b"
+    },
+    {
+      "path": "notebooks/14_physical_rewind_probe.ipynb",
+      "canonical_lf_sha256": "dce1faba12db40cb001ba7f344047ab59147569fad26dcb825ce4005107cadf3"
+    },
+    {
+      "path": "src/sg_recover/demo_look.py",
+      "canonical_lf_sha256": "273059de01613acf42f37c7fcbf0801b463f323b5449c958bf64abbd2b7f25ba"
+    },
+    {
+      "path": "src/sg_recover/appearance_records.py",
+      "canonical_lf_sha256": "48df75cfbdee562e782e203d8a13ff6ac7b412a992e5b025bc99c5efddc76e33"
+    },
+    {
+      "path": "src/sg_recover/live_recovery.py",
+      "canonical_lf_sha256": "0d5664ccf2373d311c6116766b58658e0788b3a9a699592e7ee0384f613e69dc"
+    },
+    {
+      "path": "scripts/compare_can_appearance.py",
+      "canonical_lf_sha256": "53127ccf224fa1d18ad2980a944cca6571edfe57f3eb9a35138b4ef43d1d8a74"
+    },
+    {
+      "path": "scripts/probe_live_rewind.py",
+      "canonical_lf_sha256": "3efe763255997e73b2ba956d39ecc6066099a826e17e299384342f9b8dabd434"
+    },
+    {
+      "path": "scripts/build_appearance_notebook.py",
+      "canonical_lf_sha256": "e0f7320b37f1f459538557a802218a6d4aea715e075dc0830c0284ac62af4c49"
+    },
+    {
+      "path": "scripts/build_rewind_notebook.py",
+      "canonical_lf_sha256": "d8725abd84b8a392e5eeda0958530a241df816cf4051e6d7abf02d56b42dc834"
+    },
+    {
+      "path": "tests/test_appearance_records.py",
+      "canonical_lf_sha256": "69e5710596cd3c5da8ca82f81b1e6192c12ea62cfb7a08ae6bf6504fc308a424"
+    },
+    {
+      "path": "tests/test_live_recovery.py",
+      "canonical_lf_sha256": "14ba615e789c950d45f8d36e55e056c588a0af18f51d53fa7116250b8867c955"
+    }
+  ]
+}
