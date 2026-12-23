@@ -2,6 +2,14 @@
 
 Dates use the Europe/Istanbul project calendar. This log records completed work; planned tasks are identified explicitly. Actual commits, raw outputs and evidence inventories supplement these narratives.
 
+## 2026-12-23 / Fast Can training notebook with live tests (Büşra)
+
+Built notebook 10 after the notebook 08 result (0/3 live before and after). It replays recorded demonstrations to test the simulator, then trains Can from the step-3,500 weights at the official batch size with images held in GPU memory, while the second GPU runs live episodes. Weights are selected by live success and confirmed on separate starts. Reasons and settings are in [decision 0005](decisions/0005-fast-can-training.md).
+
+New code: `src/sg_recover/fast_policy.py`, `src/sg_recover/live_rollout.py`, `scripts/train_can_fast.py`, `scripts/live_evaluator.py`, `scripts/replay_demonstrations.py` and the notebook builder. All 94 local tests passed, and the scripts ran end to end on CPU with scripted demonstrations in the real simulator ([validation](../reports/2026-12-23-fast-can-local-validation/README.md)). That run led to three fixes: hand-to-can distance no longer decides between unsuccessful snapshots, earlier passes over the data are counted, and one overflowed batch no longer ends a run.
+
+Nothing has run on a GPU. **Planned next:** run notebook 10 on Kaggle. Square training and score fitting wait for a Can policy that succeeds.
+
 ## 2026-12-21 / logpZO and RND score models (Büşra)
 
 Ported the FAIL-Detect score models from the pinned commit's `UQ_baselines` and `eval_load_baseline.py`: logpZO (flow matching from policy observation features to N(0, I), scored as ||O + v(O, 0)||²) and RND (frozen random U-Net target and trained predictor over observation and normalized action chunk, scored as the sum of per-step L2 distances). Added policy-feature extraction matching upstream `save_data.py`, a seeded build, bundles bound to the policy checkpoint hash, and `FrozenScoreModels`, which implements the engine's `Models` contract for live recovery.
