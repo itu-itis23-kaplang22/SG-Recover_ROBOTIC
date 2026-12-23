@@ -17,7 +17,7 @@ bootstrap = bootstrap[:start]+'requirements = '+repr(requirements)+'\n'+bootstra
 embedded = {'sg_recover/__init__.py': ''}
 for name in ('training_data', 'training_records', 'statistics', 'policy_pilot', 'pilot_reports', 'fast_policy', 'live_rollout'):
     embedded[f'sg_recover/{name}.py'] = (root/f'src/sg_recover/{name}.py').read_text(encoding='utf-8')
-for name in ('evaluate_policy_pilot', 'live_evaluator', 'replay_demonstrations', 'train_can_fast'):
+for name in ('evaluate_policy_pilot', 'live_evaluator', 'replay_demonstrations', 'train_can_fast', 'smoke_report'):
     embedded[name+'.py'] = (root/f'scripts/{name}.py').read_text(encoding='utf-8')
 manifest = json.loads((root/'environments/training-upstream-source.json').read_text(encoding='utf-8'))
 cells = []
@@ -35,10 +35,11 @@ cell('markdown', '''# SG-Recover: Train Can until it works, with live tests alon
 
 Use **Save Version → Save & Run All** once. The notebook:
 
-1. **Checks the simulator** by replaying ten recorded human demonstrations. If none succeeds although each starts correctly, training stops here, because the simulator would be the problem.
-2. **Trains on GPU 0** from the step-3,500 weights with the official batch size (64) and learning rate (1e-4). All images stay in GPU memory.
-3. **Tests on GPU 1 at the same time**: ten live episodes per snapshot. The weights with the most successes are kept, and training stops early at 9/10.
-4. **Confirms** the chosen weights on twenty fresh starts. **Quote this number**, not the selection score, which is optimistic because it picked the winner.
+1. **Checks the simulator** by replaying ten recorded human demonstrations. Training runs only if this check passes. If it fails **or is inconclusive**, training is skipped and a report is still saved.
+2. **Runs a smoke test or trains.** `SMOKE_TEST = True` (the default) takes roughly half an hour: a few minutes of training, a checkpoint save, a reload that continues from it, and a few live tests. Set it to `False` for the long run only after the smoke test passes.
+3. **Trains on GPU 0** from the step-3,500 weights with the official batch size (64) and learning rate (1e-4). All images stay in GPU memory.
+4. **Tests on GPU 1 at the same time**: ten live episodes per snapshot. The weights with the most successes are kept, and training stops early at 9/10.
+5. **Confirms** the chosen weights on twenty fresh starts, and tests the starting weights on the same ones for comparison. **Quote this number**, not the selection score, which is optimistic because it picked the winner.
 
 Training takes at most `train_hours` (8 by default), plus setup, the simulator check and final tests. This fits a 12-hour session but uses a large part of the weekly GPU quota. Training speed on a T4 has not been measured yet; it is printed after every pass over the data.
 
@@ -54,9 +55,9 @@ import shutil
 import subprocess
 import sys
 
+SMOKE_TEST = True  # Set to False for the long run, only after the smoke test has passed.
 CONFIG = dict(train_hours=8.0)  # Other settings: DEFAULT_CONFIG in train_can_fast.py
 REPLAY_DEMONSTRATIONS = 10
-TRAIN_EVEN_IF_SIMULATOR_CHECK_FAILS = False
 # Normally auto-discovered: the attached Can weights with the highest training step.
 PARENT = None
 working = Path('/kaggle/working')
@@ -107,7 +108,6 @@ code_root = run_root/'runtime-code'
 for name, text in EMBEDDED.items():
     path = code_root/name; path.parent.mkdir(parents=True, exist_ok=True); path.write_text(text)
 '''+download+r'''
-(run_root/'config.json').write_text(json.dumps(CONFIG, indent=2)+'\n')
 environment.update(PYTHONPATH=str(code_root)+os.pathsep+str(source_root), MUJOCO_GL='egl')
 def stream(arguments, log):
     """Run a long step, showing and saving its output."""
@@ -124,24 +124,42 @@ cell('markdown', '''## Check the simulator with recorded human demonstrations
 The demonstrations came from an older simulator version. Each replay sets the recorded start, then repeats the recorded robot commands without any policy. Some misses are normal, since small differences add up without feedback.
 
 - `simulator_usable`: at least one valid replay succeeded.
-- `simulator_mismatch`: replays start correctly but none succeeds. Fix the simulator before training.
-- `inconclusive`: the Dataset does not hold the recorded simulator states, or the starts did not match. Training continues, but the simulator question stays open.''')
+- `simulator_mismatch`: replays start correctly but none succeeds.
+- `inconclusive`: the Dataset does not hold the recorded simulator states, the starts did not match, or the check crashed.
+
+Only `simulator_usable` allows the long run. The other two skip training, and the report is still saved. The smoke test always runs its technical checks, but it cannot pass without `simulator_usable`.''')
 cell('code', r'''
 code = stream([python, code_root/'replay_demonstrations.py', '--dataset', dataset, '--output', run_root/'replay',
                '--count', REPLAY_DEMONSTRATIONS], 'replay.log')
-if code: print('The simulator check itself failed; see replay.log. Treat it as inconclusive.')
-verdict = json.loads((run_root/'replay/summary.json').read_text())['verdict'] if not code else 'inconclusive'
-if verdict=='simulator_mismatch' and not TRAIN_EVEN_IF_SIMULATOR_CHECK_FAILS:
-    raise RuntimeError('Human demonstrations fail in this simulator. Fix that before spending GPU hours on training.')
+replay_summary = run_root/'replay/summary.json'
+verdict = json.loads(replay_summary.read_text())['verdict'] if not code and replay_summary.is_file() else 'inconclusive'
+gate = dict(kind='replay_gate', verdict=verdict, replay_return_code=code, smoke_test=SMOKE_TEST,
+            long_training_allowed=verdict=='simulator_usable')
+(run_root/'replay-gate.json').write_text(json.dumps(gate, indent=2)+'\n')
+print(gate)
 ''')
-cell('markdown', '''## Train and test
+cell('markdown', '''## Smoke test, or train and test
 
 Each `epoch` line is one pass over the training data; each `LIVE` line is one snapshot's ten episodes. The learning rate falls smoothly to zero at the end of the time budget, so the last snapshots are usually the best.''')
 cell('code', r'''
-code = stream([python, code_root/'train_can_fast.py', '--dataset', dataset, '--parent', parent, '--source-root', source_root,
-               '--output', run_root/'artifacts', '--config', run_root/'config.json', '--scratch', temporary/'snapshots',
-               '--device', 'cuda:0', '--evaluation-device', 'cuda:1' if gpus > 1 else 'cuda:0'], 'training.log')
-print('Training process return code:', code)
+def train(start, output, config, name):
+    path = run_root/f'{name}-config.json'; path.write_text(json.dumps(config, indent=2)+'\n')
+    code = stream([python, code_root/'train_can_fast.py', '--dataset', dataset, '--parent', start, '--source-root', source_root,
+                   '--output', output, '--config', path, '--scratch', temporary/('snapshots-'+name),
+                   '--device', 'cuda:0', '--evaluation-device', 'cuda:1' if gpus > 1 else 'cuda:0'], name+'.log')
+    print(name, 'return code:', code); return code
+if SMOKE_TEST:
+    short = dict(CONFIG, train_hours=.1, resume_checkpoint_minutes=3, selection_seeds=[10000, 10001], confirmation_seeds=[11000, 11001])
+    if not train(parent, run_root/'first', short, 'first'):
+        train(run_root/'first/can', run_root/'resumed', dict(short, train_hours=.03), 'resumed')
+    memory = command([python, '-c', 'import torch; print(torch.cuda.get_device_properties(0).total_memory/2**30)'], env=environment).strip().splitlines()[-1]
+    print(command([python, code_root/'smoke_report.py', '--root', run_root, '--gpu-gib', memory, '--planned-hours', CONFIG['train_hours']], env=environment))
+    # Smoke weights are throwaway; keeping them could get them picked up as a starting point.
+    for path in [*(run_root/'first').rglob('*.pt'), *(run_root/'resumed').rglob('*.pt')]: path.unlink()
+elif gate['long_training_allowed']:
+    train(parent, run_root/'artifacts', CONFIG, 'training')
+else:
+    print('TRAINING SKIPPED: the simulator check ended as', verdict)
 ''')
 cell('markdown', '''## Save the report
 
@@ -156,9 +174,12 @@ with ZipFile(archive, 'w', ZIP_DEFLATED) as zipped:
             zipped.write(path, Path(run_root.name)/path.relative_to(run_root))
 os.chdir(working)
 print(f'Report: {archive.stat().st_size/1e6:.1f} MB'); display(FileLink(archive.name))
-summary = json.loads((run_root/'artifacts/summary.json').read_text())
-print('Status:', summary['status'], '| stopped because:', summary.get('stop_reason'), '| chosen:', summary.get('selected'))
-print('CONFIRMATION ON FRESH STARTS:', summary.get('confirmation'))
+print('Simulator check:', gate)
+result = run_root/('smoke.json' if SMOKE_TEST else 'artifacts/summary.json')
+summary = json.loads(result.read_text()) if result.is_file() else dict(status='no training output; see the logs')
+if SMOKE_TEST: print('SMOKE TEST PASSED' if summary.get('passed') else 'SMOKE TEST NOT PASSED', summary.get('checks'))
+else: print('Status:', summary['status'], '| stopped because:', summary.get('stop_reason'), '| chosen:', summary.get('selected'))
+if not SMOKE_TEST: print('CONFIRMATION ON FRESH STARTS:', summary.get('confirmation'), '| starting weights on the same starts:', summary.get('baseline'))
 if (run_root/'artifacts/can/progress.png').exists(): display(Image(filename=str(run_root/'artifacts/can/progress.png')))
 for path in sorted((run_root/'artifacts/can/live/confirmation').glob('*.mp4'))[:4]:
     print(path.name); display(Video(str(path), embed=True, width=500))

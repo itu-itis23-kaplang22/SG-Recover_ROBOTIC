@@ -58,19 +58,31 @@ def main():
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     demos = json.loads((args.dataset/'splits/can.json').read_text())['fit'][:args.count]
+    records, failure = [], None
+    try: records = run(args, demos)
+    except Exception as error:  # Always leave a report; an unfinished check is inconclusive.
+        failure = f'{type(error).__name__}: {error}'; print(traceback.format_exc(), flush=True)
+    summary = summarize(records); write_json(args.output/'summary.json', dict(summary, failure=failure))
+    print(f"REPLAY VERDICT: {summary['verdict']}; {summary['successes']}/{summary['valid']} valid replays succeeded", flush=True)
+
+
+def run(args, demos):
     records = []
     with h5py.File(args.dataset/'can/ph/image_abs.hdf5', 'r') as file:
         metadata = json.loads(file['data'].attrs['env_args'])
         for index, demo in enumerate(demos):
             record = replay(file, metadata, demo, 12000+index, args.output); records.append(record)
             print(demo, {k: record.get(k) for k in ('status', 'valid', 'success', 'lifted', 'start_eef_error_m', 'median_eef_error_m', 'error')}, flush=True)
+    return records
+
+
+def summarize(records):
     valid = [r for r in records if r['valid'] and r['status'] == 'completed']
     successes = sum(r['success'] for r in valid)
     verdict = ('inconclusive' if len(valid) < max(1, len(records)//2) else
                'simulator_mismatch' if successes == 0 else 'simulator_usable')
-    write_json(args.output/'summary.json', dict(kind='recorded_demonstration_replay', verdict=verdict, replays=len(records),
-               valid=len(valid), successes=successes, lifted=sum(r['lifted'] for r in valid), open_loop=True, records=records))
-    print(f'REPLAY VERDICT: {verdict}; {successes}/{len(valid)} valid replays succeeded', flush=True)
+    return dict(kind='recorded_demonstration_replay', verdict=verdict, replays=len(records), valid=len(valid),
+                successes=successes, lifted=sum(r['lifted'] for r in valid), open_loop=True, records=records)
 
 
 if __name__ == '__main__':

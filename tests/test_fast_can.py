@@ -220,6 +220,94 @@ class SelectionTests(unittest.TestCase):
         self.assertTrue(all(10000 <= seed < 20000 for seed in used))  # calibration 20000+, evaluation 50000+
 
 
+@unittest.skipUnless(HAS_TORCH, 'the trainer imports torch')
+class SkippedUpdateTests(unittest.TestCase):
+    """fp16 overflow makes GradScaler skip an update; no counter may treat it as learning."""
+    def trainer(self, scaler):
+        sys.path.insert(0, str(ROOT/'scripts'))
+        import train_can_fast
+        self.module = train_can_fast; trainer = object.__new__(train_can_fast.FastTrainer)
+        weight = torch.nn.Parameter(torch.ones(3)); trainer.weight = weight; trainer.bad = False
+        class Policy(torch.nn.Module):
+            def compute_loss(self, batch): return (weight*(float('inf') if trainer.bad else 1.)).sum()
+        class Data:
+            def __len__(self): return 64
+            def batch(self, indices): return None
+        model = torch.nn.Module(); model.weight = weight
+        trainer.policy, trainer.fit, trainer.parameters, trainer.scaler = Policy(), Data(), [weight], scaler
+        trainer.ema = FastEMA(model, copy.deepcopy(model)); trainer.optimizer = torch.optim.AdamW([weight], lr=.1)
+        trainer.config = dict(learning_rate=.1, warmup_steps=1, gradient_clip=1., batch_size=8, train_hours=1., max_epochs=10)
+        trainer.device = torch.device('cpu'); trainer.started = self.module.time.monotonic()
+        trainer.parent_step, trainer.previous_epochs, trainer.stage_step, trainer.batches = 3500, 1.6, 0, 0
+        trainer.skipped = trainer.consecutive_skips = 0
+        return trainer
+
+    def check(self, scaler):
+        trainer = self.trainer(scaler); self.assertIsNotNone(trainer.update([0]))
+        weights, average = trainer.weight.detach().clone(), trainer.ema.averaged_model.weight.clone()
+        trainer.bad = True; self.assertIsNone(trainer.update([0]))
+        self.assertEqual((trainer.step, trainer.stage_step, trainer.batches, trainer.skipped, trainer.ema.optimization_step), (3501, 1, 2, 1, 1))
+        self.assertAlmostEqual(trainer.total_epochs(), 1.6+8/64)
+        self.assertTrue(torch.equal(weights, trainer.weight) and torch.equal(average, trainer.ema.averaged_model.weight))
+        trainer.bad = False; self.assertIsNotNone(trainer.update([0])); self.assertEqual((trainer.step, trainer.consecutive_skips), (3502, 0))
+        trainer.bad = True
+        with self.assertRaises(FloatingPointError):
+            for _ in range(self.module.MAX_CONSECUTIVE_SKIPS): trainer.update([0])
+
+    def test_with_gradient_scaling(self): self.check(torch.amp.GradScaler('cpu', init_scale=1024.))
+    def test_without_gradient_scaling(self): self.check(torch.amp.GradScaler('cpu', enabled=False))
+
+
+class GateTests(unittest.TestCase):
+    def test_smoke_report_requires_every_check(self):
+        sys.path.insert(0, str(ROOT/'scripts'))
+        from smoke_report import assess
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            def put(name, value):
+                path = root/name; path.parent.mkdir(parents=True, exist_ok=True); path.write_text(json.dumps(value))
+            self.assertFalse(any(assess(root, 16, 8)['checks'].values()))  # nothing ran
+            put('replay/summary.json', dict(verdict='simulator_usable', valid=10, successes=6, replays=10))
+            put('first/summary.json', dict(status='completed_stage', applied_updates=50, skipped_updates=1, final_step=3550, fit_windows=17470))
+            put('first/can/checkpoints.json', dict(last=dict(step=3550, sha256='abc', save_seconds=30)))
+            (root/'first/can/training.csv').write_text('peak_gpu_gib,samples_per_second\n9.5,100\n')
+            put('first/can/live/start/seed-1.json', dict(status='completed', wall_seconds=60))
+            good = dict(status='completed_stage', parent_step=3550, resumed_optimizer=True, identity=dict(parent_checkpoint_sha256='abc'))
+            put('resumed/summary.json', good); result = assess(root, 16, 8)
+            self.assertTrue(result['passed'], result); self.assertAlmostEqual(result['passes_over_data_in_planned_run'], 100*3600*8/17470)
+            self.assertFalse(assess(root, 10, 8)['checks']['memory'])
+            put('resumed/summary.json', dict(good, resumed_optimizer=False)); self.assertFalse(assess(root, 16, 8)['checks']['checkpoint_reload'])
+            put('resumed/summary.json', good); put('replay/summary.json', dict(verdict='inconclusive'))
+            self.assertFalse(assess(root, 16, 8)['passed'])
+
+    @unittest.skipUnless(HAS_TORCH, 'the replay script imports torch')
+    def test_replay_verdicts(self):
+        sys.path.insert(0, str(ROOT/'scripts'))
+        from replay_demonstrations import summarize
+        row = lambda valid, success, status='completed': dict(valid=valid, success=success, lifted=success, status=status)
+        verdict = lambda rows: summarize(rows)['verdict']
+        self.assertEqual(verdict([]), 'inconclusive')
+        self.assertEqual(verdict([row(False, False, 'error')]*10), 'inconclusive')
+        self.assertEqual(verdict([row(True, False)]*10), 'simulator_mismatch')
+        self.assertEqual(verdict([row(True, True)]+[row(True, False)]*9), 'simulator_usable')
+
+    def test_only_a_usable_simulator_starts_the_long_run_and_a_report_is_always_saved(self):
+        notebook = json.loads((ROOT/'notebooks/10_train_can_fast.ipynb').read_text(encoding='utf-8'))
+        sources = [''.join(c['source']) for c in notebook['cells'] if c['cell_type'] == 'code']
+        replay, run = (next(s for s in sources if text in s) for text in ("'replay-gate.json'", 'def train('))
+        for verdict, code, expected in (('simulator_usable', 0, ['training']), ('inconclusive', 0, []), ('simulator_mismatch', 0, []), ('simulator_usable', 1, [])):
+            with tempfile.TemporaryDirectory() as folder:
+                root = Path(folder); (root/'replay').mkdir(); (root/'replay/summary.json').write_text(json.dumps(dict(verdict=verdict))); started = []
+                def stream(arguments, log):
+                    if log == 'replay.log': return code
+                    started.append(log.removesuffix('.log')); return 0
+                scope = dict(json=json, stream=stream, run_root=root, code_root=root, source_root=root, dataset=root, parent=root, temporary=root,
+                             python='python', gpus=2, SMOKE_TEST=False, REPLAY_DEMONSTRATIONS=10, CONFIG=dict(train_hours=8.), print=lambda *a, **k: None)
+                exec(replay, scope); exec(run, scope)
+                self.assertEqual(started, expected, (verdict, code)); self.assertTrue((root/'replay-gate.json').is_file())
+        self.assertIn('ZipFile', sources[-1])
+
+
 class NotebookTests(unittest.TestCase):
     def test_notebook_embeds_current_code_and_parses(self):
         notebook = json.loads((ROOT/'notebooks/10_train_can_fast.ipynb').read_text(encoding='utf-8'))

@@ -30,11 +30,12 @@ from sg_recover.training_data import decode_actions
 from sg_recover.training_records import file_sha256, write_csv, write_json
 
 DEFAULT_CONFIG = dict(train_hours=8., max_epochs=400, batch_size=64, learning_rate=1e-4, warmup_steps=500,
-    gradient_clip=1., mixed_precision=True, seed=1103, log_every=25, resume_checkpoint_minutes=60,
+    gradient_clip=1., mixed_precision=True, seed=1103, log_every=25, resume_checkpoint_minutes=15,
     first_snapshot_epoch=5, selection_seeds=list(range(10000, 10010)), confirmation_seeds=list(range(11000, 11020)),
     max_steps=400, sampler_steps=20, stop_success_rate=.9, workers=2, evaluation_timeout_minutes=60,
     validation_windows=1024, offline_windows=256)
 LAST_KIND = 'fast_training_continuation'
+MAX_CONSECUTIVE_SKIPS = 20
 
 
 def verify_parent(dataset, parent, source_root):
@@ -135,14 +136,17 @@ class FastTrainer:
         self.parent_step = self.record['step']
         # Notebooks 04/08 did not record passes over the data; each of their updates used 8 windows.
         self.previous_epochs = self.record.get('total_epochs', self.parent_step*8/len(self.fit))
-        self.nonfinite_logs = 0
+        # batches = attempted; stage_step = updates the optimizer really applied.
+        self.batches, self.skipped, self.consecutive_skips = 0, 0, 0
+        self.previous_skipped, self.resumed_optimizer = 0, bool(last)
         if last:  # Continue this trainer's own optimizer/EMA state under a new schedule.
             state = torch.load(args.parent/'last.pt', map_location='cpu', weights_only=True)
             load_weights(self.policy, state['policy'], self.device); load_weights(self.ema.averaged_model, state['ema'], self.device)
             self.rebind()
             self.optimizer.load_state_dict(state['optimizer']); self.scaler.load_state_dict(state['scaler'])
             self.ema.optimization_step = state['ema_optimization_step']
-            self.parent_step, self.previous_epochs = state['step'], state['total_epochs']; del state
+            self.parent_step, self.previous_epochs = state['step'], state['total_epochs']
+            self.previous_skipped = state['skipped_updates']; del state
         self.generator = torch.Generator().manual_seed(config['seed']+self.parent_step)
         torch.manual_seed(config['seed']+self.parent_step)
         self.identity = dict(task='can', **{k: self.record['identity'][k] for k in
@@ -170,7 +174,7 @@ class FastTrainer:
     def progress(self):
         hours = (time.monotonic()-self.started)/3600
         steps = self.config['max_epochs']*(len(self.fit)//self.config['batch_size'])
-        return max(hours/self.config['train_hours'], self.stage_step/steps)
+        return max(hours/self.config['train_hours'], self.batches/steps)
 
     def update(self, indices):
         rate = stage_rate(self.stage_step, self.config['learning_rate'], self.config['warmup_steps'], self.progress())
@@ -180,30 +184,43 @@ class FastTrainer:
             loss = self.policy.compute_loss(self.fit.batch(indices))
         self.scaler.scale(loss).backward(); self.scaler.unscale_(self.optimizer)
         norm = torch.nn.utils.clip_grad_norm_(self.parameters, self.config['gradient_clip'])
-        # GradScaler skips an update whose fp16 gradients overflowed, then lowers its scale.
-        self.scaler.step(self.optimizer); self.scaler.update(); self.ema.step()
-        self.stage_step += 1
-        return loss.detach(), norm.detach(), rate
+        self.batches += 1
+        if self.apply(norm):
+            self.ema.step(); self.stage_step += 1; self.consecutive_skips = 0
+            return loss.detach(), norm.detach(), rate
+        # Nothing was learned: the step count, warmup and averaged weights must not advance.
+        self.skipped += 1; self.consecutive_skips += 1
+        if self.consecutive_skips >= MAX_CONSECUTIVE_SKIPS:
+            raise FloatingPointError(f'{MAX_CONSECUTIVE_SKIPS} updates in a row had nonfinite gradients')
+        return None
+
+    def apply(self, norm):
+        """Apply the update; False if nonfinite gradients made it a no-op."""
+        if not self.scaler.is_enabled():
+            if not math.isfinite(float(norm)): return False
+            self.optimizer.step(); return True
+        # GradScaler skips an overflowed update silently; a lowered scale is its only signal.
+        before = self.scaler.get_scale()
+        self.scaler.step(self.optimizer); self.scaler.update()
+        return self.scaler.get_scale() >= before
 
     def run_epoch(self):
-        self.policy.train(); size = self.config['batch_size']; losses = []; tick = time.perf_counter()
+        self.policy.train(); size = self.config['batch_size']; losses, attempts = [], 0; tick = time.perf_counter()
         order = torch.randperm(len(self.fit), generator=self.generator)
         for start in range(0, len(order)-size+1, size):
-            loss, norm, rate = self.update(order[start:start+size]); losses.append(loss)
-            if self.stage_step % self.config['log_every'] == 0:
-                mean = float(torch.stack(losses).mean())  # The only regular GPU synchronization.
-                if not math.isfinite(mean):
-                    # GradScaler already skipped the affected update; repeated failure is divergence.
-                    self.nonfinite_logs += 1; losses = []; tick = time.perf_counter()
-                    print('Nonfinite loss at step', self.step, flush=True)
-                    if self.nonfinite_logs >= 3: raise FloatingPointError('Training loss stayed nonfinite')
-                    continue
-                self.nonfinite_logs = 0; seconds = time.perf_counter()-tick
+            applied = self.update(order[start:start+size]); attempts += 1
+            if applied: loss, norm, rate = applied; losses.append(loss)
+            if self.batches % self.config['log_every'] == 0 and losses:
+                mean = float(torch.stack(losses).mean())
+                if not math.isfinite(mean): raise FloatingPointError('Nonfinite loss in an applied update')
+                seconds = time.perf_counter()-tick
                 self.training.append(dict(step=self.step, epochs=self.total_epochs(), loss=mean, gradient_norm=float(norm),
-                    learning_rate=rate, samples_per_second=len(losses)*size/seconds, amp_scale=float(self.scaler.get_scale()),
+                    learning_rate=rate, samples_per_second=attempts*size/seconds,
+                    applied_updates=self.stage_step, skipped_updates=self.skipped, amp_scale=float(self.scaler.get_scale()),
                     peak_gpu_gib=torch.cuda.max_memory_allocated(self.device)/2**30 if self.device.type == 'cuda' else 0.,
                     elapsed_hours=(time.monotonic()-self.started)/3600))
-                losses = []; tick = time.perf_counter()
+                if self.checkpoint_due(): self.save_last()
+                losses, attempts = [], 0; tick = time.perf_counter()
                 if self.progress() >= 1: return False
         self.epoch += 1
         return self.progress() < 1
@@ -238,11 +255,15 @@ class FastTrainer:
         return rows
 
     def save(self, name, state):
-        path = self.output/(name+'.pt'); temporary = path.with_suffix('.pt.partial')
+        tick = time.perf_counter(); path = self.output/(name+'.pt'); temporary = path.with_suffix('.pt.partial')
         torch.save(state, temporary); os.replace(temporary, path)
         self.checkpoints[name] = dict(file=path.name, step=state['step'], total_epochs=state['total_epochs'], bytes=path.stat().st_size,
-                                      sha256=file_sha256(path), identity=self.identity, kind=state['kind'])
+                                      sha256=file_sha256(path), identity=self.identity, kind=state['kind'],
+                                      save_seconds=time.perf_counter()-tick)
         write_json(self.output/'checkpoints.json', self.checkpoints)
+
+    def checkpoint_due(self):
+        return time.monotonic()-self.last_saved > 60*self.config['resume_checkpoint_minutes']
 
     def save_last(self):
         needed = 17*sum(p.numel() for p in self.policy.parameters())+2*1024**3
@@ -250,7 +271,8 @@ class FastTrainer:
             print('Skipping last.pt: not enough free disk space', flush=True); return
         self.save('last', dict(kind=LAST_KIND, identity=self.identity, step=self.step, total_epochs=self.total_epochs(),
             policy=self.policy.state_dict(), ema=self.ema.averaged_model.state_dict(), optimizer=self.optimizer.state_dict(),
-            scaler=self.scaler.state_dict(), ema_optimization_step=self.ema.optimization_step))
+            scaler=self.scaler.state_dict(), ema_optimization_step=self.ema.optimization_step,
+            skipped_updates=self.previous_skipped+self.skipped))
         self.last_saved = time.monotonic()
 
     def accept(self, result):
@@ -297,7 +319,7 @@ def main():
     output = args.output/'can'; output.mkdir(parents=True, exist_ok=False); args.scratch.mkdir(parents=True, exist_ok=True)
     torch.backends.cudnn.benchmark = True
     write_json(output/'config.json', config)
-    summary = dict(kind='fast_can_training', status='preparing', tasks=['can'], confirmation=None)
+    summary = dict(kind='fast_can_training', status='preparing', tasks=['can'], confirmation=None, baseline=None)
     def record(**values):
         summary.update(values); write_json(args.output/'summary.json', summary)
     record(packages={k: version(k) for k in ('torch', 'numpy')})
@@ -305,7 +327,8 @@ def main():
     try:
         trainer = FastTrainer(args, config, output)
         evaluators = Evaluators(args, config, output, args.evaluation_device)
-        record(status='training', parent_step=trainer.parent_step, parent_epochs=trainer.previous_epochs, identity=trainer.identity)
+        record(status='training', parent_step=trainer.parent_step, parent_epochs=trainer.previous_epochs, resumed_optimizer=trainer.resumed_optimizer,
+               fit_windows=len(trainer.fit), identity=trainer.identity)
         trainer.snapshot(evaluators, 'start'); healthy, running, reason = True, True, 'budget'
         while running:
             running = trainer.run_epoch(); trainer.write_records()
@@ -321,8 +344,8 @@ def main():
                 print('LIVE EVALUATION STOPPED; training continues on the time budget', flush=True)
             if healthy and evaluators.pending is None and trainer.epoch >= config['first_snapshot_epoch'] and running:
                 trainer.snapshot(evaluators, f'epoch-{trainer.epoch:04d}')
-            if time.monotonic()-trainer.last_saved > 60*config['resume_checkpoint_minutes']: trainer.save_last()
-        trainer.save_last(); record(status='evaluating', stop_reason=reason, final_step=trainer.step, total_epochs=trainer.total_epochs())
+        trainer.save_last(); record(status='evaluating', stop_reason=reason, final_step=trainer.step, total_epochs=trainer.total_epochs(),
+               applied_updates=trainer.stage_step, skipped_updates=trainer.skipped)
         def finish(work):
             # A failed live test must not discard hours of completed training.
             try: work(); return True
@@ -345,7 +368,12 @@ def main():
             evaluators.request('confirmation', best, config['confirmation_seeds'], dict(step=trainer.checkpoints['best']['step']))
             row, weights = evaluators.wait(config['evaluation_timeout_minutes']); weights.unlink(); record(confirmation=row)
             print(f"CONFIRMATION on fresh seeds: {row['successes']}/{row['episodes']} successes", flush=True)
-        if healthy: finish(confirm)
+        def compare():  # The starting weights on the same fresh seeds: a matched before/after.
+            parent = torch.load(args.parent/'best.pt', map_location='cpu', weights_only=True)
+            evaluators.request('baseline', parent['ema'], config['confirmation_seeds'], dict(step=trainer.record['step']))
+            row, weights = evaluators.wait(config['evaluation_timeout_minutes']); weights.unlink(); record(baseline=row)
+            print(f"BASELINE step {row['step']} on the same seeds: {row['successes']}/{row['episodes']} successes", flush=True)
+        if healthy and finish(confirm): finish(compare)
         record(status='completed_stage')
     except Exception as error:
         record(status='failed', error=f'{type(error).__name__}: {error}', traceback=traceback.format_exc())

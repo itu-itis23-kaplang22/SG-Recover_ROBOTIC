@@ -1,6 +1,6 @@
 # Decision 0005: Train Can at the official batch size and select by live success
 
-Date: December 23, 2026. Status: implemented and tested locally on CPU; not yet run on a GPU.
+Date: December 23, 2026. Status: implemented and tested locally on CPU; T4 smoke test pending.
 
 ## Context
 
@@ -8,7 +8,7 @@ After 3,500 updates of eight windows each, the Can policy has seen its 17,470 fi
 
 ## Decision
 
-1. **Check the simulator first.** Replay ten recorded demonstrations without a policy. Stop if the starts match but none succeeds.
+1. **Check the simulator first.** Replay ten recorded demonstrations without a policy. Only a usable result allows the long run. A mismatch, an inconclusive result or a crashed check skips training and still saves a report.
 2. **Keep the policy, loss, normalizer, split and windows unchanged.** Start from the step-3,500 averaged weights with a new optimizer.
 3. **Use the official batch size (64), learning rate (1e-4), warmup (500) and weight averaging.** Keep all images in GPU memory. Additions to the official recipe: fp16 and gradient clipping at 1.0.
 4. **Decay the learning rate over the time budget** (8 hours by default), so the schedule always finishes within a Kaggle session.
@@ -16,6 +16,12 @@ After 3,500 updates of eight windows each, the Can policy has seen its 17,470 fi
 6. **Report the result on twenty other starts** (seeds 11000-11019). The selection score is biased upward. Calibration (20000+) and evaluation (50000+) seeds stay unused.
 7. **Sample actions with 20 integration steps and without the density estimate.** Neither logpZO nor RND uses that estimate. The run reports the action error at 10, 20 and 100 steps.
 8. **Render only the frames the policy sees**, two of every eight.
+9. **Run a short smoke test on the T4s before the long run.** It covers the replay, memory, speed, a checkpoint save, a reload that continues from it, and live tests. Its weights are deleted.
+10. **Save a resumable checkpoint every 15 minutes**, also in the middle of a pass over the data.
+11. **Count only updates that were really applied.** When fp16 gradients overflow, the update is skipped; the step count, warmup and averaged weights do not advance. Skipped updates are logged, and twenty in a row stop the run.
+12. **Compare with the starting weights** on the same twenty confirmation starts.
+
+Items 9 to 12 and the stricter first item were added after Gonca's review on December 23.
 
 ## Consequences
 

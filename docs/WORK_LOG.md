@@ -2,6 +2,14 @@
 
 Dates use the Europe/Istanbul project calendar. This log records completed work; planned tasks are identified explicitly. Actual commits, raw outputs and evidence inventories supplement these narratives.
 
+## 2026-12-23 / Fast Can training: changes from Gonca's review (Büşra)
+
+An inconclusive or crashed demonstration replay now skips the long run but still saves a report. Before, training continued after a warning. Resumable checkpoints are saved every 15 minutes instead of 60, also during a pass. Updates skipped because of fp16 overflow no longer advance the step count, warmup or averaged weights; before, they were counted as normal updates.
+
+Notebook 10 now starts in smoke-test mode, and the long run also tests the starting weights on the confirmation starts. Five tests were added, including injected overflows and all replay outcomes. All 99 local tests passed, and the smoke sequence (train, save, reload, continue, report) passed on CPU with the reduced policy.
+
+**Planned next:** run the smoke test on Kaggle, then the long run if it passes. Büşra handles Can training; Gonca handles the simulator and interface checks.
+
 ## 2026-12-23 / Fast Can training notebook with live tests (Büşra)
 
 Built notebook 10 after the notebook 08 result (0/3 live before and after). It replays recorded demonstrations to test the simulator, then trains Can from the step-3,500 weights at the official batch size with images held in GPU memory, while the second GPU runs live episodes. Weights are selected by live success and confirmed on separate starts. Reasons and settings are in [decision 0005](decisions/0005-fast-can-training.md).
