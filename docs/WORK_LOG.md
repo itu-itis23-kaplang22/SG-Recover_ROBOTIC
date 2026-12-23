@@ -2,6 +2,12 @@
 
 Dates use the Europe/Istanbul project calendar. This log records completed work; planned tasks are identified explicitly. Actual commits, raw outputs and evidence inventories supplement these narratives.
 
+## 2026-12-23 / First Kaggle smoke test: replay passed, training did not start (Büşra)
+
+On Kaggle, 10 of 10 recorded demonstrations replayed successfully in the modern simulator (median hand position error 0.3–0.5 mm). Training then stopped at startup, so GPU memory, speed, checkpoint reload and live tests were not measured. The setup cell reused the variable `parent`, which overwrote the starting-weights folder. It is now called `starting_weights`, and a new test fails if any notebook cell overwrites a value set by an earlier cell. All 100 local tests pass, and running the cells in order offline gives the right folder in both modes.
+
+**Planned next:** repeat the smoke test on Kaggle.
+
 ## 2026-12-23 / Fast Can training: changes from Gonca's review (Büşra)
 
 An inconclusive or crashed demonstration replay now skips the long run but still saves a report. Before, training continued after a warning. Resumable checkpoints are saved every 15 minutes instead of 60, also during a pass. Updates skipped because of fp16 overflow no longer advance the step count, warmup or averaged weights; before, they were counted as normal updates.

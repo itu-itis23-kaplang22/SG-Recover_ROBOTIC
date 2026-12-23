@@ -93,11 +93,11 @@ if PARENT is None:
             found.append((max(r['step'] for r in records.values()), str(path.parent)))
     if not found: raise RuntimeError('No Can weights found. Attach the full saved output of notebook 08, not its report ZIP.')
     for step, path in sorted(found): print('Found Can weights: step', step, path)
-    parent = Path(max(found)[1])
+    starting_weights = Path(max(found)[1])
 else:
-    parent = Path(PARENT)
+    starting_weights = Path(PARENT)
 if shutil.disk_usage(working).free < 14*1024**3: raise RuntimeError('At least 14 GB of free output space is needed.')
-print('Dataset:', dataset); print('Starting weights:', parent); print('Output:', run_root)
+print('Dataset:', dataset); print('Starting weights:', starting_weights); print('Output:', run_root)
 ''')
 cell('markdown', '''## Set up training and simulator
 
@@ -150,14 +150,14 @@ def train(start, output, config, name):
     print(name, 'return code:', code); return code
 if SMOKE_TEST:
     short = dict(CONFIG, train_hours=.1, resume_checkpoint_minutes=3, selection_seeds=[10000, 10001], confirmation_seeds=[11000, 11001])
-    if not train(parent, run_root/'first', short, 'first'):
+    if not train(starting_weights, run_root/'first', short, 'first'):
         train(run_root/'first/can', run_root/'resumed', dict(short, train_hours=.03), 'resumed')
     memory = command([python, '-c', 'import torch; print(torch.cuda.get_device_properties(0).total_memory/2**30)'], env=environment).strip().splitlines()[-1]
     print(command([python, code_root/'smoke_report.py', '--root', run_root, '--gpu-gib', memory, '--planned-hours', CONFIG['train_hours']], env=environment))
     # Smoke weights are throwaway; keeping them could get them picked up as a starting point.
     for path in [*(run_root/'first').rglob('*.pt'), *(run_root/'resumed').rglob('*.pt')]: path.unlink()
 elif gate['long_training_allowed']:
-    train(parent, run_root/'artifacts', CONFIG, 'training')
+    train(starting_weights, run_root/'artifacts', CONFIG, 'training')
 else:
     print('TRAINING SKIPPED: the simulator check ended as', verdict)
 ''')

@@ -300,8 +300,8 @@ class GateTests(unittest.TestCase):
                 root = Path(folder); (root/'replay').mkdir(); (root/'replay/summary.json').write_text(json.dumps(dict(verdict=verdict))); started = []
                 def stream(arguments, log):
                     if log == 'replay.log': return code
-                    started.append(log.removesuffix('.log')); return 0
-                scope = dict(json=json, stream=stream, run_root=root, code_root=root, source_root=root, dataset=root, parent=root, temporary=root,
+                    started.append(log.removesuffix('.log')); self.assertEqual(arguments[arguments.index('--parent')+1], root/'weights'); return 0
+                scope = dict(json=json, stream=stream, run_root=root, code_root=root, source_root=root, dataset=root, starting_weights=root/'weights', temporary=root,
                              python='python', gpus=2, SMOKE_TEST=False, REPLAY_DEMONSTRATIONS=10, CONFIG=dict(train_hours=8.), print=lambda *a, **k: None)
                 exec(replay, scope); exec(run, scope)
                 self.assertEqual(started, expected, (verdict, code)); self.assertTrue((root/'replay-gate.json').is_file())
@@ -321,6 +321,21 @@ class NotebookTests(unittest.TestCase):
             path = ROOT/('src' if name.startswith('sg_recover/') else 'scripts')/name
             self.assertEqual(path.read_text(encoding='utf-8'), text, 'Rebuild notebook 10: '+name)
         self.assertIn('robosuite==1.5.1', setup)
+
+    def test_no_cell_overwrites_a_value_set_by_an_earlier_cell(self):
+        # The first Kaggle smoke test failed because the setup cell reused the name of the weights folder.
+        def assigned(node):
+            if isinstance(node, (ast.FunctionDef, ast.Lambda, ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)): return set()
+            own = {node.id} if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store) else set()
+            return own.union(*(assigned(child) for child in ast.iter_child_nodes(node)))
+        notebook = json.loads((ROOT/'notebooks/10_train_can_fast.ipynb').read_text(encoding='utf-8'))
+        seen = set()
+        for cell in notebook['cells']:
+            if cell['cell_type'] != 'code': continue
+            names = assigned(ast.parse(''.join(cell['source'])))
+            self.assertLessEqual(names & seen, {'path', 'data'}, 'Only throwaway loop names may be reused')
+            seen |= names
+        self.assertIn('starting_weights', seen)
 
 
 if __name__ == '__main__':
