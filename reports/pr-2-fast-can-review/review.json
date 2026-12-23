@@ -1,0 +1,31 @@
+{
+  "reviewed_commit": "d3e140a205ba37fc6687df2eb9fa16ea390eb526",
+  "scope": "bounded source review of PR 2; server-side merge status not asserted",
+  "local_python": "3.10.11",
+  "local_fast_tests": {
+    "discovered": 17,
+    "passed": 8,
+    "skipped": 9,
+    "failures": 0,
+    "torch_available": false
+  },
+  "gpu_training_executed": false,
+  "real_human_replay_executed": false,
+  "gate_reproduction": {
+    "method": "existing replay cell, temporary summary JSON, stubbed stream returning zero",
+    "inconclusive": "returns normally; training cell still reachable",
+    "simulator_mismatch": "uncaught RuntimeError before later ZIP cell",
+    "simulator_usable": "returns normally"
+  },
+  "hash_convention": "UTF-8 text normalized to LF",
+  "file_sha256": {
+    "scripts/build_fast_can_notebook.py": "66bc8659eb8b16387bfbaaa57877fa04dd2fbb47d71a5297d9cdab2d2e3c4ffc",
+    "scripts/train_can_fast.py": "31cc8cd4d01afc6d3714b779a7d13afe2668882dba029d1217df1e4ac11c0779",
+    "scripts/replay_demonstrations.py": "f96dfd054fffff8583cc028b80479d2eb76cd99b61bd6122d3eb1439fcc0f03b",
+    "scripts/live_evaluator.py": "2b9fd2c3a74442bbef2139db97af4293646691c57bf8ca7c14d5569c5e0b773d",
+    "src/sg_recover/fast_policy.py": "f08eeeca30e542a38399eb96a89f7eb4050849aaca1eaacd5d8cacd8f9034d55",
+    "src/sg_recover/live_rollout.py": "12f8028155ce4b8bb44d24da5d2b002ff1a0166b1685521b7e23b6357bc8485f",
+    "tests/test_fast_can.py": "91c9d38bdd5446674f39f71a547920e3390ee725a95b578d733069628a86e9a5",
+    "notebooks/10_train_can_fast.ipynb": "ecfabeda9f7d143f4f0308151b5e3d6c31755d0b7a2dca2f79c20c3b1813ac13"
+  }
+}

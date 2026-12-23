@@ -102,6 +102,11 @@ An inconclusive or crashed demonstration replay now skips the long run but still
 Notebook 10 now starts in smoke-test mode, and the long run also tests the starting weights on the confirmation starts. Five tests were added, including injected overflows and all replay outcomes. All 99 local tests passed, and the smoke sequence (train, save, reload, continue, report) passed on CPU with the reduced policy.
 
 **Planned next:** run the smoke test on Kaggle, then the long run if it passes. Büşra handles Can training; Gonca handles the simulator and interface checks.
+## Gonca / CPU Can interface diagnostic prepared
+
+Added a standalone notebook 11 for the agreed simulator/interface task. It requires only the prepared Dataset and CPU/Internet, produces stored-reference videos, transfers named robot/gripper/Can qpos and qvel, checks start position/orientation/finger/object fields and records grasp contact, actual finger joints, Can height and tracking. It reuses the current absolute/world factory and contributor live-scene mapping without changing notebook 10. Source, runtime, errors, plots, videos, CSV/JSONL and a final inventory are archived before optional preview. No verdict launches model training.
+
+Local validation covers numerical start checks, quaternion equivalence, named velocity widths, partial-error report export, controller/source parity and report ZIP creation despite missing setup/input. Initial local checks caught and corrected a syntax typo and supplied an IPython display stub for the non-Jupyter archive fixture. Real human replay/rendering remains pending on Kaggle; no policy improvement is claimed.
 
 ## 2026-12-23 / Fast Can training notebook with live tests (Büşra)
 
