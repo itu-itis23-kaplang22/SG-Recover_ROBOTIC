@@ -1,0 +1,64 @@
+{
+  "demo": "demo_152",
+  "status": "completed",
+  "success": true,
+  "recorded_success": true,
+  "start": {
+    "matched": true,
+    "errors": {
+      "eef_position_m": 7.191386085565025e-16,
+      "eef_orientation_deg": 1.2313298636799906e-05,
+      "gripper_joint_m": 0.0,
+      "can_position_m": 0.0,
+      "can_orientation_deg": 0.0
+    },
+    "passed": {
+      "eef_position_m": true,
+      "eef_orientation_deg": true,
+      "gripper_joint_m": true,
+      "can_position_m": true,
+      "can_orientation_deg": true
+    },
+    "tolerances": {
+      "eef_position_m": 0.01,
+      "eef_orientation_deg": 5.0,
+      "gripper_joint_m": 0.002,
+      "can_position_m": 0.01,
+      "can_orientation_deg": 5.0
+    },
+    "scope": "Named robot/gripper/Can start transfer; full legacy scene/controller equivalence is not established"
+  },
+  "restored_joint_names": [
+    "robot0_joint1",
+    "robot0_joint2",
+    "robot0_joint3",
+    "robot0_joint4",
+    "robot0_joint5",
+    "robot0_joint6",
+    "robot0_joint7",
+    "gripper0_right_finger_joint1",
+    "gripper0_right_finger_joint2",
+    "Can_joint0"
+  ],
+  "recorded_velocities_applied": true,
+  "other_recorded_joints_not_restored": [
+    "Bread_joint0",
+    "Cereal_joint0",
+    "Milk_joint0"
+  ],
+  "controller_hidden_state_reconstructed": false,
+  "start_camera_mean_absolute_difference": {
+    "agentview_image": 27.18787792894936,
+    "robot0_eye_in_hand_image": 9.63548752834467
+  },
+  "initial_can_world_position": [
+    0.17052747908311688,
+    -0.13487684515416645,
+    0.8600000000000001
+  ],
+  "grasped": true,
+  "control_steps": 116,
+  "maximum_can_rise_m": 0.2391782032402081,
+  "median_target_tracking_error_m": 0.023586431766506107,
+  "median_recorded_eef_error_m": 0.000315758308426642
+}

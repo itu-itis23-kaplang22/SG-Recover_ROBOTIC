@@ -1,0 +1,4 @@
+demo,status,recorded_success,start_matched,replay_success,control_steps,grasped,maximum_can_rise_m,eef_position_error_m,eef_orientation_error_deg,gripper_joint_error_m,can_joint_position_error_m,median_target_tracking_error_m,median_recorded_eef_error_m,error
+demo_176,completed,True,True,True,133,True,0.24625602055281348,3.7470027081099033e-16,1.2431131930566637e-05,0.0,0.0,0.03547982107806695,0.0005030577683905238,
+demo_152,completed,True,True,True,116,True,0.2391782032402081,7.191386085565025e-16,1.2313298636799906e-05,0.0,0.0,0.023586431766506107,0.000315758308426642,
+demo_35,completed,True,True,True,108,True,0.22393818963519507,7.9118605913809e-16,1.2547858734911242e-05,0.0,0.0,0.03879955813919712,0.0004885659728403461,
