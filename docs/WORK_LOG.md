@@ -2,6 +2,16 @@
 
 Dates use the Europe/Istanbul project calendar. This log records completed work; planned tasks are identified explicitly. Actual commits, raw outputs and evidence inventories supplement these narratives.
 
+## 2026-12-23 / Live tests use the demonstrations' floor, walls and lights (Büşra)
+
+`sg_recover.demo_look` changes the floor and wall textures and the scene lights of the modern Can scene to those in the recorded `model_file`. The three recordings archived with notebook 11 use exactly this look. On their first frames, with the can at its recorded position but the robot at a random start, the mean agentview pixel difference falls from about 25 to under 4 (of 255). The wrist camera needs the exact robot pose for a fair comparison; the replay check in notebook 10 now logs both cameras.
+
+A test in the real simulator confirms that physics states stay identical for the same seed and that the change does not leak into other environments. Live arm starts also cover the three recorded ones. All 104 local tests pass. Notebook 10 uses this look for the replay check and for all live tests, including the starting weights. Its effect on policy success is not measured yet.
+
+Other code can use it without changes: `with demonstration_look(): environment, configuration = make_environment(...)`.
+
+**Planned next:** start the long run. Gonca compares the same model and starts under both looks.
+
 ## 2026-12-23 / Second Kaggle smoke test passed (Büşra)
 
 Version 2 of the private Kaggle notebook SG-10 ran for 22 minutes on two T4s and passed all five checks. Values are from its log:

@@ -15,7 +15,7 @@ requirements = ast.literal_eval(node.value)+['robosuite==1.5.1', 'mujoco==3.3.7'
 start = bootstrap.index('requirements ='); end = bootstrap.index("(run_root/'requirements.txt')", start)
 bootstrap = bootstrap[:start]+'requirements = '+repr(requirements)+'\n'+bootstrap[end:]
 embedded = {'sg_recover/__init__.py': ''}
-for name in ('training_data', 'training_records', 'statistics', 'policy_pilot', 'pilot_reports', 'fast_policy', 'live_rollout'):
+for name in ('training_data', 'training_records', 'statistics', 'policy_pilot', 'pilot_reports', 'fast_policy', 'live_rollout', 'demo_look'):
     embedded[f'sg_recover/{name}.py'] = (root/f'src/sg_recover/{name}.py').read_text(encoding='utf-8')
 for name in ('evaluate_policy_pilot', 'live_evaluator', 'replay_demonstrations', 'train_can_fast', 'smoke_report'):
     embedded[name+'.py'] = (root/f'scripts/{name}.py').read_text(encoding='utf-8')

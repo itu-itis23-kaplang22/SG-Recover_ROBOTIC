@@ -1,6 +1,6 @@
 # Decision 0005: Train Can at the official batch size and select by live success
 
-Date: December 23, 2026. Status: implemented and tested locally on CPU; T4 smoke test pending.
+Date: December 23, 2026. Status: implemented; the T4 smoke test passed. Item 13 was added afterwards and is tested locally only.
 
 ## Context
 
@@ -20,12 +20,13 @@ After 3,500 updates of eight windows each, the Can policy has seen its 17,470 fi
 10. **Save a resumable checkpoint every 15 minutes**, also in the middle of a pass over the data.
 11. **Count only updates that were really applied.** When fp16 gradients overflow, the update is skipped; the step count, warmup and averaged weights do not advance. Skipped updates are logged, and twenty in a row stop the run.
 12. **Compare with the starting weights** on the same twenty confirmation starts.
+13. **Run live tests with the demonstrations' floor, walls and lights** (`demonstration_look`, on by default). robosuite 1.5.1 draws the scene differently, so the policy saw images unlike its training data. Only these visual elements change; physics and starts stay identical. The replay check records whether each demonstration really uses this look.
 
 Items 9 to 12 and the stricter first item were added after Gonca's review on December 23.
 
 ## Consequences
 
 - Decision 7 changes the policy's sampler. Calibration, evaluation and score use must keep the same number of steps as the chosen policy's tests.
-- Live results here are not directly comparable with the 100-step results of notebooks 05-08.
+- Live results here are not directly comparable with the 100-step, default-look results of notebooks 05-08 and 12. The starting weights are therefore tested again under the same conditions (item 12).
 - Score models must be fitted again on whichever weights are chosen.
 - Square waits until Can succeeds at least sometimes.

@@ -32,7 +32,7 @@ from sg_recover.training_records import file_sha256, write_csv, write_json
 DEFAULT_CONFIG = dict(train_hours=8., max_epochs=400, batch_size=64, learning_rate=1e-4, warmup_steps=500,
     gradient_clip=1., mixed_precision=True, seed=1103, log_every=25, resume_checkpoint_minutes=15,
     first_snapshot_epoch=5, selection_seeds=list(range(10000, 10010)), confirmation_seeds=list(range(11000, 11020)),
-    max_steps=400, sampler_steps=20, stop_success_rate=.9, workers=2, evaluation_timeout_minutes=60,
+    max_steps=400, sampler_steps=20, stop_success_rate=.9, workers=2, evaluation_timeout_minutes=60, demonstration_look=True,
     validation_windows=1024, offline_windows=256)
 LAST_KIND = 'fast_training_continuation'
 MAX_CONSECUTIVE_SKIPS = 20
@@ -86,7 +86,7 @@ class Evaluators:
         weights = self.exchange/f'{identifier}.pt'; torch.save(dict(ema=state), weights)
         self.pending = dict(id=identifier, weights=str(weights), seeds=seeds, info=info)
         atomic_json(self.exchange/'request.json', dict(id=identifier, weights=str(weights), seeds=seeds,
-            max_steps=self.config['max_steps'], sampler_steps=self.config['sampler_steps']))
+            max_steps=self.config['max_steps'], sampler_steps=self.config['sampler_steps'], demonstration_look=self.config['demonstration_look']))
 
     def poll(self):
         """Result row when the pending snapshot is complete, else None."""

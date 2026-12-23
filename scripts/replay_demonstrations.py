@@ -18,6 +18,7 @@ import numpy as np
 from PIL import Image
 
 from live_evaluator import seeded_scene
+from sg_recover.demo_look import recording_has_this_look
 from sg_recover.live_rollout import apply_recorded_start, replay_actions
 from sg_recover.training_data import RGB_KEYS
 from sg_recover.training_records import write_json
@@ -31,9 +32,10 @@ def replay(file, metadata, demo, seed, output):
     try:
         if 'states' not in trajectory or 'model_file' not in trajectory.attrs:
             raise KeyError('Recorded simulator states/model are absent from this dataset')
-        xml = trajectory.attrs['model_file']
+        xml = trajectory.attrs['model_file']; xml = xml.decode() if isinstance(xml, bytes) else xml
+        record['recording_has_live_test_look'] = recording_has_this_look(xml)
         scene = seeded_scene(metadata, seed, 400); scene.reset()
-        apply_recorded_start(scene, xml.decode() if isinstance(xml, bytes) else xml, trajectory['states'][0])
+        apply_recorded_start(scene, xml, trajectory['states'][0])
         observation = scene.observe(); recorded = trajectory['obs']
         eef = recorded['robot0_eef_pos'][:]
         start_error = float(np.linalg.norm(np.asarray(observation['robot0_eef_pos'])-eef[0]))
@@ -72,7 +74,7 @@ def run(args, demos):
         metadata = json.loads(file['data'].attrs['env_args'])
         for index, demo in enumerate(demos):
             record = replay(file, metadata, demo, 12000+index, args.output); records.append(record)
-            print(demo, {k: record.get(k) for k in ('status', 'valid', 'success', 'lifted', 'start_eef_error_m', 'median_eef_error_m', 'error')}, flush=True)
+            print(demo, {k: record.get(k) for k in ('status', 'valid', 'success', 'lifted', 'start_eef_error_m', 'median_eef_error_m', 'recording_has_live_test_look', 'agentview_image_mean_absolute_difference', 'robot0_eye_in_hand_image_mean_absolute_difference', 'error')}, flush=True)
     return records
 
 

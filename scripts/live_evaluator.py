@@ -22,6 +22,7 @@ import torch
 
 from evaluate_policy_pilot import frame_panel, make_environment
 from sg_recover.fast_policy import build_policy, load_weights, sample_actions
+from sg_recover.demo_look import demonstration_look
 from sg_recover.live_rollout import CanScene, run_can_episode
 from sg_recover.training_records import write_csv
 
@@ -31,10 +32,10 @@ def atomic_json(path, value):
     temporary.write_text(json.dumps(value, indent=2, allow_nan=False)+'\n'); os.replace(temporary, path)
 
 
-def seeded_scene(metadata, seed, max_steps):
-    """Same construction and seeding order as evaluate_policy_pilot."""
+def seeded_scene(metadata, seed, max_steps, look=True):
+    """Same construction and seeding order as evaluate_policy_pilot; ``look`` draws the demonstrations' scene."""
     random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
-    environment, _ = make_environment(metadata, max_steps)
+    with demonstration_look(look): environment, _ = make_environment(metadata, max_steps)
     environment.rng = np.random.default_rng(seed)
     random.seed(seed); np.random.seed(seed)
     return CanScene(environment)
@@ -45,7 +46,7 @@ def episode(policy, metadata, seed, request, device, folder):
     record = dict(seed=seed, status='error', success=False, grasped=False, lifted=False, minimum_reach_m=None)
     scene = writer = None
     try:
-        scene = seeded_scene(metadata, seed, request['max_steps'])
+        scene = seeded_scene(metadata, seed, request['max_steps'], request['demonstration_look'])
         # Rendered frames only: two per eight control steps (5 fps is about real time).
         writer = imageio.get_writer(str(folder/f'seed-{seed}.mp4'), fps=5, codec='libx264', macro_block_size=1)
         def predict(observations):
