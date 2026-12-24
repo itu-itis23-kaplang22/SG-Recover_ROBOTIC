@@ -76,6 +76,6 @@ look = identity['policy_settings']['demonstration_look']  # build the live scene
 
 ## Remaining work
 
-1. Test RND's ranking for a fixed observation (see the Can results), and import the SG-09 report. Fit Square once it has a final policy.
-2. Collect successful calibration rollouts with the frozen policy, record the logpZO curve per rollout, and fit the band with `calibration.fit_band`. The variable-length alignment in `configs/protocol.json` is still unresolved.
+1. Test RND's ranking for a fixed observation with [notebook 13](../notebooks/13_calibrate_can_alarm.ipynb), and import the SG-09 report.
+2. Collect 200 successful calibration rollouts and fit the band in the same notebook, with the rules in [decision 0006](decisions/0006-can-only-and-alarm-calibration.md).
 3. Connect `FrozenScoreModels` to the live robot-only rewind environment adapter, then measure detector TPR/TNR on unmodified rollouts.

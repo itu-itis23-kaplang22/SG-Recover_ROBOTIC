@@ -58,3 +58,49 @@ def fit_band(shape_curves, calibration_curves, alpha=0.05, scale_floor=1e-6):
     rank = math.ceil((len(cal) + 1) * (1 - alpha))
     quantile = float(np.sort(excess)[rank - 1]) if rank <= len(cal) else math.inf
     return Band(mean, scale, quantile, alpha)
+
+
+def fit_running_band(shape_curves, calibration_curves, *, replans, execute, alpha=0.05,
+                     minimum_active=20, scale_floor=1e-6):
+    """Band for successful rollouts that end at different times; nothing is padded.
+
+    Each curve holds one score per replan until its rollout succeeded. Mean and
+    scale at a replan use the shape rollouts still running there. Once fewer
+    than ``minimum_active`` are left, the last supported values are held.
+    A calibration rollout contributes its largest excess over its OWN replans.
+    A future successful rollout is judged the same way, so split-conformal
+    coverage holds for any mean and scale fixed by the shape rollouts.
+
+    Returns the band per control step (``replans * execute`` values, which the
+    engine indexes by task phase) and the number of replans with enough support.
+    """
+    shape = [np.asarray(c, dtype=float) for c in shape_curves]
+    cal = [np.asarray(c, dtype=float) for c in calibration_curves]
+    if not cal or not 0 < alpha < 1 or not np.isfinite(scale_floor) or scale_floor <= 0:
+        raise ValueError('Expected calibration rollouts, a valid alpha and a positive scale floor')
+    if min(replans, execute) < 1 or minimum_active < 2:
+        raise ValueError('Expected a positive horizon and at least two active rollouts')
+    if any(c.ndim != 1 or not 0 < len(c) <= replans or not np.isfinite(c).all() for c in shape+cal):
+        raise ValueError('Expected finite, non-empty curves no longer than the horizon')
+    if len(shape) < minimum_active:
+        raise ValueError('Fewer shape rollouts than minimum_active')
+    mean, scale, supported = np.empty(replans), np.empty(replans), 0
+    for index in range(replans):
+        active = [c[index] for c in shape if len(c) > index]
+        if len(active) >= minimum_active:
+            supported = index+1
+            mean[index], scale[index] = np.mean(active), max(np.std(active, ddof=1), scale_floor)
+        else:
+            mean[index], scale[index] = mean[index-1], scale[index-1]
+    excess = [float(((c-mean[:len(c)])/scale[:len(c)]).max()) for c in cal]
+    rank = math.ceil((len(cal)+1)*(1-alpha))
+    quantile = sorted(excess)[rank-1] if rank <= len(cal) else math.inf
+    return Band(np.repeat(mean, execute), np.repeat(scale, execute), quantile, alpha), supported
+
+
+def first_alarm(band, curve, execute):
+    """Replan index of the first score above the band, or None."""
+    for index, score in enumerate(curve):
+        if score > band.at(index*execute)[1]:
+            return index
+    return None

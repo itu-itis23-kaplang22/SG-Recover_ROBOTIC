@@ -6,6 +6,8 @@ An alarm alone does not recover a failed manipulation. SG-Recover returns only t
 
 The primary question is whether score-guided selection improves task success over blind retry and compute-matched random selection under identical retry and cumulative-step budgets. Secondary questions examine failed-attempt avoidance and the successes lost or retries saved by early abort.
 
+**Scope since December 24, 2026:** the final experiments use Can only, and Square is future work ([decision 0006](docs/decisions/0006-can-only-and-alarm-calibration.md)). Passages below that mention both tasks describe the original plan.
+
 ## Milestones and acceptance criteria
 
 | Stage | Work | Acceptance criterion | Status |

@@ -2,6 +2,14 @@
 
 Dates use the Europe/Istanbul project calendar. This log records completed work; planned tasks are identified explicitly. Actual commits, raw outputs and evidence inventories supplement these narratives.
 
+## 2026-12-24 / Can-only scope; notebook 13 for the alarm and the action score (Büşra)
+
+Büşra chose Can only for the final experiments; Square becomes future work. Gonca's agreement is pending. The rules for calibrating with successful runs of different lengths, and for judging RND's ranking, were fixed before any run ([decision 0006](decisions/0006-can-only-and-alarm-calibration.md)).
+
+New code: `fit_running_band` and `first_alarm` in `calibration.py`, `scripts/collect_calibration.py`, `scripts/check_action_ranking.py` and [notebook 13](../notebooks/13_calibrate_can_alarm.ipynb). In a simulation with runs of different lengths, false alarms on new successful runs stayed near the 5% target. Both scripts ran end to end on CPU with a small stand-in policy, and the collector used the real simulator with two parallel workers. The stand-in never succeeds, so fitting from real successful runs is covered only by unit tests.
+
+**Planned next:** run notebook 13 on Kaggle.
+
 ## 2026-12-24 / Can scores fitted on Kaggle (Büşra)
 
 Notebook 09 ran on Kaggle (SG-09 version 1, run `20261224T112205897370Z`) and fitted logpZO and RND on the step-10,300 Can policy with 17,470 fit windows. It took 2 h 10 min, against an earlier guess of 1-2 hours.

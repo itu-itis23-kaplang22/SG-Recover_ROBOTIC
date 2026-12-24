@@ -30,6 +30,10 @@ After the initial Can/Square training stages complete, use [05_policy_rollout_pi
 
 Use [09_fit_score_models.ipynb](09_fit_score_models.ipynb) with GPU T4 x2 and Internet enabled. Attach the prepared Dataset and the saved output of notebook 10 (Kaggle SG-10, version 3). The notebook fits Can only and picks the final policy by its SHA-256 (`FROZEN_POLICIES`), so other attached weights are ignored. It verifies identities, encodes fit and validation windows with the frozen policy, fits both scores on fit windows only, and exports losses, score summaries and sanity AUROCs in a small ZIP. Score weights stay in the saved output. The Can run took 2 h 10 min on December 24 (Kaggle SG-09, version 1); see [the results](../docs/SCORE_MODELS.md#can-results-december-24).
 
+## Check the action score and calibrate the alarm
+
+Use [13_calibrate_can_alarm.ipynb](13_calibrate_can_alarm.ipynb) with GPU T4 x2 and Internet enabled. Attach the prepared Dataset, the saved output of SG-10 (version 3) and the saved output of SG-09 (version 1). It tests whether RND prefers good actions for the same observation, runs the unmodified Can policy until 200 runs succeed, and fits the alarm band. The rules are in [decision 0006](../docs/decisions/0006-can-only-and-alarm-calibration.md). It has not run yet. Numbers 11 and 12 are Gonca's notebooks.
+
 ## Start here
 
 Import [00_kaggle_preflight.ipynb](00_kaggle_preflight.ipynb) into a new private Kaggle notebook. Start with GPU disabled and Internet enabled, then run all cells.

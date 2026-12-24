@@ -34,7 +34,7 @@ The engine never restores object poses or a full simulator snapshot. Physical co
 
 `fit_band` takes two disjoint successful-rollout matrices on a common phase grid. The first estimates the mean and scale. Each curve in the second contributes its maximum normalized upper excess. The finite-sample rank is `ceil((n+1)*(1-alpha))`.
 
-When the required rank exceeds the sample count, the band is unbounded rather than providing a false small-sample guarantee. Out-of-grid indexing raises an error. Variable-length alignment is unresolved and must be fixed before real calibration.
+When the required rank exceeds the sample count, the band is unbounded rather than providing a false small-sample guarantee. Out-of-grid indexing raises an error. Successful runs of different lengths are handled by `fit_running_band` without padding; see [decision 0006](decisions/0006-can-only-and-alarm-calibration.md).
 
 The current sample-standard-deviation modulation has not been compared numerically with upstream Tfunc modulation. Synthetic tests do not establish exact reproduction or real-rollout coverage.
 
