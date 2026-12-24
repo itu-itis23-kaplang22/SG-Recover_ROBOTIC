@@ -2,6 +2,27 @@
 
 Dates use the Europe/Istanbul project calendar. This log records completed work; planned tasks are identified explicitly. Actual commits, raw outputs and evidence inventories supplement these narratives.
 
+## 2026-12-24 / Can training succeeded: 17 of 20 fresh starts (Büşra)
+
+Version 3 of the private Kaggle notebook SG-10 ran notebook 10 with `SMOKE_TEST = False` on two T4s (run `20261223T220257070430Z`, script version 387160077). It stopped after 52 minutes because the live tests reached the 9-of-10 target. Values are from its log and saved `summary.json`:
+
+| Same 20 confirmation starts (seeds 11000-11019) | Step 3,500 (start) | Step 10,300 (chosen) |
+| --- | --- | --- |
+| Successes | 5/20 (95% Wilson 11-47%) | **17/20** (64-95%) |
+| Can lifted | 8/20 | 18/20 |
+| Median closest reach | 2.6 cm | 1.4 cm |
+
+- Replay check: 10 of 10 demonstrations succeeded. All ten recordings use the live-test look. Mean pixel difference from the recordings: 3.3-3.5 (agentview) and 2.0-2.8 (wrist) of 255.
+- Training: 7,344 updates at batch size 64, none skipped, to step 10,844 (28.5 passes over the data).
+- Selection tests on ten other starts, in order: 1, 4, 5, 7, 8, 7 and 9 successes. The last one chose the weights. All live episodes finished without errors. Quote 17/20, not 9/10, because the 9/10 was used for choosing.
+- Saved weights: `best.pt`, step 10,300, SHA-256 `2fca531c8ca0046e6151a473113e090d6084a35de506e284c9b469dfe52c9efd`. `last.pt` allows training to continue. Both are in the saved Kaggle output, not in Git.
+
+**The starting weights also do better than before.** The same step-3,500 weights had never succeeded in notebooks 08 and 12 (0/3 each, old look, 100 sampler steps), and now succeed in 5 of 20. The look, the sampler steps and the starts all changed, and three episodes are few, so this does not show which one helped. Gonca's comparison of the two looks can.
+
+These results hold for the demonstrations' look and 20 sampler steps. The two-look effect on the new weights is not measured.
+
+**Planned next:** agree with Gonca to freeze these Can weights; make score fitting use 20 sampler steps (it still uses 100); then fit logpZO and RND and collect successful calibration rollouts. Square can now be trained the same way.
+
 ## 2026-12-23 / Live tests use the demonstrations' floor, walls and lights (Büşra)
 
 `sg_recover.demo_look` changes the floor and wall textures and the scene lights of the modern Can scene to those in the recorded `model_file`. The three recordings archived with notebook 11 use exactly this look. On their first frames, with the can at its recorded position but the robot at a random start, the mean agentview pixel difference falls from about 25 to under 4 (of 255). The wrist camera needs the exact robot pose for a fair comparison; the replay check in notebook 10 now logs both cameras.

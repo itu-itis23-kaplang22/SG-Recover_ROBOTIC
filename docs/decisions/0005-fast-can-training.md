@@ -1,6 +1,6 @@
 # Decision 0005: Train Can at the official batch size and select by live success
 
-Date: December 23, 2026. Status: implemented; the T4 smoke test passed. Item 13 was added afterwards and is tested locally only.
+Date: December 23, 2026. Status: implemented and run on December 24. Can succeeded in 17 of 20 confirmation starts, compared with 5 of 20 for the starting weights (see the [work log](../WORK_LOG.md)).
 
 ## Context
 
