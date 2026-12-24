@@ -1,6 +1,6 @@
 # Decision 0004: Fitting logpZO and RND on the frozen policy
 
-Date: December 21, 2026. Status: implemented and tested locally on CPU; GPU fitting pending.
+Date: December 21, 2026. Status: Can fitted on a T4 on December 24; Square waits for a final policy.
 
 ## Context
 
@@ -19,4 +19,5 @@ FAIL-Detect fits its scores on features exported from the trained policy over it
 - The scores are not an exact reproduction of FAIL-Detect's fp32, all-demonstrations fit. Detector numbers are reported as this project's measurements.
 - Scores must be refitted whenever a task's final policy changes. Since December 24 the Can candidate is notebook 10's step-10,300 policy.
 - Added December 24: the bundle records the policy's live-test settings, and candidates are sampled with them.
+- The Can fit kept the upstream 200 epochs. RND partly memorised the fit windows (validation vs fit AUROC 0.998), so its absolute values on fit windows are not used as a reference. See [the results](../SCORE_MODELS.md#can-results-december-24).
 - Sanity AUROCs check the fitted functions, not failure detection; detection needs labeled live rollouts and calibration.

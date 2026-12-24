@@ -2,6 +2,18 @@
 
 Dates use the Europe/Istanbul project calendar. This log records completed work; planned tasks are identified explicitly. Actual commits, raw outputs and evidence inventories supplement these narratives.
 
+## 2026-12-24 / Can scores fitted on Kaggle (Büşra)
+
+Notebook 09 ran on Kaggle (SG-09 version 1, run `20261224T112205897370Z`) and fitted logpZO and RND on the step-10,300 Can policy with 17,470 fit windows. It took 2 h 10 min, against an earlier guess of 1-2 hours.
+
+**Results:** logpZO validation vs fit AUROC 0.632 and shuffled vs validation 1.000. RND validation vs fit 0.998 and mismatched vs validation 0.961.
+
+**Finding:** RND partly memorised the fit windows (median score 0.17 on fit, 0.48 on validation, 2.82 on mismatched pairs). It still separates wrong observation-action pairs on held-out data. Whether it ranks candidate actions correctly for one observation has not been tested. Details are in [score models](SCORE_MODELS.md#can-results-december-24).
+
+The figures above were read from the saved Kaggle output. The report ZIP has not been downloaded or added to this repository.
+
+**Planned next:** test RND's ranking on held-out windows, then collect calibration rollouts.
+
 ## 2026-12-24 / Notebook 09 prepared for the new Can policy (Büşra)
 
 Notebook 09 now fits Can only and selects the step-10,300 policy by its SHA-256, ignoring other attached weights. Score bundles record the policy's live-test settings (sampler steps, fp16 sampling, scene look), and `FrozenScoreModels.from_bundle` samples candidates with them. Skipped fp16 updates are now counted in `training.csv`.

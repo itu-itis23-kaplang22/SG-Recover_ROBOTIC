@@ -41,6 +41,29 @@ For each task: per-epoch fit and validation losses, score summaries for fit, val
 
 These are sanity checks on the fitted functions. They are **not** failure-detection accuracy, which needs live rollouts labeled success/failure and calibrated alarms.
 
+## Can results (December 24)
+
+Kaggle SG-09 version 1 (run `20261224T112205897370Z`) fitted both scores on the step-10,300 Can policy in 2 h 10 min on one T4: 47 min for logpZO and 80 min for RND.
+
+| Check | AUROC |
+|---|---|
+| logpZO: validation vs fit | 0.632 |
+| logpZO: shuffled features vs validation | 1.000 |
+| RND: validation vs fit | **0.998** |
+| RND: mismatched pairs vs validation | 0.961 |
+
+| Median score | Fit | Validation | Control |
+|---|---|---|---|
+| logpZO | 50.5 | 56.1 | 463.7 (shuffled) |
+| RND | 0.168 | 0.485 | 2.820 (mismatched) |
+
+- **logpZO behaves as intended.** Held-out demonstrations score slightly higher than fit ones, far below the control. Its final losses match (0.0366 fit, 0.0368 validation).
+- **RND memorised part of the fit data.** Its fit loss kept falling (0.0103) while its validation loss levelled off near 0.036 from about epoch 100. The validation loss did not rise again, so these numbers do not show that longer training harmed held-out scores.
+- **Do not take an RND threshold from the fit windows.** Nearly every new observation would exceed it.
+- **RND's ranking is not yet tested.** SG-Recover compares candidates for the *same* observation, and the mismatched-pair check does not measure that. Before recovery runs, test on held-out windows whether RND prefers the demonstrated action over other actions for the same observation, including candidates sampled from the policy.
+
+The weights stay in the SG-09 saved output: `artifacts/can/score-models.pt`, SHA-256 `25aa9df3f3070187b6bf09ce6a448f8f2fe0cad6f20a2f925a65c67e26802b30`.
+
 ## Using the fitted scores
 
 ```python
@@ -53,6 +76,6 @@ look = identity['policy_settings']['demonstration_look']  # build the live scene
 
 ## Remaining work
 
-1. Run notebook 09 on the final Can policy and import the report; repeat for Square once it has a final policy.
+1. Test RND's ranking for a fixed observation (see the Can results), and import the SG-09 report. Fit Square once it has a final policy.
 2. Collect successful calibration rollouts with the frozen policy, record the logpZO curve per rollout, and fit the band with `calibration.fit_band`. The variable-length alignment in `configs/protocol.json` is still unresolved.
 3. Connect `FrozenScoreModels` to the live robot-only rewind environment adapter, then measure detector TPR/TNR on unmodified rollouts.
