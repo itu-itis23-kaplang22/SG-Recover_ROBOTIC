@@ -10,7 +10,7 @@ All 69 local implementation tests previously passed, and the integrated GPU work
 
 Fast Can training (December 24): **Can now succeeds in 17 of 20 fresh live starts**, compared with 5 of 20 for the step-3,500 weights on the same starts. [Notebook 10](notebooks/10_train_can_fast.ipynb) replayed 10 of 10 demonstrations, trained from step 3,500 at the official batch size and stopped after 52 minutes on two T4s, when the live tests reached their target. The chosen weights are step 10,300 (26.5 passes over the data). Live tests use the demonstrations' floor, walls and lights and 20 sampler steps; results with other settings are not comparable. The weights are in the saved Kaggle output. See the [work log](docs/WORK_LOG.md) and [decision 0005](docs/decisions/0005-fast-can-training.md).
 
-Score models (December 21): logpZO and RND are implemented from the pinned FAIL-Detect source, with a `Models` adapter for the recovery engine and [notebook 09](notebooks/09_fit_score_models.ipynb) to fit them on the frozen policies. All 77 local tests pass; GPU fitting has not run. Scores are tied to one policy checkpoint: do not fit a task until its policy is final. The step-10,300 Can policy is the candidate to freeze, once Gonca agrees. Before fitting, score code must use 20 sampler steps like its live tests; it still uses 100. Square has no working policy yet. See [score models](docs/SCORE_MODELS.md).
+Score models (December 21): logpZO and RND are implemented from the pinned FAIL-Detect source, with a `Models` adapter for the recovery engine and [notebook 09](notebooks/09_fit_score_models.ipynb) to fit them on the frozen policies. All 77 local tests pass; GPU fitting has not run. Scores are tied to one policy checkpoint: do not fit a task until its policy is final. The step-10,300 Can policy is the candidate to freeze, once Gonca agrees. Notebook 09 is ready to fit scores on it. The saved scores record the policy's 20 sampler steps and scene look, so later code samples candidates the same way. Square has no working policy yet. See [score models](docs/SCORE_MODELS.md).
 
 ### Historical milestones
 
@@ -58,7 +58,7 @@ Establish baseline manipulation capability and legacy/modern scene compatibility
 
 ## Next concrete step
 
-**December 24:** freeze the step-10,300 Can weights, set score fitting to 20 sampler steps, fit logpZO and RND on Can, and train Square the same way. The paragraph below is from before this result.
+**December 24:** freeze the step-10,300 Can weights, run notebook 09 to fit logpZO and RND on them, then collect successful calibration rollouts. Train Square the same way as Can. The paragraph below is from before this result.
 
 Keep the full saved notebook-08 output containing Can best.pt and last.pt. Review the preserved live before/after trajectories for grasp/contact, target tracking and observation/scene mismatch. Validate compatibility before any matched-state demonstration-action replay. The completed extension report is already archived; neither initial training nor notebook 08 needs to be repeated merely to obtain records. Learned scoring, successful independent calibration and main recovery experiments remain pending.
 

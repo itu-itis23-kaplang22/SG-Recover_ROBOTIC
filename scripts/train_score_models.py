@@ -84,7 +84,7 @@ def fit(name, model, fit_tensors, val_tensors, config, device, log):
     generator = torch.Generator(device='cpu').manual_seed(config['seed'])
     count = len(fit_tensors[0]); started = time.perf_counter()
     for epoch in range(1, config['epochs']+1):
-        model.train(); total = 0.
+        model.train(); total, skipped = 0., 0
         for index in torch.randperm(count, generator=generator).split(config['batch_size']):
             index = index.to(device)
             optimizer.zero_grad(set_to_none=True)
@@ -92,12 +92,14 @@ def fit(name, model, fit_tensors, val_tensors, config, device, log):
                 loss = model.loss(*(t[index] for t in fit_tensors))
             if not torch.isfinite(loss):
                 raise FloatingPointError(f'{name}: non-finite loss at epoch {epoch}')
+            scale = scaler.get_scale()
             scaler.scale(loss).backward(); scaler.step(optimizer); scaler.update()
+            skipped += scaler.get_scale() < scale  # fp16 gradient overflow: this update was not applied
             total += float(loss.detach())*len(index)
         model.eval()
         row = dict(model=name, epoch=epoch, train_loss=total/count,
                    validation_loss=held_out_loss(model.loss, val_tensors, config['seed']+epoch, device),
-                   elapsed_seconds=time.perf_counter()-started)
+                   skipped_updates=skipped, elapsed_seconds=time.perf_counter()-started)
         log(row)
         if epoch == 1 or epoch % 10 == 0 or epoch == config['epochs']:
             print(f"{name} epoch {epoch}/{config['epochs']} train {row['train_loss']:.5f} "
@@ -139,20 +141,21 @@ def main():
         parser.add_argument('--'+name, type=Path, required=True)
     parser.add_argument('--task', choices=('can', 'square'), required=True)
     parser.add_argument('--config', type=Path, help='JSON overriding DEFAULT_CONFIG keys')
+    parser.add_argument('--device', default='cuda:0', help='cpu is only for local checks')
     args = parser.parse_args()
     sys.path.insert(0, str(args.source_root))
-    from evaluate_policy_pilot import load_policy
+    from sg_recover.fast_policy import build_policy
     from sg_recover import scores as score_module
-    from sg_recover.scores import build_scores, save_bundle, auroc, UPSTREAM_COMMIT, DOWN_DIMS
+    from sg_recover.scores import build_scores, policy_settings, save_bundle, auroc, UPSTREAM_COMMIT, DOWN_DIMS
     config = dict(DEFAULT_CONFIG, **(json.loads(args.config.read_text()) if args.config else {}))
     if set(config) != set(DEFAULT_CONFIG):
         raise ValueError('Unknown score configuration keys: '+str(sorted(set(config)-set(DEFAULT_CONFIG))))
     output = args.output/args.task; output.mkdir(parents=True, exist_ok=False)
-    device = torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')
-    if device.type != 'cuda': raise RuntimeError('Enable a GPU accelerator')
+    device = torch.device(args.device)
+    if device.type == 'cuda' and not torch.cuda.is_available(): raise RuntimeError('Enable a GPU accelerator')
     torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
     write_json(output/'config.json', config)
-    write_json(output/'runtime.json', dict(gpu=torch.cuda.get_device_name(0),
+    write_json(output/'runtime.json', dict(device=torch.cuda.get_device_name(device) if device.type == 'cuda' else 'cpu',
         packages={k: version(k) for k in ('torch', 'numpy', 'h5py', 'diffusers', 'robomimic')},
         trainer_sha256=file_sha256(__file__), scores_sha256=file_sha256(score_module.__file__),
         upstream_score_commit=UPSTREAM_COMMIT))
@@ -170,8 +173,12 @@ def main():
         record = verify_policy(args.dataset, args.policy_dir, args.source_root, args.task)
         summary.update(status='extracting_features', policy_checkpoint_sha256=record['sha256'], policy_step=record['step'])
         write_json(output/'summary.json', summary)
-        policy, identity = load_policy(args.source_root, args.task, args.policy_dir/'best.pt')
-        if identity != record['identity']: raise ValueError('Checkpoint tensor identity mismatch')
+        state = torch.load(args.policy_dir/'best.pt', map_location='cpu', weights_only=True)
+        if state.get('kind') != 'ema_policy_weights' or state['identity'] != record['identity']:
+            raise ValueError('Checkpoint tensor identity mismatch')
+        settings = summary['policy_settings'] = policy_settings(state.get('config', {}))
+        policy = build_policy(args.source_root, args.task, state['ema'], device); del state
+        policy.eval().requires_grad_(False)
         tick = time.perf_counter()
         data = {partition: extract(policy, args.dataset, args.task, partition, config, device)
                 for partition in ('fit', 'validation')}
@@ -196,7 +203,7 @@ def main():
         summary['logpzo_seconds'] = fit('logpzo', logpzo, (fit_f,), (val_f,), config, device, log)
         summary['rnd_seconds'] = fit('rnd', rnd, (fit_a, fit_f), (val_a, val_f), config, device, log)
         bundle_identity = dict(task=args.task, policy_checkpoint_sha256=record['sha256'], policy_step=record['step'],
-                               policy_identity=record['identity'], features_sha256=summary['features_sha256'],
+                               policy_identity=record['identity'], policy_settings=settings, features_sha256=summary['features_sha256'],
                                fit_trajectories=data['fit']['trajectories'], upstream_score_commit=UPSTREAM_COMMIT,
                                config_sha256=hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest())
         save_bundle(output/'score-models.pt', logpzo, rnd, bundle_identity,

@@ -26,7 +26,8 @@ Inputs match upstream `save_data.py`:
 
 - **Data.** Only the 160 fit trajectories per task (Can 17,470 windows, Square 22,974). Validation windows (4,337 / 5,780) are never used for updates; they give held-out losses and scores.
 - **Settings.** Upstream values: Adam, learning rate 1e-4, batch 128, 200 epochs. The seed 1103 is also used to initialize the RND target. fp16 autocast is the one change; see [decision 0004](decisions/0004-score-model-fitting.md).
-- **Policy identity.** The saved bundle `score-models.pt` records the frozen policy checkpoint's SHA-256. `load_bundle` refuses any other policy, because the scores depend on that policy's encoder. **Fit scores only after the final policy for a task is chosen.** If Can's SG-08 continuation replaces the initial policy, its scores must be fitted on the new `best.pt`.
+- **Policy identity.** The saved bundle `score-models.pt` records the frozen policy checkpoint's SHA-256. `load_bundle` refuses any other policy, because the scores depend on that policy's encoder. **Fit scores only after the final policy for a task is chosen.** For Can this is the step-10,300 policy from notebook 10 (17 of 20 fresh live starts); notebook 09 selects it by SHA-256.
+- **Policy settings.** The bundle also records how the policy was tested live: sampler steps, fp16 sampling and scene look. Fitting itself never samples actions, so these do not change the fitted scores. They matter when candidates are sampled, during calibration and recovery.
 
 ## Diagnostics produced
 
@@ -43,15 +44,15 @@ These are sanity checks on the fitted functions. They are **not** failure-detect
 ## Using the fitted scores
 
 ```python
-from sg_recover.scores import load_bundle, FrozenScoreModels
-logpzo, rnd, identity = load_bundle(path, policy_checkpoint_sha256, device='cuda:0')
-models = FrozenScoreModels(policy, logpzo, rnd, sample_autocast=True)  # engine.Models
+from sg_recover.scores import FrozenScoreModels
+models, identity = FrozenScoreModels.from_bundle(path, policy, policy_checkpoint_sha256)  # engine.Models
+look = identity['policy_settings']['demonstration_look']  # build the live scene with demonstration_look(look)
 ```
 
-`observation` is the policy input dict (1 × 2 × … tensors on the policy device) from the live environment adapter. `sample` seeds torch from the episode's NumPy RNG and resets the policy's cached `global_eps`, so a batch of K candidates works after single-sample calls. `detect` and `score` reuse one fp32 encoding of the same observation object.
+`observation` is the policy input dict (1 × 2 × … tensors on the policy device) from the live environment adapter. `sample` seeds torch from the episode's NumPy RNG and uses the same sampler and number of steps as the policy's live tests (`fast_policy.sample_actions`). The number of steps has no default. `detect` and `score` reuse one fp32 encoding of the same observation object.
 
 ## Remaining work
 
-1. Run notebook 09 on the final Can and Square policies and import the report.
+1. Run notebook 09 on the final Can policy and import the report; repeat for Square once it has a final policy.
 2. Collect successful calibration rollouts with the frozen policy, record the logpZO curve per rollout, and fit the band with `calibration.fit_band`. The variable-length alignment in `configs/protocol.json` is still unresolved.
 3. Connect `FrozenScoreModels` to the live robot-only rewind environment adapter, then measure detector TPR/TNR on unmodified rollouts.

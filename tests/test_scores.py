@@ -4,12 +4,14 @@ Needs torch + einops and the pinned upstream source archived with the
 initial training report (or SG_RECOVER_UPSTREAM_SOURCE). Skipped otherwise,
 so the dependency-light core CI is unaffected.
 """
+import ast
 import importlib.util
 import json
 import os
 from pathlib import Path
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 
 import numpy as np
@@ -23,6 +25,7 @@ if AVAILABLE:
     sys.path.insert(0, str(UPSTREAM))
     import torch
     from sg_recover import scores
+    from sg_recover.fast_policy import sample_actions
     SMALL = (16, 32, 64)  # upstream architecture, reduced widths for CPU tests
 
 
@@ -46,6 +49,7 @@ class FakeNormalizer:
     class Field:
         def __init__(self, scale): self.scale = scale
         def normalize(self, x): return x*self.scale
+        def unnormalize(self, x): return x/self.scale
     def __init__(self): self.fields = {'action': self.Field(.5), 'image': self.Field(2.), 'pos': self.Field(3.)}
     def __getitem__(self, key): return self.fields[key]
     def normalize(self, obs): return {k: self.fields[k].normalize(v) for k, v in obs.items()}
@@ -56,17 +60,16 @@ class FakePolicy:
     device = torch.device('cpu') if AVAILABLE else None
 
     def __init__(self):
-        self.normalizer = FakeNormalizer(); self.encoded = 0; self.global_eps = 'stale'
-        self.eps_was_reset = []
+        self.normalizer = FakeNormalizer(); self.encoded = self.model_calls = 0
+        self.noise_scheduler = SimpleNamespace(config=SimpleNamespace(num_train_timesteps=100))
 
     def obs_encoder(self, flat):
         self.encoded += 1
         return torch.cat([flat['image'].flatten(1).mean(1, keepdim=True).repeat(1, 4), flat['pos']], 1)
 
-    def predict_action(self, obs):
-        self.eps_was_reset.append(self.global_eps is None)
-        batch = len(obs['pos'])
-        return {'action_pred': torch.randn(batch, self.horizon, self.action_dim)}
+    def model(self, trajectory, time, global_cond):
+        self.model_calls += 1
+        return .1*trajectory
 
 
 def observation(seed=0):
@@ -145,13 +148,21 @@ class ScoreModelTests(unittest.TestCase):
         features = scores.encode_observations(policy, observation())
         logpzo, rnd = (m.eval() for m in scores.build_scores(features.shape[1], 10, SMALL, seed=0))
         policy.encoded = 0
-        models = scores.FrozenScoreModels(policy, logpzo, rnd)
+        with self.assertRaises(TypeError): scores.FrozenScoreModels(policy, logpzo, rnd)  # never guess the sampler
+        with self.assertRaises(ValueError): scores.FrozenScoreModels(policy, logpzo, rnd, sampler_steps=0)
+        models = scores.FrozenScoreModels(policy, logpzo, rnd, sampler_steps=20)
         obs = observation()
         chunks = models.sample(obs, 8, np.random.default_rng(5))
+        self.assertEqual(policy.model_calls, 20)
+        # Same candidates as the live tests' sampler, in normalized coordinates.
+        torch.manual_seed(int(np.random.default_rng(5).integers(2**62)))
+        expected = sample_actions(policy, {k: v.expand(8, *v.shape[1:]) for k, v in obs.items()}, 20)
+        np.testing.assert_allclose(chunks, policy.normalizer['action'].normalize(expected).numpy(), rtol=1e-6)
+        policy.encoded = 0
         self.assertEqual(chunks.shape, (8, 16, 10)); self.assertEqual(chunks.dtype, np.float32)
         np.testing.assert_array_equal(chunks, models.sample(obs, 8, np.random.default_rng(5)))
         self.assertFalse(np.array_equal(chunks, models.sample(obs, 8, np.random.default_rng(6))))
-        self.assertTrue(all(policy.eps_was_reset))
+        policy.encoded = 0  # sampling encodes separately, as in the live tests
         self.assertIsInstance(models.detect(obs), float)
         values = models.score(obs, chunks)
         self.assertEqual(values.shape, (8,)); self.assertTrue(np.isfinite(values).all())
@@ -161,6 +172,23 @@ class ScoreModelTests(unittest.TestCase):
         with self.assertRaises(ValueError): models.sample(obs, 0, np.random.default_rng())
         # Candidate scores are independent of batch composition.
         np.testing.assert_allclose(models.score(obs, chunks[:3]), values[:3], rtol=1e-5, atol=1e-6)
+
+    def test_policy_settings_travel_with_the_bundle(self):
+        fast = scores.policy_settings(dict(sampler_steps=20, demonstration_look=True, batch_size=64))
+        self.assertEqual(fast, dict(sampler_steps=20, sample_autocast=True, demonstration_look=True))
+        self.assertEqual(scores.policy_settings(dict(batch_size=8)),
+                         dict(sampler_steps=100, sample_autocast=False, demonstration_look=False))
+        policy = FakePolicy(); features = scores.encode_observations(policy, observation())
+        logpzo, rnd = scores.build_scores(features.shape[1], 10, SMALL, seed=0)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/'score-models.pt'
+            scores.save_bundle(path, logpzo, rnd, dict(policy_checkpoint_sha256='abc', policy_settings=fast),
+                               dict(feature_dim=features.shape[1], action_dim=10, down_dims=list(SMALL)))
+            models, identity = scores.FrozenScoreModels.from_bundle(path, policy, 'abc')
+            self.assertEqual((models.sampler_steps, models.sample_autocast), (20, True))
+            self.assertTrue(identity['policy_settings']['demonstration_look'])
+            with self.assertRaisesRegex(ValueError, 'different policy'):
+                scores.FrozenScoreModels.from_bundle(path, policy, 'other')
 
     def test_auroc(self):
         self.assertEqual(scores.auroc([0, 1], [2, 3]), 1.0)
@@ -188,6 +216,44 @@ class ScoreModelTests(unittest.TestCase):
             with self.assertRaises(ValueError): verify_policy(*args, 'square')
             (root/'policy/best.pt').write_bytes(b'other weights')
             with self.assertRaisesRegex(ValueError, 'identity mismatch'): verify_policy(*args, 'can')
+
+
+class ScoreNotebookTests(unittest.TestCase):
+    def setUp(self):
+        notebook = json.loads((ROOT/'notebooks/09_fit_score_models.ipynb').read_text(encoding='utf-8'))
+        self.sources = [''.join(c['source']) for c in notebook['cells'] if c['cell_type'] == 'code']
+
+    def test_notebook_embeds_current_code_and_parses(self):
+        for source in self.sources: ast.parse(source)
+        setup = next(s for s in self.sources if s.startswith('EXPECTED_SOURCE ='))
+        embedded = next(ast.literal_eval(n.value) for n in ast.parse(setup).body
+                        if isinstance(n, ast.Assign) and n.targets[0].id == 'EMBEDDED')
+        self.assertIn('sg_recover/fast_policy.py', embedded)
+        for name, text in embedded.items():
+            if name.endswith('__init__.py'): continue
+            path = ROOT/('src' if name.startswith('sg_recover/') else 'scripts')/name
+            self.assertEqual(path.read_text(encoding='utf-8'), text, 'Rebuild notebook 09: '+name)
+
+    def test_only_the_frozen_policy_is_selected(self):
+        source = self.sources[0]
+        frozen = next(ast.literal_eval(n.value.keywords[0].value) for n in ast.parse(source).body
+                      if isinstance(n, ast.Assign) and n.targets[0].id == 'FROZEN_POLICIES')
+        for attached, expected in (({'sg-08': 'a'*64, 'sg-10': frozen}, 'sg-10'), ({'sg-08': 'a'*64}, None)):
+            with tempfile.TemporaryDirectory() as folder:
+                root = Path(folder); (root/'working').mkdir(); (root/'input/data').mkdir(parents=True)
+                (root/'input/data/manifest.json').write_text(json.dumps(
+                    dict(kind='selective_official_demonstration_preparation', status='prepared')))
+                for name, digest in attached.items():
+                    task = root/'input'/name/'artifacts/can'; task.mkdir(parents=True); (task/'best.pt').touch()
+                    (task/'checkpoints.json').write_text(json.dumps(dict(best=dict(sha256=digest))))
+                lines = [line for line in source.replace('/kaggle', root.as_posix()).splitlines()
+                         if not line.startswith('print(command(')]
+                scope = dict(print=lambda *a, **k: None)
+                if expected is None:
+                    with self.assertRaisesRegex(RuntimeError, 'not attached'): exec('\n'.join(lines), scope)
+                else:
+                    exec('\n'.join(lines), scope)
+                    self.assertEqual(scope['policy_dirs'], {'can': root/'input'/expected/'artifacts/can'})
 
 
 if __name__ == '__main__':

@@ -2,6 +2,16 @@
 
 Dates use the Europe/Istanbul project calendar. This log records completed work; planned tasks are identified explicitly. Actual commits, raw outputs and evidence inventories supplement these narratives.
 
+## 2026-12-24 / Notebook 09 prepared for the new Can policy (Büşra)
+
+Notebook 09 now fits Can only and selects the step-10,300 policy by its SHA-256, ignoring other attached weights. Score bundles record the policy's live-test settings (sampler steps, fp16 sampling, scene look), and `FrozenScoreModels.from_bundle` samples candidates with them. Skipped fp16 updates are now counted in `training.csv`.
+
+**Correction:** the entry below says score fitting uses 100 sampler steps. Fitting only runs the policy's image encoder and never samples actions, so fitted scores would not have been affected. The 100-step sampler was in the adapter that proposes candidates during recovery; that is what changed.
+
+The fitting script ran end to end on CPU with a small stand-in policy and reduced score networks: it fitted, saved, reloaded, sampled with the recorded steps and reproduced the stored features. All 107 local tests pass. Nothing has run on a GPU yet.
+
+**Planned next:** run notebook 09 on Kaggle, then collect calibration rollouts.
+
 ## 2026-12-24 / Can training succeeded: 17 of 20 fresh starts (Büşra)
 
 Version 3 of the private Kaggle notebook SG-10 ran notebook 10 with `SMOKE_TEST = False` on two T4s (run `20261223T220257070430Z`, script version 387160077). It stopped after 52 minutes because the live tests reached the 9-of-10 target. Values are from its log and saved `summary.json`:

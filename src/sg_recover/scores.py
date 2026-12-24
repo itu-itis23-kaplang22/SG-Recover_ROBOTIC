@@ -24,6 +24,8 @@ import torch
 from torch import nn
 import torch.nn.functional as F
 
+from sg_recover.fast_policy import sample_actions
+
 UPSTREAM_COMMIT = 'b758e55f7c0c988188f2e4876ffc03ae8a3c30ed'
 ROW_WIDTH = 10          # upstream in_dim for can/square
 TIME_SCALE = 100        # upstream CFM U-Net takes integer time steps
@@ -138,6 +140,18 @@ def load_bundle(path, policy_checkpoint_sha256, device='cpu'):
     return logpzo, rnd, state['identity']
 
 
+def policy_settings(config):
+    """The settings a policy was tested live with, from its checkpoint's training config.
+
+    Policies trained before notebook 10 have no such entry; their rollouts used
+    the upstream 100-step fp32 sampler and robosuite's own scene look.
+    """
+    if 'sampler_steps' not in config:
+        return dict(sampler_steps=100, sample_autocast=False, demonstration_look=False)
+    return dict(sampler_steps=int(config['sampler_steps']), sample_autocast=True,
+                demonstration_look=bool(config.get('demonstration_look', False)))
+
+
 class FrozenScoreModels:
     """``engine.Models`` over a frozen policy and its fitted scores.
 
@@ -146,12 +160,25 @@ class FrozenScoreModels:
     recomputed in fp32 so detection matches the fp32 features used for fitting,
     even when sampling runs under autocast. Results for the latest observation
     object are cached, because the engine queries detect/sample/score in turn.
+
+    ``sampler_steps`` has no default: candidates must come from the sampler the
+    policy was tested with. ``from_bundle`` takes it from the saved scores.
     """
 
-    def __init__(self, policy, logpzo, rnd, *, sample_autocast=False):
+    def __init__(self, policy, logpzo, rnd, *, sampler_steps, sample_autocast=False):
+        if not isinstance(sampler_steps, int) or sampler_steps < 1:
+            raise ValueError('sampler_steps must be a positive integer')
         self.policy, self.logpzo, self.rnd = policy, logpzo, rnd
-        self.sample_autocast = sample_autocast
+        self.sampler_steps, self.sample_autocast = sampler_steps, sample_autocast
         self._observation = self._features = None
+
+    @classmethod
+    def from_bundle(cls, path, policy, policy_checkpoint_sha256):
+        """Scores and sampler exactly as recorded; also returns the bundle identity."""
+        logpzo, rnd, identity = load_bundle(path, policy_checkpoint_sha256, policy.device)
+        settings = identity['policy_settings']
+        return cls(policy, logpzo, rnd, sampler_steps=settings['sampler_steps'],
+                   sample_autocast=settings['sample_autocast']), identity
 
     def features(self, observation):
         if observation is not self._observation:
@@ -168,11 +195,9 @@ class FrozenScoreModels:
         torch.manual_seed(seed)
         if torch.cuda.is_available(): torch.cuda.manual_seed_all(seed)
         batch = {key: value.expand(count, *value.shape[1:]).contiguous() for key, value in observation.items()}
-        # Upstream caches a batch-shaped noise tensor; a new K would otherwise mismatch.
-        self.policy.global_eps = None
         device_type = 'cuda' if self.policy.device.type == 'cuda' else 'cpu'
         with torch.autocast(device_type, dtype=torch.float16, enabled=self.sample_autocast and device_type == 'cuda'):
-            action = self.policy.predict_action(batch)['action_pred'].float()
+            action = sample_actions(self.policy, batch, self.sampler_steps).float()
         chunks = self.policy.normalizer['action'].normalize(action).float().cpu().numpy()
         if not np.isfinite(chunks).all():
             raise FloatingPointError('Policy produced non-finite actions')

@@ -28,7 +28,7 @@ After the initial Can/Square training stages complete, use [05_policy_rollout_pi
 
 ## Fit the logpZO and RND scores
 
-Use [09_fit_score_models.ipynb](09_fit_score_models.ipynb) with GPU T4 x2 and Internet enabled. Attach the prepared Dataset and the saved output(s) holding each task's final policy (`best.pt` and `checkpoints.json`); if two outputs hold a Can policy, set `POLICY_DIRS['can']`. It verifies identities, encodes fit and validation windows with the frozen policy, fits both scores on fit windows only, and exports losses, score summaries and sanity AUROCs in a small ZIP. Score weights stay in the saved output. Not yet run on a GPU; see [score models](../docs/SCORE_MODELS.md).
+Use [09_fit_score_models.ipynb](09_fit_score_models.ipynb) with GPU T4 x2 and Internet enabled. Attach the prepared Dataset and the saved output of notebook 10 (Kaggle SG-10, version 3). The notebook fits Can only and picks the final policy by its SHA-256 (`FROZEN_POLICIES`), so other attached weights are ignored. It verifies identities, encodes fit and validation windows with the frozen policy, fits both scores on fit windows only, and exports losses, score summaries and sanity AUROCs in a small ZIP. Score weights stay in the saved output. Not yet run on a GPU; see [score models](../docs/SCORE_MODELS.md).
 
 ## Start here
 

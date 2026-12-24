@@ -9,9 +9,9 @@ bootstrap = training_setup[training_setup.index('\ntemporary =')+1:training_setu
 bootstrap = bootstrap.replace('sg-recover-runtime-', 'sg-recover-score-runtime-')
 bootstrap = bootstrap.replace("'pip', 'freeze'", "'pip', 'freeze', '--local'")
 embedded = {'sg_recover/__init__.py': ''}
-for name in ('training_data', 'training_records', 'statistics', 'policy_pilot', 'pilot_reports', 'scores'):
+for name in ('training_data', 'training_records', 'fast_policy', 'scores'):
     embedded[f'sg_recover/{name}.py'] = (root/f'src/sg_recover/{name}.py').read_text(encoding='utf-8')
-for name in ('evaluate_policy_pilot', 'train_score_models'):
+for name in ('train_score_models',):
     embedded[name+'.py'] = (root/f'scripts/{name}.py').read_text(encoding='utf-8')
 manifest = json.loads((root/'environments/training-upstream-source.json').read_text(encoding='utf-8'))
 cells = []
@@ -25,14 +25,15 @@ def cell(kind, text):
 
 cell('markdown', '''# SG-Recover: Fit logpZO and RND scores on the frozen policies
 
-**Private notebook · GPU T4 x2 · Internet enabled.** Attach (1) the prepared demonstration Dataset and (2) the saved notebook output(s) holding the **final** frozen policy for each task: a task folder with `best.pt` and `checkpoints.json`. **Do not run a task until its policy is final.** As of December 22 neither is: both initial SG-04 policies failed every recorded closed-loop episode, and further training would invalidate their scores. Can's SG-08 continuation output is the candidate replacement for its initial policy. Set `TASKS` below to the tasks that are ready. Score models are valid only for the exact policy checkpoint they were fitted on: the saved bundle records its SHA-256 and refuses any other.
+**Private notebook · GPU T4 x2 · Internet enabled.** Attach (1) the prepared demonstration Dataset and (2) the saved notebook output(s) holding the **final** frozen policy for each task. For Can this is the saved output of notebook 10 (Kaggle SG-10, version 3): step 10,300, 17 of 20 fresh live starts. Square has no working policy yet, so `TASKS` contains only Can. `FROZEN_POLICIES` names each final policy by its SHA-256, and other attached weights are ignored. Score models are valid only for the exact policy checkpoint they were fitted on: the saved bundle records its SHA-256 and refuses any other.
 
 Use **Save Version → Save & Run All** once. For each task this:
 
 1. verifies the policy checkpoint, Dataset file, split and pinned source hashes;
 2. encodes every fit and validation demonstration window with the frozen policy encoder (fp32, eval mode);
-3. trains logpZO (observation score) and RND (observation-action score) on **fit windows only**, with the upstream FAIL-Detect architecture and settings (Adam 1e-4, batch 128, 200 epochs; fp16 autocast for speed);
-4. records fit/validation losses per epoch, held-out score distributions and two structure-breaking sanity controls.
+3. records the settings the policy was tested with (20 sampler steps, demonstrations' look), so later code samples candidate actions the same way;
+4. trains logpZO (observation score) and RND (observation-action score) on **fit windows only**, with the upstream FAIL-Detect architecture and settings (Adam 1e-4, batch 128, 200 epochs; fp16 autocast for speed);
+5. records fit/validation losses per epoch, held-out score distributions and two structure-breaking sanity controls.
 
 With two GPUs the tasks run at the same time, one per GPU. Expected time is roughly 1–2 hours per task, but this has not been measured on a GPU. No simulator, calibration or recovery runs here, and no failure-detection accuracy is measured.''')
 cell('code', r'''
@@ -49,10 +50,9 @@ import threading
 
 CONFIG = dict(epochs=200, batch_size=128, learning_rate=1e-4, seed=1103,
               mixed_precision=True, feature_batch_size=64, workers=2)
-TASKS = ['can', 'square']  # Keep only tasks whose policy is final.
-# Normally auto-discovered. If several attached outputs hold a task's best.pt
-# (e.g. SG-04 and the SG-08 Can continuation), set the task folder explicitly:
-POLICY_DIRS = dict(can=None, square=None)
+TASKS = ['can']  # Add 'square' once its policy is final.
+# SHA-256 of each task's final best.pt. The matching folder is found among the attached outputs.
+FROZEN_POLICIES = dict(can='2fca531c8ca0046e6151a473113e090d6084a35de506e284c9b469dfe52c9efd')
 working = Path('/kaggle/working')
 if not working.is_dir(): raise RuntimeError('Run this notebook on Kaggle.')
 run_root = working/'sg-recover-score-models'/datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
@@ -76,12 +76,15 @@ if len(datasets)!=1: raise RuntimeError(f'Attach exactly one prepared Dataset; f
 dataset = datasets[0]
 policy_dirs = {}
 for task in TASKS:
-    if POLICY_DIRS.get(task):
-        policy_dirs[task] = Path(POLICY_DIRS[task]); continue
-    found = sorted({p.parent for p in Path('/kaggle/input').rglob(f'{task}/best.pt') if (p.parent/'checkpoints.json').is_file()})
-    if len(found)!=1:
-        raise RuntimeError(f'{task}: found {len(found)} policy folders {list(map(str, found))}. Attach the final policy output or set POLICY_DIRS[{task!r}].')
-    policy_dirs[task] = found[0]
+    if task not in FROZEN_POLICIES: raise RuntimeError(f'{task}: add its final best.pt SHA-256 to FROZEN_POLICIES.')
+    found = {}
+    for weights in sorted(Path('/kaggle/input').rglob(f'{task}/best.pt')):
+        if (weights.parent/'checkpoints.json').is_file():
+            found[weights.parent] = json.loads((weights.parent/'checkpoints.json').read_text())['best']['sha256']
+    matching = [folder for folder, digest in found.items() if digest == FROZEN_POLICIES[task]]
+    if not matching:
+        raise RuntimeError(f'{task}: the final policy {FROZEN_POLICIES[task][:12]} is not attached. Found: ' + str({str(k): v[:12] for k, v in found.items()}))
+    policy_dirs[task] = matching[0]
 print('Dataset:', dataset)
 for task, path in policy_dirs.items(): print(f'{task} policy:', path)
 print('Score output:', run_root)
@@ -111,7 +114,7 @@ shutil.copyfile(training_source/'source-manifest.json', source_root/'source-mani
 environment.update(PYTHONPATH=str(code_root)+os.pathsep+str(source_root))
 print(command([python, '-c', 'import torch; from train_score_models import main; from sg_recover.scores import build_scores; assert torch.cuda.is_available(); print("Score imports passed:", torch.cuda.device_count(), "GPU(s)")'], env=environment))
 ''')
-cell('markdown', '''## Fit both tasks
+cell('markdown', '''## Fit the scores
 
 Each task runs in its own process. With two GPUs they run concurrently (`CUDA_VISIBLE_DEVICES` 0 and 1); with one GPU they run one after the other. Output lines are prefixed by task and saved in per-task logs. A failure in one task leaves the other running and keeps its partial `summary.json` and `training.csv`.
 
@@ -167,7 +170,7 @@ for task in TASKS:
     folder = run_root/'artifacts'/task
     try:
         summary = json.loads((folder/'summary.json').read_text())
-        display({k: summary.get(k) for k in ('task', 'status', 'policy_step', 'windows', 'auroc', 'logpzo_seconds', 'rnd_seconds', 'error')})
+        display({k: summary.get(k) for k in ('task', 'status', 'policy_step', 'policy_settings', 'windows', 'auroc', 'logpzo_seconds', 'rnd_seconds', 'error')})
         for path in sorted((folder/'figures').glob('*.png')): display(Image(filename=str(path)))
     except Exception as error:
         print(task, 'preview unavailable:', error)
