@@ -2,6 +2,18 @@
 
 Dates use the Europe/Istanbul project calendar. This log records completed work; planned tasks are identified explicitly. Actual commits, raw outputs and evidence inventories supplement these narratives.
 
+## 2026-12-24 / Alarm calibrated; RND ranking is weak (Büşra)
+
+Notebook 13 ran on Kaggle (SG-13 version 1, run `20261224T185938172393Z`, script version 387610637) in 46 minutes. Both steps ended without errors.
+
+**Alarm:** 200 successes in 235 attempts, a success rate of 85.1% (95% Wilson 80.0-89.1) for the unmodified policy. This is a better estimate than the earlier 17/20. All 35 failed runs raised an alarm at some point, at a median of step 88. They were not used for fitting. The false-alarm rate on new runs is not measured.
+
+**RND ranking:** one of the two verdicts fixed beforehand was not passed: the demonstrated action beat its 5 cm shifted copy in 89.7% of held-out windows, and the limit was 90%. The other passed with a small effect: RND's pick among eight policy samples is 0.19 cm closer than a random one, about 17% of the possible gain. Ranking may add little over random choice.
+
+Details are in [score models](SCORE_MODELS.md#rnd-ranking-and-alarm-calibration-december-24). The figures were read from the saved Kaggle output; the report ZIP has not been downloaded or added to this repository.
+
+**Planned next:** live recovery and the disturbance sizes (Gonca), then agree on the experiment grid and lock it.
+
 ## 2026-12-24 / Can-only scope; notebook 13 for the alarm and the action score (Büşra)
 
 Büşra chose Can only for the final experiments; Square becomes future work. Gonca's agreement is pending. The rules for calibrating with successful runs of different lengths, and for judging RND's ranking, were fixed before any run ([decision 0006](decisions/0006-can-only-and-alarm-calibration.md)).

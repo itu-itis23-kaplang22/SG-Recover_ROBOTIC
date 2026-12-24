@@ -18,7 +18,7 @@ The primary question is whether score-guided selection improves task success ove
 | 4 | Dataset preparation | 200 successful demonstrations/task, hashes, schema and 160/40 split | Data and input cloud audits passed; recorded evidence retained |
 | 5 | Policy and score training | Configs, checkpoints, curves and held-out validation recorded | Initial policy stage: both tasks completed 1,000 steps and continuation tests; weights external, score training pending |
 | 6 | Real adapters and rewind | Policy equivalence, robot-only rewind and history refresh validated | Pending |
-| 7 | Perturbations and band calibration | Fixed disturbances and 100+100 successful calibration rollouts/task | Pending |
+| 7 | Perturbations and band calibration | Fixed disturbances and 100+100 successful calibration rollouts/task | Can band calibrated; disturbances pending |
 | 8 | Throughput pilot | Episodes/hour, VRAM and cost recorded on separate seeds | Pending |
 | 9 | Lock experiment design | Disturbances, seeds, N and config hash frozen before main results | Pending |
 | 10 | Paired main evaluation | 7,000 episodes, or prespecified 3,500-episode fallback | Pending |

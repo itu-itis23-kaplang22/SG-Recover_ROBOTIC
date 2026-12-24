@@ -1,6 +1,6 @@
 # Decision 0006: Can-only experiments and alarm calibration for runs of different lengths
 
-Date: December 24, 2026. Status: Can-only scope chosen by Büşra; Gonca's agreement is pending. Alarm calibration is implemented and has not run yet.
+Date: December 24, 2026. Status: Can-only scope chosen by Büşra; Gonca's agreement is pending. Alarm calibration and the ranking check ran on December 24, after these rules were fixed; see Results.
 
 ## Can only
 
@@ -29,6 +29,16 @@ Two verdicts were fixed before looking at the results, on held-out demonstration
 - **Picks closer candidates than random:** among eight policy samples, the lowest-scoring one is closer to the demonstrated positions than a random one, with the whole 95% interval below zero (bootstrap over trajectories).
 
 The recovery experiment uses RND in either case, as proposed. A negative check predicts that ranking may not help, and is reported.
+
+## Results
+
+- **Rejects clearly wrong chunks: not passed.** 98.9% against other demonstrations, but 89.7% against the 5 cm shift (limit 90%).
+- **Picks closer candidates than random: passed**, by 0.19 cm (0.13-0.25), about 17% of the possible gain.
+- **Band fitted** from 200 successes in 235 attempts, without errors.
+
+Details and limits are in [score models](../SCORE_MODELS.md#rnd-ranking-and-alarm-calibration-december-24).
+
+**Effect on the proposed grid (still not decided).** Runs are much faster than assumed: 235 took 40 minutes with four workers. Assuming a run that uses the whole 400-step budget takes about 26 s of session time (scaled from the average here), the proposal's fallback for Can (seven methods, five conditions, 50 starts: 1,750 runs) needs at most about 13 GPU hours, before the extra cost of recovery, which has not been measured. This fits Kaggle's 30 hours per week, so the smaller 750-run grid is no longer needed to save computing time. Time to build and test live recovery is now the main limit.
 
 ## Consequences
 

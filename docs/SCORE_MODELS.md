@@ -60,9 +60,55 @@ Kaggle SG-09 version 1 (run `20261224T112205897370Z`) fitted both scores on the 
 - **logpZO behaves as intended.** Held-out demonstrations score slightly higher than fit ones, far below the control. Its final losses match (0.0366 fit, 0.0368 validation).
 - **RND memorised part of the fit data.** Its fit loss kept falling (0.0103) while its validation loss levelled off near 0.036 from about epoch 100. The validation loss did not rise again, so these numbers do not show that longer training harmed held-out scores.
 - **Do not take an RND threshold from the fit windows.** Nearly every new observation would exceed it.
-- **RND's ranking is not yet tested.** SG-Recover compares candidates for the *same* observation, and the mismatched-pair check does not measure that. Before recovery runs, test on held-out windows whether RND prefers the demonstrated action over other actions for the same observation, including candidates sampled from the policy.
+- **These checks do not test RND's ranking.** SG-Recover compares candidates for the *same* observation, which the mismatched-pair check does not measure. The next section does.
 
 The weights stay in the SG-09 saved output: `artifacts/can/score-models.pt`, SHA-256 `25aa9df3f3070187b6bf09ce6a448f8f2fe0cad6f20a2f925a65c67e26802b30`.
+
+## RND ranking and alarm calibration (December 24)
+
+Kaggle SG-13 version 1 (run `20261224T185938172393Z`) used the frozen step-10,300 policy and the scores above. The rules and verdicts were fixed beforehand in [decision 0006](decisions/0006-can-only-and-alarm-calibration.md).
+
+### Does RND rank actions for one observation?
+
+1,000 held-out windows from 40 validation trajectories; 95% intervals from a bootstrap over trajectories.
+
+| The demonstrated chunk scores lower than | Windows |
+|---|---|
+| a chunk from another demonstration | 98.9% (98.2-99.5) |
+| the same demonstration, 16 steps away | 97.4% |
+| itself with the gripper command reversed | 98.8% |
+| itself moved 5 cm | **89.7%** (88.0-91.5) |
+| itself moved 2 cm | 71.4% |
+| itself moved 1 cm | 59.8% |
+
+| Choice among 8 policy samples | Mean position error |
+|---|---|
+| Random | 2.95 cm |
+| Lowest RND score | 2.77 cm |
+| Best possible | 1.82 cm |
+
+- **Verdict 1, rejects clearly wrong chunks: not passed.** The 5 cm shift gave 89.7%, just below the fixed 90% limit. The limit was not changed.
+- **Verdict 2, picks closer candidates than random: passed, with a small effect.** The difference is -0.19 cm (-0.25 to -0.13), about 17% of the possible gain. The mean rank correlation between score and error is 0.16.
+- **Expect little from ranking.** SG-Recover may not differ measurably from the random-K method. Distance to one demonstration is also only a proxy: a different action can be equally good.
+
+### Alarm band
+
+The unmodified policy ran from seed 20000, in seed order, until 200 runs had succeeded.
+
+| | |
+|---|---|
+| Attempts / successes / errors | 235 / 200 / 0 |
+| Success rate | **85.1%** (95% Wilson 80.0-89.1) |
+| Control steps to success | median 110, 95th percentile 143, maximum 171 |
+| Band quantile (alpha 0.05) | 4.686 |
+| Steps with at least 20 running shape runs | 128; later steps hold the last values |
+| Collection time | 40 min with four workers on two T4s; mean 37 s per run in a worker |
+
+The 35 failed runs were not used for fitting. All 35 raised an alarm at some point, at a median of step 88; 27 did so within the first 128 steps. In the saved plot, most failed runs rise well above the threshold and successful runs stay near the mean.
+
+**This is not detector accuracy.** The false-alarm rate on new successful runs has not been measured; the 5% limit comes from the calibration rule. Failed runs also last 400 steps, so they have more chances to alarm, and no successful run took more than 171 steps: a plain time limit would catch them too, only later. The useful property is the early alarm. Measure both rates on separate runs.
+
+The band is in the SG-13 saved output: `calibration/band.npz`, SHA-256 `74796f9b1dbe1ce6694e365276bf166bc162884e2e96dcbb05ba187f8d74ad77`. It is valid only for this policy, these scores and these settings.
 
 ## Using the fitted scores
 
@@ -76,6 +122,6 @@ look = identity['policy_settings']['demonstration_look']  # build the live scene
 
 ## Remaining work
 
-1. Test RND's ranking for a fixed observation with [notebook 13](../notebooks/13_calibrate_can_alarm.ipynb), and import the SG-09 report.
-2. Collect 200 successful calibration rollouts and fit the band in the same notebook, with the rules in [decision 0006](decisions/0006-can-only-and-alarm-calibration.md).
-3. Connect `FrozenScoreModels` to the live robot-only rewind environment adapter, then measure detector TPR/TNR on unmodified rollouts.
+1. Connect `FrozenScoreModels` and the band to the live robot-only rewind environment adapter.
+2. Measure detector TPR/TNR on separate unmodified rollouts.
+3. Import the SG-09 and SG-13 reports.

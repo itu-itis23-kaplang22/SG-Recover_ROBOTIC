@@ -58,7 +58,7 @@ Establish baseline manipulation capability and legacy/modern scene compatibility
 
 ## Next concrete step
 
-**December 24:** the final experiments use Can only; Square is future work ([decision 0006](docs/decisions/0006-can-only-and-alarm-calibration.md)). Run [notebook 13](notebooks/13_calibrate_can_alarm.ipynb) to test RND's ranking and calibrate the alarm, then connect live recovery and fix the experiment grid. The paragraph below is from before this result.
+**December 24:** the final experiments use Can only; Square is future work ([decision 0006](docs/decisions/0006-can-only-and-alarm-calibration.md)). The alarm is calibrated on 200 successful runs, and the policy succeeds in 85.1% of 235 starts. RND's ranking is only slightly better than random choice ([results](docs/SCORE_MODELS.md#rnd-ranking-and-alarm-calibration-december-24)). Next: connect live recovery, choose the disturbance sizes, and fix the experiment grid. The paragraph below is from before these results.
 
 Keep the full saved notebook-08 output containing Can best.pt and last.pt. Review the preserved live before/after trajectories for grasp/contact, target tracking and observation/scene mismatch. Validate compatibility before any matched-state demonstration-action replay. The completed extension report is already archived; neither initial training nor notebook 08 needs to be repeated merely to obtain records. Learned scoring, successful independent calibration and main recovery experiments remain pending.
 

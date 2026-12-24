@@ -32,7 +32,7 @@ Use [09_fit_score_models.ipynb](09_fit_score_models.ipynb) with GPU T4 x2 and In
 
 ## Check the action score and calibrate the alarm
 
-Use [13_calibrate_can_alarm.ipynb](13_calibrate_can_alarm.ipynb) with GPU T4 x2 and Internet enabled. Attach the prepared Dataset, the saved output of SG-10 (version 3) and the saved output of SG-09 (version 1). It tests whether RND prefers good actions for the same observation, runs the unmodified Can policy until 200 runs succeed, and fits the alarm band. The rules are in [decision 0006](../docs/decisions/0006-can-only-and-alarm-calibration.md). It has not run yet. Numbers 11 and 12 are Gonca's notebooks.
+Use [13_calibrate_can_alarm.ipynb](13_calibrate_can_alarm.ipynb) with GPU T4 x2 and Internet enabled. Attach the prepared Dataset, the saved output of SG-10 (version 3) and the saved output of SG-09 (version 1). It tests whether RND prefers good actions for the same observation, runs the unmodified Can policy until 200 runs succeed, and fits the alarm band. The rules are in [decision 0006](../docs/decisions/0006-can-only-and-alarm-calibration.md). It ran on December 24 in 46 minutes ([results](../docs/SCORE_MODELS.md#rnd-ranking-and-alarm-calibration-december-24)). Numbers 11 and 12 are Gonca's notebooks.
 
 ## Start here
 
