@@ -1,0 +1,21 @@
+{
+  "kind": "real_recovery_integration_local_validation",
+  "integration_base": "2e758a8",
+  "original_gonca_branch_retained": true,
+  "markdown_conflicts": "Both sides retained",
+  "tests_discovered": 152,
+  "tests_passed": 126,
+  "tests_skipped": 26,
+  "tests_failed": 0,
+  "test_duration_seconds": 48.862,
+  "post_dashboard_targeted_tests_passed": 2,
+  "missing_input_archive_fixture_passed": true,
+  "full_gpu_pilot_executed": false,
+  "training_started": false,
+  "main_benchmark": false,
+  "seeds": [
+    30000,
+    30001
+  ],
+  "planned_episodes": 14
+}

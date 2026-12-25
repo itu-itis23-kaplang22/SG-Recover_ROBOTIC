@@ -1,5 +1,9 @@
 ## Run two independent follow-ups in parallel
 
+## Next: real recovery integration pilot
+
+[15_can_recovery_integration_pilot.ipynb](15_can_recovery_integration_pilot.ipynb): GPU, Internet, prepared Dataset + full selected SG-10 policy output + SG-09 score output + completed real alarm calibration output (band.npz/summary.json). It runs 14 nominal episodes, all seven methods from two fresh paired starts, without retraining. Download sg-recover-real-recovery-pilot-report.zip. [Guide](../docs/REAL_RECOVERY_PILOT.md). This pilot is prepared, not yet executed.
+
 [Notebook 13](13_can_appearance_comparison.ipynb): GPU T4 x2, prepared Dataset and full SG-08 output; compare current/recorded appearance with the same frozen policy. [Notebook 14](14_physical_rewind_probe.ipynb): CPU/None, Internet, no inputs; check physical robot-only rewind and scripted engine accounting. Both save ZIPs before previews and never train models. [Instructions and limits](../docs/PARALLEL_NOTEBOOKS.md). Notebook 14 passed its physical component check; [verified result](../reports/2026-12-23-physical-rewind-complete/README.md). Notebook 13 awaits report inspection. This is not learned recovery success.
 
 # Kaggle notebooks

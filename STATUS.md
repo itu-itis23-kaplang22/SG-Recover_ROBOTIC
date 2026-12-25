@@ -1,5 +1,9 @@
 # Project status
 
+## Current integration milestone
+
+Local integration is now on `gonca/recovery-integration`, rebased onto reviewed `origin/fast-can-training` commit `2e758a8`. The old Gonca branch remains intact; Markdown conflicts retained both sides. Notebook 15 prepares the selected step-10,300 Can policy, real scores and real calibrated band across seven methods / two new nominal pilot seeds. Artifact hashes/settings and calibration/pilot separation are enforced. No training, scripted detector or synthetic band substitutes for missing real artifacts. [Pilot guide](docs/REAL_RECOVERY_PILOT.md). Real GPU execution and final recovery/perturbation claims remain pending. Later contributor work-log results still require raw report import for independent audit; earlier status statements below remain historical.
+
 ## Physical rewind component now verified
 
 Notebook 14 passed on Kaggle: 70 logged motion steps, 30-step physical rewind, approximately 0.106 mm final position error. A separate scripted-alarm engine probe charged one 30-step rewind inside an 80-step cumulative budget. [Verified report](reports/2026-12-23-physical-rewind-complete/README.md). This is physical adapter/component validation, not learned policy, detector, calibration or recovery success. Notebook 13's appearance report is still pending review. Earlier milestone narratives below remain historical.

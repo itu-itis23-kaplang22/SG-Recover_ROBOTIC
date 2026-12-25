@@ -1,5 +1,9 @@
 # SG-Recover: Score-Guided Recovery for Generative Robot Policies
 
+Current integration: the reviewed training/score/calibration branch and Gonca's verified diagnostics are consolidated on `gonca/recovery-integration`. [Notebook 15](notebooks/15_can_recovery_integration_pilot.ipynb) now prepares the real selected Can policy, fitted scores, calibrated band and physical rewind in a 14-episode nominal pilot. [Instructions](docs/REAL_RECOVERY_PILOT.md). It has not yet run on Kaggle. Contributor-reported training/calibration results are distinguished from independently imported report archives. Full proposal scope is not silently reduced by this Can pilot.
+
+Earlier status snapshots are retained below as historical evidence.
+
 SG-Recover studies how a robot can respond to a failure alarm by returning to an eligible robot pose and selecting a fresh action chunk using scores learned from successful demonstrations.
 
 **Status:** verified demonstrations, the full image policy, resumable GPU training and modern-simulator pilots are implemented. The latest Can extension reached step 3,500 and improved recorded-observation precision, but both original and extended policies achieved 0/3 in matched live trials. Further training with live tests (notebook 10, December 24) then raised Can to **17 of 20 fresh live starts**, compared with 5 of 20 for the step-3,500 weights on the same starts. Square, learned recovery scores, calibration and the main recovery benchmark remain unresolved. See [current status](STATUS.md) and the [complete Can result](reports/2026-12-18-can-extension-complete/README.md).
