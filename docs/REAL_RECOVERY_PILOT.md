@@ -1,5 +1,7 @@
 # Real Can policy, scores, calibrated alarm and physical recovery
 
+The first supplied pilot archive stopped at the input gate; no episode ran. Use the updated notebook first code cell as a dependency-free input check. All four roles must say READY before Save & Run All. MISSING/AMBIGUOUS states include mount/candidate/rejection details and a downloadable sg-recover-input-check.zip. See the [preserved failed-input report](../reports/2026-12-25-recovery-input-gate/README.md).
+
 Use [notebook 15](../notebooks/15_can_recovery_integration_pilot.ipynb) with GPU T4 x2 (one GPU is used), Internet on and four inputs: the prepared Dataset, full SG-10 version-3 selected policy output, full SG-09 fitted-score output, and the completed real Can calibration output with `calibration/band.npz` plus its `summary.json`. The latter is the alarm-calibration notebook, not Gonca's appearance-comparison notebook. An unpacked calibration-report ZIP in a private Dataset also works if the folder structure is preserved. No new policy training, score fitting or successful-rollout collection occurs here.
 
 The selected policy and score bundle are pinned by SHA-256. Calibration status, its band hash, matching policy/score/settings identities, separate 100 shape / 100 quantile successes, alpha=.05 and disjoint pilot seeds are checked. The band must be finite and cover 400 control steps. Missing or ambiguous inputs produce an error archive; no synthetic fallback is allowed.

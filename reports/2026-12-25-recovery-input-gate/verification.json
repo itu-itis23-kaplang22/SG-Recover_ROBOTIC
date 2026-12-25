@@ -1,0 +1,9 @@
+{
+  "archive_sha256": "7a7ec2c101972e8d4a36d042573db28542b9905e9f5e16b5678f384dc8d81234",
+  "inventory_entries_verified": 26,
+  "runtime_sources_verified": 23,
+  "setup_ok": false,
+  "episodes_executed": 0,
+  "training_started": false,
+  "missing_role_known": false
+}

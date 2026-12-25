@@ -9,6 +9,7 @@ manifest=next(ast.literal_eval(n.value) for n in ast.parse(setup).body if isinst
 embedded={'sg_recover/__init__.py':''}
 for name in ('training_data','training_records','statistics','policy_pilot','pilot_reports','fast_policy','live_rollout','demo_look','scores','calibration','ranking','engine','rewind','live_recovery','appearance_records'):
     embedded[f'sg_recover/{name}.py']=(source/f'src/sg_recover/{name}.py').read_text(encoding='utf-8')
+embedded['sg_recover/input_discovery.py']=(root/'src/sg_recover/input_discovery.py').read_text(encoding='utf-8')
 embedded['sg_recover/recovery_inputs.py']=(root/'src/sg_recover/recovery_inputs.py').read_text(encoding='utf-8')
 for name in ('evaluate_policy_pilot','live_evaluator','train_score_models','diagnose_can_replay'):
     embedded[name+'.py']=(source/f'scripts/{name}.py').read_text(encoding='utf-8')
@@ -28,12 +29,12 @@ cell('markdown','''# SG-Recover: first real Can recovery integration pilot
 3. **SG-09 version 1**, full output with Can score-models.pt.
 4. The **completed Can alarm-calibration output**, with calibration/band.npz and summary.json. This is the calibration notebook, not the similarly numbered appearance notebook. A calibration-report ZIP can be unpacked into a private Dataset; preserve its folder tree.
 
-Use **Save Version → Save & Run All once**. No training or calibration collection is repeated. Exact policy/score hashes, band metadata/hash, sampler settings and disjoint calibration/pilot seeds are checked before any episode.
+Run the **first code cell only** and check that Dataset, policy, scores and calibration all print **READY**. Download `sg-recover-input-check.zip` if any role is MISSING or AMBIGUOUS. Then use **Save Version → Save & Run All once**. No training or calibration collection is repeated. Exact policy/score hashes, band metadata/hash, sampler settings and disjoint calibration/pilot seeds are checked before any episode.
 
 Two nominal pilot starts (30000/30001), seven methods, at most 400 cumulative physical steps each. Every episode has video, physical JSONL and engine events. The selected model uses recorded scene appearance, 20 sampler steps and fp16 sampling, as recorded by the fitted scores. Rewind uses the actual simulator adapter verified by notebook 14. This is wiring/behavior diagnosis, not a final benchmark or proof of improved recovery. Some nominal episodes may never raise an alarm; inspect events before claiming that a method exercised rewind.
 
 RND ranking has a documented weak validation result. Its pilot outcomes remain evidence even if they are negative. No disturbance conditions, sample-size claim or Can-only change to the full proposal are authorized by this notebook.''')
-cell('code',r'''
+cell('code','DISCOVERY_SOURCE = '+repr((root/'src/sg_recover/input_discovery.py').read_text(encoding='utf-8'))+'\n'+r'''
 from pathlib import Path
 from datetime import datetime,timezone
 from importlib import metadata
@@ -44,24 +45,25 @@ run_root=working/'sg-recover-real-recovery-pilot'/datetime.now(timezone.utc).str
 policy_sha='2fca531c8ca0046e6151a473113e090d6084a35de506e284c9b469dfe52c9efd'
 scores_sha='25aa9df3f3070187b6bf09ce6a448f8f2fe0cad6f20a2f925a65c67e26802b30'
 dataset=policy_dir=scores_dir=calibration_dir=None
-groups=[[],[],[],[]]
-for path in Path('/kaggle/input').rglob('manifest.json'):
-    try:record=json.loads(path.read_text())
-    except (OSError,ValueError):continue
-    if record.get('kind')=='selective_official_demonstration_preparation' and record.get('status')=='prepared':groups[0].append(path.parent)
-for path in Path('/kaggle/input').rglob('checkpoints.json'):
-    try:record=json.loads(path.read_text())['best']
-    except (OSError,ValueError,KeyError,TypeError):continue
-    if record.get('sha256')==policy_sha and (path.parent/'best.pt').is_file():groups[1].append(path.parent)
-for path in Path('/kaggle/input').rglob('summary.json'):
-    try:record=json.loads(path.read_text())
-    except (OSError,ValueError):continue
-    if record.get('score_models_sha256')==scores_sha and (path.parent/'score-models.pt').is_file():groups[2].append(path.parent)
-    if (record.get('status')=='completed_calibration' and record.get('identity',{}).get('policy_checkpoint_sha256')==policy_sha
-            and record.get('identity',{}).get('score_models_sha256')==scores_sha and (path.parent/'band.npz').is_file()):groups[3].append(path.parent)
-INPUTS_OK=all(len(group)==1 for group in groups)
-if INPUTS_OK:dataset,policy_dir,scores_dir,calibration_dir=[group[0] for group in groups]
-print('Input counts (Dataset/policy/scores/calibration):',[len(group) for group in groups])
+discovery_namespace={}
+exec(DISCOVERY_SOURCE,discovery_namespace)
+discovery=discovery_namespace['discover_inputs']('/kaggle/input',policy_sha,scores_sha)
+(run_root/'input-discovery.json').write_text(json.dumps(discovery,indent=2)+'\n')
+for role,state in discovery['states'].items():
+    print(role.upper()+': '+state.upper())
+    for path in discovery['matches'][role]:print('  '+path)
+    if state!='ready':print('  '+discovery['hints'][role])
+print('Mounted inputs:',discovery['mounted_roots'])
+for record in discovery['observed']:
+    if not record['accepted']:print('Rejected:',record['role'],record['path'],record['reason'])
+INPUTS_OK=discovery['ready']
+if INPUTS_OK:dataset,policy_dir,scores_dir,calibration_dir=[Path(discovery['matches'][role][0]) for role in ('dataset','policy','scores','calibration')]
+from zipfile import ZipFile,ZIP_DEFLATED
+from IPython.display import display,FileLink
+input_archive=working/'sg-recover-input-check.zip'
+with ZipFile(input_archive,'w',ZIP_DEFLATED) as zipped:zipped.write(run_root/'input-discovery.json','input-discovery.json')
+os.chdir(working)
+print('Input-check report:');display(FileLink(input_archive.name))
 print('Output:',run_root)
 def command(arguments,*,env=None):
     result=subprocess.run(list(map(str,arguments)),env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
