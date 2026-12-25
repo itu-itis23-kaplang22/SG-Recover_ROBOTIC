@@ -1,0 +1,4 @@
+{
+  "error": "Successful matched reference controls are required before policy inference",
+  "traceback": "Traceback (most recent call last):\n  File \"/kaggle/working/sg-recover-can-appearance/20261223T211713469907Z/runtime-code/compare_can_policy.py\", line 232, in main\n    raise RuntimeError('Successful matched reference controls are required before policy inference')\nRuntimeError: Successful matched reference controls are required before policy inference\n"
+}

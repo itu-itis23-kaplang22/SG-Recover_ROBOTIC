@@ -10,6 +10,18 @@ from sg_recover.demo_look import apply_demonstration_look, recording_has_this_lo
 from sg_recover.training_records import write_json, write_csv
 
 
+@contextmanager
+def explicit_render_device(suite, device_id=0):
+    """EGL device indices are independent of CUDA_VISIBLE_DEVICES remapping."""
+    original=suite.make
+    def make(*args,**kwargs):
+        kwargs['render_gpu_device_id']=device_id
+        return original(*args,**kwargs)
+    suite.make=make
+    try:yield
+    finally:suite.make=original
+
+
 def nonvisual_signature(xml):
     root = ET.fromstring(xml)
     for node in root.iter('texture'):

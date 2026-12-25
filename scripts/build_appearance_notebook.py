@@ -52,7 +52,9 @@ returncodes={}
 def run_appearance(mode,device):
     folder=run_root/mode;folder.mkdir(parents=True,exist_ok=True)
     worker_environment=dict(environment,CUDA_VISIBLE_DEVICES=str(device),LP_NUM_THREADS='2',
-        NUMBA_CACHE_DIR=str(folder/'.cache/numba'),OMP_NUM_THREADS='2',MKL_NUM_THREADS='2')
+        MUJOCO_EGL_DEVICE_ID='0',NUMBA_CACHE_DIR=str(folder/'.cache/numba'),OMP_NUM_THREADS='2',MKL_NUM_THREADS='2')
+    (folder/'worker-config.json').write_text(json.dumps(dict(appearance=mode,cuda_visible_devices=str(device),
+        mujoco_egl_device_id=0,render_gpu_device_id=0),indent=2)+'\n')
     try:
         with (folder/'process.log').open('w') as log:
             process=subprocess.Popen([str(python),str(code_root/'compare_can_appearance.py'),'--appearance',mode,

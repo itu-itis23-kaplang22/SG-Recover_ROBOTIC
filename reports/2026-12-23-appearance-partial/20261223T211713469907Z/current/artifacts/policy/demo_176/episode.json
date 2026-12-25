@@ -1,0 +1,38 @@
+{
+  "demo": "demo_176",
+  "status": "completed",
+  "success": false,
+  "sampler_steps": 100,
+  "precision": "float32",
+  "start": {
+    "matched": true,
+    "errors": {
+      "eef_position_m": 3.7470027081099033e-16,
+      "eef_orientation_deg": 1.2431131930566637e-05,
+      "gripper_joint_m": 0.0,
+      "can_position_m": 0.0,
+      "can_orientation_deg": 0.0
+    },
+    "passed": {
+      "eef_position_m": true,
+      "eef_orientation_deg": true,
+      "gripper_joint_m": true,
+      "can_position_m": true,
+      "can_orientation_deg": true
+    },
+    "tolerances": {
+      "eef_position_m": 0.01,
+      "eef_orientation_deg": 5.0,
+      "gripper_joint_m": 0.002,
+      "can_position_m": 0.01,
+      "can_orientation_deg": 5.0
+    },
+    "scope": "Named robot/gripper/Can start transfer; full legacy scene/controller equivalence is not established"
+  },
+  "control_steps": 400,
+  "plans": 50,
+  "maximum_can_rise_m": 0.0007170297181480212,
+  "termination": "environment_done",
+  "grasped": false,
+  "minimum_reach_m": 0.038082428506174174
+}

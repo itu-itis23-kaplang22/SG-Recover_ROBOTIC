@@ -1,0 +1,74 @@
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /tmp/sg-recover-appearance-20261223T211713469907Z/venv/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+[robosuite WARNING] Could not import robosuite_models. Some robots may not be available. If you want to use these robots, please install robosuite_models from source (https://github.com/ARISE-Initiative/robosuite_models) or through pip install. (__init__.py:30)
+[robosuite WARNING] Could not load the mink-based whole-body IK. Make sure you install related import properly, otherwise you will not be able to use the default IK controller setting for GR1 robot. (__init__.py:40)
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-appearance-20261223T211713469907Z/venv/lib/python3.12/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+CONTROL demo_176 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-appearance-20261223T211713469907Z/venv/lib/python3.12/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+CONTROL demo_152 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-appearance-20261223T211713469907Z/venv/lib/python3.12/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+CONTROL demo_35 completed True
+Loading frozen baseline EMA policy; no optimizer or training
+
+============= Initialized Observation Utils with Obs Spec =============
+
+using obs modality: low_dim with keys: ['robot0_eef_pos', 'robot0_gripper_qpos', 'robot0_eef_quat']
+using obs modality: rgb with keys: ['agentview_image', 'robot0_eye_in_hand_image']
+using obs modality: depth with keys: []
+using obs modality: scan with keys: []
+/tmp/sg-recover-appearance-20261223T211713469907Z/venv/lib/python3.12/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/tmp/sg-recover-appearance-20261223T211713469907Z/venv/lib/python3.12/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=None`.
+  warnings.warn(msg)
+Diffusion params: 2.556120e+08
+Vision params: 2.239418e+07
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-appearance-20261223T211713469907Z/venv/lib/python3.12/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+OFFLINE demo_176 frame 0 complete
+OFFLINE demo_176 frame 40 complete
+OFFLINE demo_176 frame 80 complete
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-appearance-20261223T211713469907Z/venv/lib/python3.12/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+OFFLINE demo_152 frame 0 complete
+OFFLINE demo_152 frame 40 complete
+OFFLINE demo_152 frame 80 complete
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-appearance-20261223T211713469907Z/venv/lib/python3.12/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+OFFLINE demo_35 frame 0 complete
+OFFLINE demo_35 frame 40 complete
+OFFLINE demo_35 frame 80 complete
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-appearance-20261223T211713469907Z/venv/lib/python3.12/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+POLICY demo_176 40 success False
+POLICY demo_176 80 success False
+POLICY demo_176 120 success False
+POLICY demo_176 160 success False
+POLICY demo_176 200 success False
+POLICY demo_176 240 success False
+POLICY demo_176 280 success False
+POLICY demo_176 320 success False
+POLICY demo_176 360 success False
+POLICY demo_176 400 success False
+RESULT demo_176 completed False
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-appearance-20261223T211713469907Z/venv/lib/python3.12/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+POLICY demo_152 40 success False
+POLICY demo_152 80 success False
+POLICY demo_152 120 success False
+POLICY demo_152 160 success False
+POLICY demo_152 200 success False
+POLICY demo_152 240 success False
+POLICY demo_152 280 success False
+POLICY demo_152 320 success False
+POLICY demo_152 360 success False
+POLICY demo_152 400 success False
+RESULT demo_152 completed False
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-appearance-20261223T211713469907Z/venv/lib/python3.12/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+POLICY demo_35 40 success False
+POLICY demo_35 80 success False
+POLICY demo_35 120 success False
+POLICY demo_35 160 success False
+POLICY demo_35 200 success False
+POLICY demo_35 240 success False
+POLICY demo_35 280 success False
+POLICY demo_35 320 success False
+POLICY demo_35 360 success False
+POLICY demo_35 400 success False
+RESULT demo_35 completed False
+FINAL STATUS: completed_diagnostic ; no training started

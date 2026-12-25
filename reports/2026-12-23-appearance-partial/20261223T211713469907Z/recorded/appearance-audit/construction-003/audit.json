@@ -1,0 +1,20 @@
+{
+  "nonvisual_sha256": "0c162b2540f19e00b70139d157b2c1f33fa91b6a681b50885581140df53683a6",
+  "only_allowlisted_visual_changes": true,
+  "appearance": "recorded",
+  "compiled_input_sha256": "8f64f87c8ba55ae3a754f6b9412f43591546ab471cd24a41c5399aca2d13fef9",
+  "textures": [
+    {
+      "name": "texplane",
+      "file": "wood-tiles.png",
+      "sha256": "18d87069529422d832559ce969858576dd46f83efc3dfd9e5ffbf26d740be123",
+      "bytes": 1460776
+    },
+    {
+      "name": "tex-light-gray-plaster",
+      "file": "cream-plaster.png",
+      "sha256": "5f989033f089158b2c8f0f1f7881f6922b018a5b154558b2edcc9f41a21ab983",
+      "bytes": 696397
+    }
+  ]
+}

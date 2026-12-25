@@ -1,0 +1,40 @@
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /tmp/sg-recover-appearance-20261223T211713469907Z/venv/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+[robosuite WARNING] Could not import robosuite_models. Some robots may not be available. If you want to use these robots, please install robosuite_models from source (https://github.com/ARISE-Initiative/robosuite_models) or through pip install. (__init__.py:30)
+[robosuite WARNING] Could not load the mink-based whole-body IK. Make sure you install related import properly, otherwise you will not be able to use the default IK controller setting for GR1 robot. (__init__.py:40)
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-appearance-20261223T211713469907Z/venv/lib/python3.12/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+Exception ignored in: <function MjRenderContext.__del__ at 0x7aef81fac5e0>
+Traceback (most recent call last):
+  File "/tmp/sg-recover-appearance-20261223T211713469907Z/venv/lib/python3.12/site-packages/robosuite/utils/binding_utils.py", line 198, in __del__
+    self.con.free()
+    ^^^^^^^^
+AttributeError: 'MjRenderContextOffscreen' object has no attribute 'con'
+CONTROL demo_176 error False
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-appearance-20261223T211713469907Z/venv/lib/python3.12/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+Exception ignored in: <function MjRenderContext.__del__ at 0x7aef81fac5e0>
+Traceback (most recent call last):
+  File "/tmp/sg-recover-appearance-20261223T211713469907Z/venv/lib/python3.12/site-packages/robosuite/utils/binding_utils.py", line 198, in __del__
+    self.con.free()
+    ^^^^^^^^
+AttributeError: 'MjRenderContextOffscreen' object has no attribute 'con'
+CONTROL demo_152 error False
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-appearance-20261223T211713469907Z/venv/lib/python3.12/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+Exception ignored in: <function MjRenderContext.__del__ at 0x7aef81fac5e0>
+Traceback (most recent call last):
+  File "/tmp/sg-recover-appearance-20261223T211713469907Z/venv/lib/python3.12/site-packages/robosuite/utils/binding_utils.py", line 198, in __del__
+    self.con.free()
+    ^^^^^^^^
+AttributeError: 'MjRenderContextOffscreen' object has no attribute 'con'
+CONTROL demo_35 error False
+FINAL STATUS: incomplete_or_unmatched_diagnostic ; no training started
+Traceback (most recent call last):
+  File "/kaggle/working/sg-recover-can-appearance/20261223T211713469907Z/runtime-code/compare_can_appearance.py", line 29, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "/kaggle/working/sg-recover-can-appearance/20261223T211713469907Z/runtime-code/compare_can_appearance.py", line 26, in main
+    with audited_appearance(known.appearance=='recorded',audit): compare_can_policy.main()
+                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/sg-recover-can-appearance/20261223T211713469907Z/runtime-code/compare_can_policy.py", line 232, in main
+    raise RuntimeError('Successful matched reference controls are required before policy inference')
+RuntimeError: Successful matched reference controls are required before policy inference

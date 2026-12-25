@@ -1,0 +1,7 @@
+{
+  "parameter_count": 278006344,
+  "training": false,
+  "requires_grad_count": 0,
+  "precision": "float32",
+  "device": "cuda:0"
+}

@@ -1,0 +1,14 @@
+{
+  "checkpoint_sha256": "da151b03703763f29bff407b246b52c8750fa7a232c076b25310d86812f71595",
+  "closed_loop_sampler_steps": 100,
+  "offline_sampler_steps": [
+    100,
+    20
+  ],
+  "offline_indices": [
+    0,
+    40,
+    80
+  ],
+  "offline_draws": 1
+}

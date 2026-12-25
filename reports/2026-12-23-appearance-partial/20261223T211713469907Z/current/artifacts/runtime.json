@@ -1,0 +1,16 @@
+{
+  "python": "3.12.3 (main, Apr 15 2024, 18:25:56) [Clang 17.0.6 ]",
+  "gpu": "Tesla T4",
+  "packages": {
+    "torch": "2.6.0+cu124",
+    "torchvision": "0.21.0+cu124",
+    "robosuite": "1.5.1",
+    "mujoco": "3.3.7",
+    "numpy": "1.26.4",
+    "h5py": "3.12.1",
+    "diffusers": "0.35.1",
+    "robomimic": "0.2.0"
+  },
+  "training_started": false,
+  "source_manifest_sha256": "c5a374841f67858f2cb84c0f9946dbaef7bceed61946d81e453110fe56467430"
+}

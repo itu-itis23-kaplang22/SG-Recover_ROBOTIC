@@ -1,0 +1,20 @@
+{
+  "nonvisual_sha256": "0c162b2540f19e00b70139d157b2c1f33fa91b6a681b50885581140df53683a6",
+  "only_allowlisted_visual_changes": true,
+  "appearance": "current",
+  "compiled_input_sha256": "a2e4a4b15cc23bb273fb706dd75cd1bbcd96688f5c638b66cc662912d0939dba",
+  "textures": [
+    {
+      "name": "texplane",
+      "file": "light-gray-floor-tile.png",
+      "sha256": "a2aae4ba3b38c3ab9851eca9ad6e76cef9357ef75b3e9a4b280f694ca30acbc5",
+      "bytes": 73373
+    },
+    {
+      "name": "tex-light-gray-plaster",
+      "file": "light-gray-plaster.png",
+      "sha256": "d0bdaf13b44ab6ef3122451f6b3853e40bdf20bb9be7662649683ba525dfe191",
+      "bytes": 516639
+    }
+  ]
+}

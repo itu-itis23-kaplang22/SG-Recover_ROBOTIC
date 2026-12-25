@@ -5,13 +5,27 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from sg_recover.appearance_records import audited_patch, nonvisual_signature, paired_replay_checks, summarize_appearance
+from sg_recover.appearance_records import audited_patch, nonvisual_signature, paired_replay_checks, summarize_appearance, explicit_render_device
 
 ROOT=Path(__file__).resolve().parents[1]
 FIXTURE=ROOT/'reports/2026-12-23-can-replay-diagnostic/20261223T170248926159Z/artifacts/demo_176/modern-model.xml'
 
 
 class AppearanceTests(unittest.TestCase):
+    def test_cuda_worker_one_does_not_become_invalid_egl_device_one(self):
+        import types,os
+        from unittest.mock import patch
+        calls=[]
+        def original(**kwargs):calls.append(kwargs);return kwargs
+        suite=types.SimpleNamespace(make=original)
+        with patch.dict(os.environ,{'CUDA_VISIBLE_DEVICES':'1','MUJOCO_EGL_DEVICE_ID':'0'}):
+            with explicit_render_device(suite,0):
+                self.assertEqual(suite.make(env_name='PickPlaceCan')['render_gpu_device_id'],0)
+                self.assertEqual(os.environ['CUDA_VISIBLE_DEVICES'],'1')
+        self.assertIs(suite.make,original)
+        with self.assertRaises(RuntimeError):
+            with explicit_render_device(suite,0):raise RuntimeError('fixture')
+        self.assertIs(suite.make,original)
     def test_real_archived_xml_changes_only_allowlisted_visual_fields(self):
         xml=FIXTURE.read_text(encoding='utf-8')
         changed,record=audited_patch(xml,True)

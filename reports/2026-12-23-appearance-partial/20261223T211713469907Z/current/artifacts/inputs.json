@@ -1,0 +1,17 @@
+{
+  "demos": [
+    "demo_176",
+    "demo_152",
+    "demo_35"
+  ],
+  "partition": "fit",
+  "source_data_sha256": "6eb74b811a47c94a4409aa6f8f070b172dd8bd2d5190d020209b515b97573e03",
+  "full_legacy_scene_equivalence": false,
+  "controller_hidden_state_reconstructed": false,
+  "seed_order": [
+    12000,
+    12001,
+    12002
+  ],
+  "purpose": "debugging, not held-out evaluation"
+}

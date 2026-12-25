@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import sys
 
-from sg_recover.appearance_records import audited_appearance
+from sg_recover.appearance_records import audited_appearance, explicit_render_device
 from sg_recover.demo_look import recording_has_this_look
 
 
@@ -23,7 +23,8 @@ def main():
             if not recording_has_this_look(xml): raise ValueError('Source recording does not match the proposed visual intervention')
     import compare_can_policy
     sys.argv=['compare_can_policy.py',*remaining]
-    with audited_appearance(known.appearance=='recorded',audit): compare_can_policy.main()
+    import robosuite as suite
+    with explicit_render_device(suite,0), audited_appearance(known.appearance=='recorded',audit): compare_can_policy.main()
 
 
 if __name__=='__main__': main()

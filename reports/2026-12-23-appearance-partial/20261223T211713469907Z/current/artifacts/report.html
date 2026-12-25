@@ -1,0 +1,96 @@
+<!doctype html><meta charset="utf-8"><title>Frozen Can comparison</title><pre># Frozen Can policy versus successful human controls
+
+Status: **completed_diagnostic**. Human controls: 3/3; policy successes: 0/3 completed episodes.
+
+These are matched fit starts, not a held-out benchmark. Failed or missing starts/episodes must not be hidden in a success percentage. No optimizer, EMA update or training runs here.
+
+Stored inputs use HDF5 RGB directly. `live_rgb` changes only the two RGB histories and preserves stored low-dimensional inputs. `live_all` also changes low-dimensional inputs. Each intervention reuses the same random seed and sampler grid. Offline action rows use repeated endpoint padding and index 1:9 for executed actions.
+
+A change between paired image conditions is evidence of model sensitivity to the visual domain; it does not uniquely prove a camera bug. Bad stored-input predictions suggest learning/action issues; accumulated rollout error can also reflect closed-loop distribution shift.
+
+Use checkpoint provenance, physical errors, contact/finger/height traces and reference-versus-policy videos together. No automatic decision to retrain or accept a final policy is made.
+</pre><ul><li><a href="checkpoint-provenance.json">checkpoint-provenance.json</a></li>
+<li><a href="inputs.json">inputs.json</a></li>
+<li><a href="loaded-policy.json">loaded-policy.json</a></li>
+<li><a href="offline/demo_152/frame-0-observation-differences.json">offline/demo_152/frame-0-observation-differences.json</a></li>
+<li><a href="offline/demo_152/frame-0-start-checks.json">offline/demo_152/frame-0-start-checks.json</a></li>
+<li><a href="offline/demo_152/frame-0-stored-vs-live.png">offline/demo_152/frame-0-stored-vs-live.png</a></li>
+<li><a href="offline/demo_152/frame-40-observation-differences.json">offline/demo_152/frame-40-observation-differences.json</a></li>
+<li><a href="offline/demo_152/frame-40-start-checks.json">offline/demo_152/frame-40-start-checks.json</a></li>
+<li><a href="offline/demo_152/frame-40-stored-vs-live.png">offline/demo_152/frame-40-stored-vs-live.png</a></li>
+<li><a href="offline/demo_152/frame-80-observation-differences.json">offline/demo_152/frame-80-observation-differences.json</a></li>
+<li><a href="offline/demo_152/frame-80-start-checks.json">offline/demo_152/frame-80-start-checks.json</a></li>
+<li><a href="offline/demo_152/frame-80-stored-vs-live.png">offline/demo_152/frame-80-stored-vs-live.png</a></li>
+<li><a href="offline/demo_176/frame-0-observation-differences.json">offline/demo_176/frame-0-observation-differences.json</a></li>
+<li><a href="offline/demo_176/frame-0-start-checks.json">offline/demo_176/frame-0-start-checks.json</a></li>
+<li><a href="offline/demo_176/frame-0-stored-vs-live.png">offline/demo_176/frame-0-stored-vs-live.png</a></li>
+<li><a href="offline/demo_176/frame-40-observation-differences.json">offline/demo_176/frame-40-observation-differences.json</a></li>
+<li><a href="offline/demo_176/frame-40-start-checks.json">offline/demo_176/frame-40-start-checks.json</a></li>
+<li><a href="offline/demo_176/frame-40-stored-vs-live.png">offline/demo_176/frame-40-stored-vs-live.png</a></li>
+<li><a href="offline/demo_176/frame-80-observation-differences.json">offline/demo_176/frame-80-observation-differences.json</a></li>
+<li><a href="offline/demo_176/frame-80-start-checks.json">offline/demo_176/frame-80-start-checks.json</a></li>
+<li><a href="offline/demo_176/frame-80-stored-vs-live.png">offline/demo_176/frame-80-stored-vs-live.png</a></li>
+<li><a href="offline/demo_35/frame-0-observation-differences.json">offline/demo_35/frame-0-observation-differences.json</a></li>
+<li><a href="offline/demo_35/frame-0-start-checks.json">offline/demo_35/frame-0-start-checks.json</a></li>
+<li><a href="offline/demo_35/frame-0-stored-vs-live.png">offline/demo_35/frame-0-stored-vs-live.png</a></li>
+<li><a href="offline/demo_35/frame-40-observation-differences.json">offline/demo_35/frame-40-observation-differences.json</a></li>
+<li><a href="offline/demo_35/frame-40-start-checks.json">offline/demo_35/frame-40-start-checks.json</a></li>
+<li><a href="offline/demo_35/frame-40-stored-vs-live.png">offline/demo_35/frame-40-stored-vs-live.png</a></li>
+<li><a href="offline/demo_35/frame-80-observation-differences.json">offline/demo_35/frame-80-observation-differences.json</a></li>
+<li><a href="offline/demo_35/frame-80-start-checks.json">offline/demo_35/frame-80-start-checks.json</a></li>
+<li><a href="offline/demo_35/frame-80-stored-vs-live.png">offline/demo_35/frame-80-stored-vs-live.png</a></li>
+<li><a href="offline-action-errors.csv">offline-action-errors.csv</a></li>
+<li><a href="offline-comparison.png">offline-comparison.png</a></li>
+<li><a href="offline-summary.csv">offline-summary.csv</a></li>
+<li><a href="policy/demo_152/environment.json">policy/demo_152/environment.json</a></li>
+<li><a href="policy/demo_152/episode.json">policy/demo_152/episode.json</a></li>
+<li><a href="policy/demo_152/final.png">policy/demo_152/final.png</a></li>
+<li><a href="policy/demo_152/initial.png">policy/demo_152/initial.png</a></li>
+<li><a href="policy/demo_152/rollout.mp4">policy/demo_152/rollout.mp4</a></li>
+<li><a href="policy/demo_152/steps.csv">policy/demo_152/steps.csv</a></li>
+<li><a href="policy/demo_152/tracking.png">policy/demo_152/tracking.png</a></li>
+<li><a href="policy/demo_176/environment.json">policy/demo_176/environment.json</a></li>
+<li><a href="policy/demo_176/episode.json">policy/demo_176/episode.json</a></li>
+<li><a href="policy/demo_176/final.png">policy/demo_176/final.png</a></li>
+<li><a href="policy/demo_176/initial.png">policy/demo_176/initial.png</a></li>
+<li><a href="policy/demo_176/rollout.mp4">policy/demo_176/rollout.mp4</a></li>
+<li><a href="policy/demo_176/steps.csv">policy/demo_176/steps.csv</a></li>
+<li><a href="policy/demo_176/tracking.png">policy/demo_176/tracking.png</a></li>
+<li><a href="policy/demo_35/environment.json">policy/demo_35/environment.json</a></li>
+<li><a href="policy/demo_35/episode.json">policy/demo_35/episode.json</a></li>
+<li><a href="policy/demo_35/final.png">policy/demo_35/final.png</a></li>
+<li><a href="policy/demo_35/initial.png">policy/demo_35/initial.png</a></li>
+<li><a href="policy/demo_35/rollout.mp4">policy/demo_35/rollout.mp4</a></li>
+<li><a href="policy/demo_35/steps.csv">policy/demo_35/steps.csv</a></li>
+<li><a href="policy/demo_35/tracking.png">policy/demo_35/tracking.png</a></li>
+<li><a href="policy-episodes.csv">policy-episodes.csv</a></li>
+<li><a href="reference/demo_152/environment.json">reference/demo_152/environment.json</a></li>
+<li><a href="reference/demo_152/episode.json">reference/demo_152/episode.json</a></li>
+<li><a href="reference/demo_152/final.png">reference/demo_152/final.png</a></li>
+<li><a href="reference/demo_152/renderer.json">reference/demo_152/renderer.json</a></li>
+<li><a href="reference/demo_152/replay.mp4">reference/demo_152/replay.mp4</a></li>
+<li><a href="reference/demo_152/start-comparison.png">reference/demo_152/start-comparison.png</a></li>
+<li><a href="reference/demo_152/steps.csv">reference/demo_152/steps.csv</a></li>
+<li><a href="reference/demo_152/stored-reference.mp4">reference/demo_152/stored-reference.mp4</a></li>
+<li><a href="reference/demo_152/tracking.png">reference/demo_152/tracking.png</a></li>
+<li><a href="reference/demo_176/environment.json">reference/demo_176/environment.json</a></li>
+<li><a href="reference/demo_176/episode.json">reference/demo_176/episode.json</a></li>
+<li><a href="reference/demo_176/final.png">reference/demo_176/final.png</a></li>
+<li><a href="reference/demo_176/renderer.json">reference/demo_176/renderer.json</a></li>
+<li><a href="reference/demo_176/replay.mp4">reference/demo_176/replay.mp4</a></li>
+<li><a href="reference/demo_176/start-comparison.png">reference/demo_176/start-comparison.png</a></li>
+<li><a href="reference/demo_176/steps.csv">reference/demo_176/steps.csv</a></li>
+<li><a href="reference/demo_176/stored-reference.mp4">reference/demo_176/stored-reference.mp4</a></li>
+<li><a href="reference/demo_176/tracking.png">reference/demo_176/tracking.png</a></li>
+<li><a href="reference/demo_35/environment.json">reference/demo_35/environment.json</a></li>
+<li><a href="reference/demo_35/episode.json">reference/demo_35/episode.json</a></li>
+<li><a href="reference/demo_35/final.png">reference/demo_35/final.png</a></li>
+<li><a href="reference/demo_35/renderer.json">reference/demo_35/renderer.json</a></li>
+<li><a href="reference/demo_35/replay.mp4">reference/demo_35/replay.mp4</a></li>
+<li><a href="reference/demo_35/start-comparison.png">reference/demo_35/start-comparison.png</a></li>
+<li><a href="reference/demo_35/steps.csv">reference/demo_35/steps.csv</a></li>
+<li><a href="reference/demo_35/stored-reference.mp4">reference/demo_35/stored-reference.mp4</a></li>
+<li><a href="reference/demo_35/tracking.png">reference/demo_35/tracking.png</a></li>
+<li><a href="reference-controls.json">reference-controls.json</a></li>
+<li><a href="runtime.json">runtime.json</a></li>
+<li><a href="summary.json">summary.json</a></li></ul>
