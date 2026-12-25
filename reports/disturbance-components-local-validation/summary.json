@@ -1,0 +1,21 @@
+{
+  "tests_run": 160,
+  "tests_passed": 134,
+  "tests_skipped": 26,
+  "new_disturbance_tests_passed": 6,
+  "setup_failure_archive_fixture_passed": true,
+  "cloud_execution_verified": false,
+  "learned_policy_evaluated": false,
+  "main_protocol_locked": false,
+  "initial_shift_ood_verified": false,
+  "source_sha256": {
+    "docs/DISTURBANCE_COMPONENTS.md": "6b87fb05156b7005486aa2e083b32d0de4198d150ccd779a9c776c1faa8cda38",
+    "docs/WORK_LOG.md": "d3ac66c43761621fcb8922d90ffb784278db7fd2995009ef610cf7381aee356c",
+    "notebooks/README.md": "c76d5a36d87d5c992626798725ae9f16567024c82d89d9eb2ea53942dcf804bb",
+    "notebooks/16_disturbance_components.ipynb": "89e948097561a9642c5e99e5798b0e17c3c23e59f35d7bddc74969db8ddaa7ab",
+    "scripts/build_disturbance_notebook.py": "cad110f7c2cd21176357ea4e4d97d41052da15dce75885db6548ec3312d3ed6f",
+    "scripts/probe_disturbances.py": "9ef6be097a8e3a9def66c72fafec885eda0100aae7a87921f984e51918543f67",
+    "src/sg_recover/disturbances.py": "74ddf17fa117bb3c0b39ebe4129852aecf3f32bf796faf853b57a7032776e433",
+    "tests/test_disturbances.py": "2c4bd890a0215368da12ed7304eb4dad4a6e8f3bccd25d119115362f18091825"
+  }
+}

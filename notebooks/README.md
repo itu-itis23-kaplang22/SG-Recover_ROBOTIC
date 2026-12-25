@@ -1,3 +1,7 @@
+## While model access is pending: CPU disturbance mechanics
+
+Use [16_disturbance_components.ipynb](16_disturbance_components.ipynb), Accelerator NONE, Internet on and no inputs. It checks all five scenario components with scripted motion, including one-time faults during physical return, and saves sg-recover-disturbance-probe-report.zip. [Guide and provisional settings](../docs/DISTURBANCE_COMPONENTS.md). No trained policy/score/band is required. Real component execution remains pending until the report is inspected.
+
 ## Run two independent follow-ups in parallel
 
 ## Next: real recovery integration pilot
