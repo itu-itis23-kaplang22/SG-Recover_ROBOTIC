@@ -1,22 +1,12 @@
 # SG-Recover: Score-Guided Recovery for Generative Robot Policies
 
-Current integration: the reviewed training/score/calibration branch and Gonca's verified diagnostics are consolidated on `gonca/recovery-integration`. [Notebook 15](notebooks/15_can_recovery_integration_pilot.ipynb) now prepares the real selected Can policy, fitted scores, calibrated band and physical rewind in a 14-episode nominal pilot. [Instructions](docs/REAL_RECOVERY_PILOT.md). It has not yet run on Kaggle. Contributor-reported training/calibration results are distinguished from independently imported report archives. Full proposal scope is not silently reduced by this Can pilot.
+SG-Recover studies whether a robot can respond to a calibrated failure alarm by physically returning only the robot to an eligible pose and selecting a fresh action chunk using frozen learned scores.
 
-Earlier status snapshots are retained below as historical evidence.
+**Next:** execute [notebook 15](notebooks/15_can_recovery_integration_pilot.ipynb) with the selected Can policy, fitted scores and real calibrated band. Its supplied attempt stopped at input discovery and executed zero episodes. Run the updated first cell until all four input roles are READY, then run the 14-episode nominal integration pilot. [Instructions](docs/REAL_RECOVERY_PILOT.md).
 
-SG-Recover studies how a robot can respond to a failure alarm by returning to an eligible robot pose and selecting a fresh action chunk using scores learned from successful demonstrations.
+**Evidence:** contributor records report 17/20 fresh Can baseline successes at step 10,300, fitted scores and successful alarm calibration; full source outputs still require import. Independently archived evidence verifies demonstration replay and a physical robot-only rewind component. These do not establish a learned recovery advantage. The original Square commitment and the main paired comparison remain unresolved.
 
-**Status:** verified demonstrations, the full image policy, resumable GPU training and modern-simulator pilots are implemented. The latest Can extension reached step 3,500 and improved recorded-observation precision, but both original and extended policies achieved 0/3 in matched live trials. Further training with live tests (notebook 10, December 24) then raised Can to **17 of 20 fresh live starts**, compared with 5 of 20 for the step-3,500 weights on the same starts. Square, learned recovery scores, calibration and the main recovery benchmark remain unresolved. See [current status](STATUS.md) and the [complete Can result](reports/2026-12-18-can-extension-complete/README.md).
-**Status:** notebook 12 completed a matched Can diagnosis: human commands succeeded 3/3, the frozen learned policy 0/3, with no grasp recorded. Image interventions measured a visual-domain effect; the sole cause is unresolved. Score fitting, successful-rollout calibration, live recovery and the main paired benchmark remain outstanding. See the [latest verified result](reports/2026-12-23-can-matched-policy/README.md), [proposal completion audit](docs/PROPOSAL_PROGRESS_AUDIT.md) and [current status](STATUS.md).
-
-| Latest Can comparison | Original | Extended |
-| --- | --- | --- |
-| Global optimizer updates | 1,000 | 3,500 |
-| Position error on the same recorded validation windows | 4.78 cm | 3.22 cm |
-| Rotation error on the same recorded validation windows | 11.28 degrees | 7.95 degrees |
-| Matched live task success | 0/3 | 0/3 |
-
-These offline errors are not task-success rates. All six episode videos, raw predictions, update logs, source identities and English reports are versioned; actual large checkpoints remain in saved Kaggle outputs.
+Use the [finishing plan](docs/FINISHING_PLAN.md), [current status](STATUS.md) and [final report draft](docs/FINAL_REPORT_DRAFT.md). Completed diagnostic notebooks do not need to be rerun. No new training is currently scheduled. [Earlier README snapshot](README_HISTORY.md).
 
 Repository: [itu-itis23-kaplang22/SG-Recover_ROBOTIC](https://github.com/itu-itis23-kaplang22/SG-Recover_ROBOTIC). Python package: `sg-recover`. Repository documentation, authored reports, notebook text and command messages use English.
 
@@ -24,6 +14,8 @@ Repository: [itu-itis23-kaplang22/SG-Recover_ROBOTIC](https://github.com/itu-iti
 
 | Document | Purpose |
 |---|---|
+| [Finishing plan](docs/FINISHING_PLAN.md) | Current execution gates and submission criteria |
+| [Final report draft](docs/FINAL_REPORT_DRAFT.md) | Evidence-backed manuscript and visibly pending experimental results |
 | [Project plan](PROJECT_PLAN.md) | Milestones, acceptance criteria and remaining work |
 | [Current status](STATUS.md) | Completed work and the next concrete step |
 | [Architecture](docs/ARCHITECTURE.md) | Recovery logic, clocks, interfaces and action conventions |
@@ -42,12 +34,12 @@ Repository: [itu-itis23-kaplang22/SG-Recover_ROBOTIC](https://github.com/itu-iti
 
 ## Verified so far
 
-- **69 local tests pass**, covering recovery/statistics, data integrity, action conventions, reports, continuation clocks, exact comparison pairing and real subprocess success/failure preservation with explicit replacement child fixtures. These fixtures are not GPU or robot results. The original 19 core checks also passed in Linux/Python 3.12.
+- **Latest local suite: 160 tests run, 134 passed and 26 skipped.** These are implementation checks, not GPU task outcomes. The [validation record](reports/disturbance-components-local-validation/summary.json) also records the handled-setup-failure archive check. The original 19 core checks passed in Linux/Python 3.12.
 - **175 synthetic episode checks** cover seven methods, five conditions and five seeds. These use a software fixture, not robot physics or trained models.
 - **Can and Square physics/camera checks** each completed 100 control steps with two 84x84 cameras and a maximum pose-hold error below 1 cm after correcting the orientation frame. The renderer was Mesa llvmpipe through EGL.
 - Failed setup attempts, a native OSMesa crash and the earlier body-frame control error are preserved in the [simulator validation report](reports/2026-12-15-simulator-validation/README.md).
 
-Actual GPU initial training, the exact serialized continuation gate and the Can step-3,500 extension also completed. The matched live pilot remains unsuccessful; no recovery advantage is established.
+Actual GPU initial training, the exact serialized continuation gate and the Can step-3,500 extension also completed. The old step-3,500 matched live pilot was unsuccessful; later selected-model success is contributor-reported above. No recovery advantage is established.
 
 ## Repository layout
 

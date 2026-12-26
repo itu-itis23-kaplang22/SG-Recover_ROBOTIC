@@ -1,3 +1,7 @@
+# Evidence for the final submission
+
+Use the [final report draft](../docs/FINAL_REPORT_DRAFT.md) for cross-report synthesis and the [finishing plan](../docs/FINISHING_PLAN.md) for missing experimental outputs. Existing dated reports retain their own chronology and raw files. The selected step-10,300 policy, fitted scores and real alarm calibration are contributor-reported until their complete reports are imported; no integrated learned-recovery advantage is established.
+
 # Validation and experiment reports
 
 This directory contains small, persistent evidence intended for Git. Raw working runs are additionally retained under the ignored `runs/` directory.

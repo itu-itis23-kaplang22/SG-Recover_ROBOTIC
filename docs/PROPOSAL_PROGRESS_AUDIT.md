@@ -1,3 +1,15 @@
+# Current proposal-completion checkpoint
+
+The detailed notebook-12 audit below is historical, including its 45% estimate and separate task assignments. Use the [finishing plan](FINISHING_PLAN.md) for current execution. Gonca owns all remaining work.
+
+Since that audit: contributor records report a useful selected Can model, fitted logpZO/RND and real alarm calibration; their full cloud evidence still needs import. Notebook 14 physically passed robot-only rewind. Notebook 13's supplied appearance comparison was incomplete because its recorded-appearance worker failed before simulation; its error is documented and corrected, with no completed paired appearance conclusion. Notebook 15 wires the real selected policy, scores, band and live adapter, but the supplied attempt stopped at input discovery with zero episodes. Notebook 16 prepares five disturbance components; its cloud outcome is pending.
+
+The central scientific question is still unanswered: no integrated learned-recovery gain or paired main benchmark has been demonstrated. The original Square task, declared scope, locked perturbations and sample count remain completion issues. Do not replace an old work estimate with an unsupported new percentage.
+
+---
+
+## Historical audit at notebook 12
+
 # Proposal commitments versus verified project evidence
 
 Assessment after notebook 12 run `20261223T184726744729Z`. Source: the preserved five-page [proposal](../source/proposal.pdf) and [LaTeX source](../source/main.tex). This audit covers the current local Gonca branch and supplied evidence, not unseen collaborator GPU runs. Notebook 12 completed its diagnosis but did not establish learned task success or recovery gains. [Imported result](../reports/2026-12-23-can-matched-policy/README.md).

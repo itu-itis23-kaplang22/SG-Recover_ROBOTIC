@@ -1,12 +1,14 @@
 # End-to-end project plan
 
+Current execution is defined by the [finishing plan](docs/FINISHING_PLAN.md). Gonca owns the remaining work. The milestone ledger below distinguishes implemented components, contributor-reported results and actual integrated execution.
+
 ## Research objective
 
 An alarm alone does not recover a failed manipulation. SG-Recover returns only the robot to an eligible pose and ranks fresh action chunks using frozen scores learned from successful demonstrations. It does not train a separate recovery controller.
 
 The primary question is whether score-guided selection improves task success over blind retry and compute-matched random selection under identical retry and cumulative-step budgets. Secondary questions examine failed-attempt avoidance and the successes lost or retries saved by early abort.
 
-**Scope since December 24, 2026:** the final experiments use Can only, and Square is future work ([decision 0006](docs/decisions/0006-can-only-and-alarm-calibration.md)). Passages below that mention both tasks describe the original plan.
+**Scope checkpoint:** current integration and contributor configuration focus on Can. The contributor proposed deferring Square ([decision 0006](docs/decisions/0006-can-only-and-alarm-calibration.md)); owner agreement remains pending in that decision. The original proposal includes both tasks. Explicitly declare the delivery scope before main evaluation.
 
 ## Milestones and acceptance criteria
 
@@ -16,14 +18,14 @@ The primary question is whether score-guided selection improves task success ove
 | 2 | Recovery/calibration/ranking core | Behavioral tests pass; synthetic end-to-end run writes evidence | Initial version complete |
 | 3 | Source pin and simulator/training environments | Both tasks render and run 100 control steps | Modern physics/cameras pass; legacy/training compatibility pending |
 | 4 | Dataset preparation | 200 successful demonstrations/task, hashes, schema and 160/40 split | Data and input cloud audits passed; recorded evidence retained |
-| 5 | Policy and score training | Configs, checkpoints, curves and held-out validation recorded | Initial policy stage: both tasks completed 1,000 steps and continuation tests; weights external, score training pending |
-| 6 | Real adapters and rewind | Policy equivalence, robot-only rewind and history refresh validated | Pending |
-| 7 | Perturbations and band calibration | Fixed disturbances and 100+100 successful calibration rollouts/task | Can band calibrated; disturbances pending |
+| 5 | Policy and score training | Configs, checkpoints, curves and held-out validation recorded | Initial training archived; selected Can step 10,300 and fitted scores contributor-reported; raw final evidence import pending |
+| 6 | Real adapters and rewind | Physical motion and integrated learned-policy behavior validated | Physical component passed; real-policy adapter implemented; integrated pilot execution pending |
+| 7 | Perturbations and band calibration | Fixed disturbances and 100+100 successful calibration rollouts/task | Can band contributor-reported; five disturbance components implemented/tested locally; real output, learned integration and protocol lock pending |
 | 8 | Throughput pilot | Episodes/hour, VRAM and cost recorded on separate seeds | Pending |
 | 9 | Lock experiment design | Disturbances, seeds, N and config hash frozen before main results | Pending |
-| 10 | Paired main evaluation | 7,000 episodes, or prespecified 3,500-episode fallback | Pending |
-| 11 | Analysis and ablations | Intervals, 24-test Holm family, detector and abort analyses | Pending |
-| 12 | Final deliverables | Data-backed English report, slides, videos and reproduction guide | Pending |
+| 10 | Paired main evaluation | Original two-task 7,000/3,500; Can-only 3,500/1,750 requires explicit scope decision | Pending |
+| 11 | Analysis and ablations | Paired intervals, scope-dependent Holm family, detector and abort analyses | Pending main outcomes |
+| 12 | Final deliverables | Data-backed English report, slides, videos and reproduction guide | Evidence-backed draft prepared; main result tables and final media pending |
 
 ## Environment and data
 

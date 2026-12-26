@@ -1,3 +1,11 @@
+# Current Kaggle execution priority
+
+**Run notebook 15 next** after its four input roles are READY. [Input list and finishing sequence](../docs/FINISHING_PLAN.md). Do not rerun training or old diagnostics to complete this gate. The original supplied notebook-15 attempt executed zero episodes because input discovery failed.
+
+Notebook 16 is optional CPU-only mechanics work while inputs are unavailable; no Dataset/model input is required for it. It is not a prerequisite to opening notebook 15. Gonca owns the remaining work.
+
+The notebook catalogue and milestone instructions below are retained for reproduction. Older parallel assignments, next-step headings and pending statements describe their own historical stage.
+
 ## While model access is pending: CPU disturbance mechanics
 
 Use [16_disturbance_components.ipynb](16_disturbance_components.ipynb), Accelerator NONE, Internet on and no inputs. It checks all five scenario components with scripted motion, including one-time faults during physical return, and saves sg-recover-disturbance-probe-report.zip. [Guide and provisional settings](../docs/DISTURBANCE_COMPONENTS.md). No trained policy/score/band is required. Real component execution remains pending until the report is inspected.
