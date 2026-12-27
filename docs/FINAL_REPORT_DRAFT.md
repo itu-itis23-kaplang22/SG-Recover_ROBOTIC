@@ -42,7 +42,7 @@ The design uses at most two rewinds, a minimum checkpoint age of 16 control step
 | `random_k` | K scored candidates with uniformly random selection |
 | `sg_recover` | K candidates, lowest score selected |
 | `failure_aware` | Score-guided selection with failed-chunk penalty |
-| `early_abort` | Failure-aware recovery with the early-abort rule |
+| `early_abort` | Score-guided recovery with the early-abort rule; no failed-chunk penalty |
 
 The implementation follows the pinned upstream RND reduction (sum of per-step L2 distances), while the proposal writes a squared norm. This deviation must be stated. The frozen-policy conformal false-alarm guarantee does not transfer unchanged to intervention or disturbance trajectories.
 

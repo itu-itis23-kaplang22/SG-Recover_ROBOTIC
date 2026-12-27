@@ -14,6 +14,7 @@ Repository: [itu-itis23-kaplang22/SG-Recover_ROBOTIC](https://github.com/itu-iti
 
 | Document | Purpose |
 |---|---|
+| [Submission checklist](docs/SUBMISSION_CHECKLIST.md) | Required formats, controlled ablations and evidence checks |
 | [Finishing plan](docs/FINISHING_PLAN.md) | Current execution gates and submission criteria |
 | [Final report draft](docs/FINAL_REPORT_DRAFT.md) | Evidence-backed manuscript and visibly pending experimental results |
 | [Project plan](PROJECT_PLAN.md) | Milestones, acceptance criteria and remaining work |

@@ -2,6 +2,10 @@
 
 This is the current execution plan. Earlier notebook instructions and work estimates describe their own milestones. Gonca owns the remaining work. The objective is a defensible measured comparison and a reproducible submission.
 
+## Required delivery formats
+
+The course requires a **5–8 page LaTeX IEEE Conference report PDF**, a **maximum seven-minute presentation video with every member participating**, an accessible YouTube link in a **.txt**, **slides as PDF**, and the complete **codebase as one ZIP**. Detailed individual contributions and all required report sections are mandatory. The Markdown manuscript is a working draft, not an accepted final report format. See the [submission checklist and controlled ablation contrasts](SUBMISSION_CHECKLIST.md).
+
 ## Immediate action
 
 Use the updated [notebook 15](../notebooks/15_can_recovery_integration_pilot.ipynb), not another training notebook. Attach these four input roles:
