@@ -42,14 +42,20 @@ def build_runner():
 COLAB = '''
 import os
 IN_COLAB = 'KAGGLE_KERNEL_RUN_TYPE' not in os.environ and 'COLAB_RELEASE_TAG' in os.environ
+INPUT_ROOT = '/content/sg-recover-inputs' if IN_COLAB else '/kaggle/input'  # Colab's own /kaggle/input is read-only
 if IN_COLAB:
     import shutil, subprocess, threading, time
     from pathlib import Path
     from google.colab import drive
     drive.mount('/content/drive')            # Google asks you to allow this
     import kagglehub
-    kagglehub.login()                        # Enter your own Kaggle token here
-    inputs, saved = Path('/kaggle/input'), Path('/content/drive/MyDrive/sg-recover')
+    try: kagglehub.whoami()
+    except Exception:
+        from getpass import getpass
+        from kagglehub.config import set_kaggle_api_token
+        set_kaggle_api_token(getpass('Paste your Kaggle API token (it stays hidden), then press Enter: ').strip())
+        kagglehub.whoami()
+    inputs, saved = Path(INPUT_ROOT), Path('/content/drive/MyDrive/sg-recover')
     inputs.mkdir(parents=True, exist_ok=True); Path('/kaggle/working').mkdir(parents=True, exist_ok=True); saved.mkdir(exist_ok=True)
     def fetch(name, download):
         if not (inputs/name).exists(): shutil.copytree(download(), inputs/name)
@@ -58,7 +64,7 @@ if IN_COLAB:
     for name in ('sg-10-fast-can-training', 'sg-09-can-score-fitting', 'sg-13-can-alarm-calibration'):
         fetch(name, lambda name=name: kagglehub.notebook_output_download('busraas6/'+name))
     # Render with Mesa on the CPU, as on Kaggle, where the alarm was calibrated.
-    subprocess.run('apt-get -qq update && apt-get -qq install -y libegl1 libegl-mesa0 libgl1-mesa-dri libgles2 libopengl0', shell=True, check=True)
+    subprocess.run('apt-get -qq update && apt-get -qq install -y libegl1 libegl-mesa0 libgl1-mesa-dri libgles2 libopengl0 libegl-dev libgl-dev', shell=True, check=True)
     mesa = Path('/usr/share/glvnd/egl_vendor.d/50_mesa.json')
     if not mesa.exists(): raise RuntimeError('Mesa renderer is missing')
     os.environ['__EGL_VENDOR_LIBRARY_FILENAMES'] = str(mesa)
@@ -106,14 +112,15 @@ protocol.update(seeds=list(range(first_seed,first_seed+SEEDS_PER_CONDITION)),max
 MODE = 'main' if IN_COLAB else 'repair'  # 'repair': the two corrected conditions on notebook 17's five starts. 'main': all five conditions on new starts. 'ablations': notebook 19's twelve variants.
 SEEDS_PER_CONDITION = dict(repair=5,main=50,ablations=5)[MODE]
 MAX_RUN_HOURS = 4.0 if MODE=='repair' else 5.0
-GPU_WORKERS = max(2,min(8,os.cpu_count()*2//3)) if IN_COLAB else 4  # Robot processes in total, shared over the GPUs
+GPU_WORKERS = max(2,min(12,os.cpu_count()*2//3)) if IN_COLAB else 4  # Robot processes in total, shared over the GPUs
 RESUME_RUN = None  # A saved notebook-20 run folder, to continue it with the same settings
-'''+replaced(renamed(first), ('GPU_WORKERS not in (1,2)', 'not 1<=GPU_WORKERS<=12'))
+'''+replaced(renamed(first), ('GPU_WORKERS not in (1,2)', 'not 1<=GPU_WORKERS<=12'),
+        ("['discover_inputs']('/kaggle/input',", "['discover_inputs'](INPUT_ROOT,"))
     setup = replaced(codes[1][codes[1].index('SETUP_OK=False'):], ('\n    SETUP_OK=True\n', '''
     try: print(command([python, '-c', 'import mujoco; c=mujoco.GLContext(64,64); c.make_current(); from OpenGL import GL; print("Renderer:", GL.glGetString(GL.GL_RENDERER).decode())'], env=dict(environment, MUJOCO_EGL_DEVICE_ID='0'))[-200:])
     except Exception as error: print('Renderer name unavailable:', str(error)[-200:])
     SETUP_OK=True
-'''))
+'''), ("Path('/kaggle/input').rglob", 'Path(INPUT_ROOT).rglob'))
 
     cells = []
     def cell(kind, text):
@@ -130,7 +137,7 @@ Replaces the `object_displacement` and `gripper_open` results of notebooks 17 an
 - `MODE='main'` (default on Colab): five conditions, seven methods, up to 50 new starts, **1,750 episodes planned**, at most five hours. It works through complete starts in order and stops only on time, never on results. Report the number of starts actually completed.
 - `MODE='ablations'`: notebook 19's twelve variants (number of candidates, failure penalty, checkpoint age, early abort), five conditions, five starts, **300 episodes**.
 
-On Colab, choose a GPU runtime with High-RAM, run all cells, allow Google Drive and enter your own Kaggle token when asked. The report is copied to `MyDrive/sg-recover` every five minutes.
+On Colab, choose a GPU runtime with High-RAM, run all cells, allow Google Drive and paste your own Kaggle API token when asked. The report is copied to `MyDrive/sg-recover` every five minutes.
 
 | Disturbance | Before | Now |
 | --- | --- | --- |

@@ -125,9 +125,10 @@ class CorrectedPlanTests(unittest.TestCase):
                     work, inputs, scope = Path(temporary)/'work', Path(temporary)/'inputs', {}; work.mkdir(); inputs.mkdir()
                     with patch.dict(sys.modules, {'IPython': ipython, 'IPython.display': display}), contextlib.redirect_stdout(io.StringIO()), \
                             patch('subprocess.run', side_effect=AssertionError('No setup without inputs')):
-                        exec(codes[0], scope); self.assertFalse(scope['IN_COLAB'])
+                        exec(codes[0], scope); self.assertEqual((scope['IN_COLAB'], scope['INPUT_ROOT']), (False, '/kaggle/input'))
+                        scope['INPUT_ROOT'] = str(inputs)
                         code = codes[1].replace("MODE = 'main' if IN_COLAB else 'repair'", f"MODE = '{mode}'", 1)
-                        exec(code.replace("'/kaggle/working'", repr(str(work))).replace("'/kaggle/input'", repr(str(inputs))), scope)
+                        exec(code.replace("'/kaggle/working'", repr(str(work))), scope)
                         plan = scope['protocol']
                         self.assertEqual(plan, make_protocol(mode=mode, seeds_per_condition=len(plan['seeds']), max_hours=plan['max_hours'],
                                                              workers=plan['workers'], source_hashes=plan['source_hashes']))
@@ -136,6 +137,35 @@ class CorrectedPlanTests(unittest.TestCase):
                     with ZipFile(work/'sg-recover-corrected-disturbances-report.zip') as archive:
                         self.assertIn('runtime-code/run_can_corrected.py', archive.namelist()); self.assertIn('setup-error.json', archive.namelist())
                 finally: os.chdir(before)
+
+
+    def test_colab_cell_waits_for_the_token_and_writes_outside_the_read_only_input_folder(self):
+        notebook = json.loads((ROOT/'notebooks/20_can_corrected_disturbances.ipynb').read_text(encoding='utf-8'))
+        codes = [c['source'] for c in notebook['cells'] if c['cell_type'] == 'code']
+        self.assertEqual(sum(code.count("'/kaggle/input'") for code in codes), 1)  # only the Kaggle default of INPUT_ROOT
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); downloaded = root/'downloaded'; downloaded.mkdir(); (downloaded/'x.txt').write_text('x')
+            drive_root, mesa = root/'drive', root/'mesa.json'; drive_root.mkdir(); mesa.write_text('{}')
+            tokens, names = [], []
+            def whoami():
+                if not tokens: raise RuntimeError('Not signed in')
+            def download(name):
+                self.assertEqual(tokens, ['token']); names.append(name); return str(downloaded)
+            module = lambda name, **values: types.ModuleType(name) if not values else vars(m := types.ModuleType(name)).update(values) or m
+            drive = types.SimpleNamespace(mount=lambda path: None)
+            modules = {'google': module('google'), 'google.colab': module('google.colab', drive=drive),
+                       'kagglehub': module('kagglehub', whoami=whoami, dataset_download=download, notebook_output_download=download),
+                       'kagglehub.config': module('kagglehub.config', set_kaggle_api_token=tokens.append)}
+            code = codes[0].replace("'/content/sg-recover-inputs'", repr(str(root/'inputs'))).replace("'/kaggle/working'", repr(str(root/'working')))
+            code = code.replace("'/content/drive/MyDrive/sg-recover'", repr(str(drive_root/'sg'))).replace("'/usr/share/glvnd/egl_vendor.d/50_mesa.json'", repr(str(mesa)))
+            environment = {k: v for k, v in os.environ.items() if k != 'KAGGLE_KERNEL_RUN_TYPE'} | {'COLAB_RELEASE_TAG': 'test'}
+            scope = {}
+            with patch.dict(sys.modules, modules), patch.dict(os.environ, environment, clear=True), patch('getpass.getpass', return_value=' token '), \
+                    patch('subprocess.run') as install, patch('threading.Thread') as copies, contextlib.redirect_stdout(io.StringIO()):
+                exec(code, scope); exec(code, scope)  # running the cell twice is fine
+                self.assertEqual(os.environ['__EGL_VENDOR_LIBRARY_FILENAMES'], str(mesa))
+            self.assertTrue(scope['IN_COLAB']); self.assertEqual((tokens, len(names)), (['token'], 4)); self.assertTrue(install.called and copies.called)
+            self.assertEqual(len(list((root/'inputs').glob('*/x.txt'))), 4)
 
 
 if __name__ == '__main__': unittest.main()
