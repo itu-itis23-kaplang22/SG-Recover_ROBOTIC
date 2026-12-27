@@ -1,3 +1,10 @@
+## Independent experimental work: Square 18 and remaining Can experiments 19
+
+- [18_square_training_pipeline.ipynb](18_square_training_pipeline.ipynb): prepared Dataset + full SG-04 Square output, GPU/Internet. Replay gate, two-hour continuation, ten fresh paired confirmation starts, then Square-only score fitting and 200-success calibration if the declared promotion gate passes. [Guide](../docs/SQUARE_PIPELINE.md). No Can band reuse; no Square recovery-benchmark claim.
+- [19_can_parameter_ablations.ipynb](19_can_parameter_ablations.ipynb): same four Can inputs as 17, fresh seeds, 180 planned K/lambda/age/abort episodes by default. Optional separate MODE=main selects the fresh-seed 1,750-episode Can fallback grid; actual quota/time must support it. [Guide](../docs/EXTENDED_EXPERIMENTS.md). No duplicate 17 starts.
+
+Run 18 alongside 17 only if Kaggle grants the GPU session; queue 19 when a slot is free. All notebooks save handled failures and keep actual completion counts. New GPU execution remains pending.
+
 ## Latest result and next run
 
 Notebook 15 now completed 14/14 nominal episodes on two starts with no errors, alarms or rewinds. [Verified result](../reports/2026-12-27-real-recovery-nominal-pilot/README.md). Next use [17_can_comparison_ablation.ipynb](17_can_comparison_ablation.ipynb), same four inputs, GPU T4 x2 and Internet, for the exploratory disturbed comparison. Real recovery/ablation effects remain unmeasured. Preparation-time pending statements below retain their own chronology.

@@ -1,0 +1,30 @@
+{
+  "tests_run": 179,
+  "tests_passed": 153,
+  "tests_skipped": 26,
+  "new_square_tests": 6,
+  "new_extended_experiment_tests": 4,
+  "missing_input_archival_fixture_passed": true,
+  "both_extended_modes_match_validated_protocol": true,
+  "square_parent_and_named_object_separation_verified": true,
+  "can_notebook17_runtime_unchanged": true,
+  "gpu_training_executed": false,
+  "real_dataset_read_in_component_check": false,
+  "trained_square_success_established": false,
+  "completed_square_band_established": false,
+  "completed_parameter_ablation_results": false,
+  "source_sha256": {
+    "src/sg_recover/square_scene.py": "b8afff5ab13b6ae9395ccf667a14094e80238f2643082d52fc842261b086fec3",
+    "scripts/square_evaluator.py": "a20ec556ee0a50606a662a0a1a9ee950b2578199444434ea3a99e21e0637a53f",
+    "scripts/train_square_fast.py": "978cac6dacdc4a3462125490edacf044e4b6cfb6b07c4d092e084e666577a822",
+    "scripts/collect_square_calibration.py": "bf027ce0d475427a5eaf11378e1e4ef7f0e61cb199770f6cd30270afcf829634",
+    "scripts/build_square_pipeline_notebook.py": "654b6268f66cd3bb106c1e7afb7f2452140338243fe77ec1515aa36ddfaa0fa7",
+    "notebooks/18_square_training_pipeline.ipynb": "565d47dc825c2d655f2d00909f416e7ce0c08ef070b24e9a3bba24206b2b54d1",
+    "src/sg_recover/extended_records.py": "b88f2bd648b83efd9b111cb9c71f8ce94b3b00c0dc9c5830462d4f5d12cf418e",
+    "scripts/run_can_extended.py": "10156fb7d9455b2824b40e5eb854b5fb96931e0547a1d1437ad17c26642e9f11",
+    "scripts/build_extended_experiments_notebook.py": "1bab682cdc6648b346ddb3956bbd70a9984d91ea3748044fe4a5cdab4243b7f2",
+    "notebooks/19_can_parameter_ablations.ipynb": "e29f9b4702d180f9f7fd0763581e66fd30395f9059f565a1857d6352a66673b9",
+    "tests/test_square_pipeline.py": "d515b156083fecdfe60236eb3ef2baa4169f5510632ab90888634797e8f80f6d",
+    "tests/test_extended_experiments.py": "e9c7abf7a4cf171ee1203202ca882242d8fbf1f362773212087d5d5680aafd26"
+  }
+}

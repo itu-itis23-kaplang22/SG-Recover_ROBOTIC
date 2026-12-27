@@ -1,3 +1,7 @@
+## Later owner scope update
+
+The owner explicitly requested reopening Square and the remaining parameter experiments before final reporting. [Decision 0007](0007-reopen-square-and-parameter-experiments.md) records the new work. The earlier Can-only recommendation below is historical, not evidence that the owner approved omitting Square. The already completed Can calibration rules/results remain unchanged.
+
 # Decision 0006: Can-only experiments and alarm calibration for runs of different lengths
 
 Date: December 24, 2026. Status: Can-only scope chosen by Büşra; Gonca's agreement is pending. Alarm calibration and the ranking check ran on December 24, after these rules were fixed; see Results.

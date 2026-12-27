@@ -1,3 +1,7 @@
+## Owner-directed experimental expansion
+
+Before reporting, the owner requested Square and the remaining parameter experiments. [Notebook 18](../notebooks/18_square_training_pipeline.ipynb) prepares the separate Square model/score/calibration gates; [notebook 19](../notebooks/19_can_parameter_ablations.ipynb) prepares independent Can parameter ablations and an optional larger fresh-seed grid. The earlier recommendation to stop expanding tasks is superseded for these explicitly requested experiments. No result or runtime guarantee is implied. [Scope decision](decisions/0007-reopen-square-and-parameter-experiments.md).
+
 # Finish the project: remaining decisions and execution gates
 
 This is the current execution plan. Earlier notebook instructions and work estimates describe their own milestones. Gonca owns the remaining work. The objective is a defensible measured comparison and a reproducible submission.

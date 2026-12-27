@@ -1,6 +1,6 @@
 # Current project status
 
-The next execution is the **disturbed real-policy comparison and component ablations in notebook 17**. Notebook 15 completed all 14 nominal episodes successfully, with no alarms or rewinds. No further Can training or rerun of completed diagnostic notebooks is currently scheduled. Gonca owns all remaining work. [Finishing plan and acceptance gates](docs/FINISHING_PLAN.md).
+The owner reports **notebook 17 running**. The next independent execution is **Square notebook 18**, with **notebook 19** prepared for the remaining Can parameter ablations or a separately budgeted larger grid. [Parallel experimental instructions](docs/SQUARE_PIPELINE.md). Notebook 15 completed all 14 nominal episodes successfully, with no alarms or rewinds. No further Can training or rerun of completed diagnostic notebooks is currently scheduled. Gonca owns all remaining work. [Finishing plan and acceptance gates](docs/FINISHING_PLAN.md).
 
 ## Evidence and readiness
 
@@ -15,7 +15,7 @@ The next execution is the **disturbed real-policy comparison and component ablat
 | Main comparison | Seven methods and statistical utilities exist | Measure full recovery throughput; lock scope/settings/seeds/N; execute paired evaluation |
 | Final deliverables | Evidence-backed English report draft prepared | Fill audited experiment tables, then produce slides, selected videos and release index |
 
-Latest local suite: 169 tests run, 143 passed, 26 skipped. This is software validation, not a learned recovery success rate. [Validation record](reports/comparison-ablation-local-validation/summary.json).
+Latest local suite: 179 tests run, 153 passed, 26 skipped. This is software validation, not a learned recovery success rate. [Validation record](reports/parallel-experiments-local-validation/summary.json).
 
 ## Immediate Kaggle action
 
@@ -27,6 +27,6 @@ Inspect the first disturbed blocks for errors, alarms, actual rewind/candidate/m
 
 No integrated recovery advantage has been demonstrated. The baseline model's reported success does not establish that SG-Recover improves it. A controlled negative comparison is a valid research outcome; missing measurements are not results.
 
-The original proposal includes Square as well as Can. Current integration and contributor config focus on Can, but the final scope decision and deviation must be explicit before main evaluation. The original two-task proposal is not complete. No new percentage is assigned: component readiness, executed results and remaining gates are more useful than notebook count.
+The owner explicitly reopened Square and the remaining parameter experiments. The new Square baseline/score/calibration pipeline is prepared; the eventual Square recovery benchmark still depends on a successful model and separate valid artifacts. Active Can configs are not silently treated as two-task execution. [Scope update](docs/decisions/0007-reopen-square-and-parameter-experiments.md). The original two-task proposal is not complete. No new percentage is assigned: component readiness, executed results and remaining gates are more useful than notebook count.
 
 See the [final report draft](docs/FINAL_REPORT_DRAFT.md), [proposal commitment audit](docs/PROPOSAL_PROGRESS_AUDIT.md) and [historical status snapshots](STATUS_HISTORY.md). Earlier percentages, old-policy 0/3 results and separate contributor task assignments remain historical records.
