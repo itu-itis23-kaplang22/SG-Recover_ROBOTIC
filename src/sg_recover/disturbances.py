@@ -10,6 +10,7 @@ class ProbeDisturbances:
     """Provisional component-test values; not a locked benchmark protocol."""
     onset:int=48
     gripper_duration:int=4
+    object_onset:int|None=None  # None preserves the original component-probe clock.
     object_translation:tuple=(0.,.04,0.)
     initial_translation:tuple=(.04,0.,0.)
     camera_up:float=.10
@@ -19,6 +20,8 @@ class ProbeDisturbances:
     def __post_init__(self):
         if not isinstance(self.onset,int) or self.onset<0 or not isinstance(self.gripper_duration,int) or self.gripper_duration<1:
             raise ValueError('Nonnegative onset and positive gripper duration required')
+        if self.object_onset is not None and (not isinstance(self.object_onset,int) or self.object_onset<0):
+            raise ValueError("Object onset must be a nonnegative physical step")
         for vector in (self.object_translation,self.initial_translation):
             if np.shape(vector)!=(3,) or not np.isfinite(vector).all():raise ValueError('Finite 3D translations required')
         if not np.isfinite(self.camera_up) or self.camera_up<=0:raise ValueError('Positive camera shift required')
@@ -71,7 +74,7 @@ class DisturbedCanScene:
         if not self.initialized:raise RuntimeError('Reset the scene once before stepping')
         requested=np.asarray(action,dtype=float)
         if requested.shape!=(7,) or not np.isfinite(requested).all():raise ValueError('Finite physical 7D command required')
-        if self.condition=='object_displacement' and not self.fired and self.steps==self.config.onset:
+        if self.condition=='object_displacement' and not self.fired and self.steps==(self.config.onset if self.config.object_onset is None else self.config.object_onset):
             self._move_can(np.asarray(self.config.object_translation),'one_time_object_displacement');self.fired=True
         applied=requested.copy()
         if self.condition=='gripper_open':

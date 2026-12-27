@@ -325,7 +325,7 @@ def main():
     protocol=json.loads(args.protocol.read_text())
     from sg_recover.comparison_records import make_protocol
     expected=make_protocol(seeds_per_condition=len(protocol['seeds']),max_hours=protocol['max_hours'],
-        workers=protocol['workers'],source_hashes=protocol['source_hashes'])
+        workers=protocol['workers'],source_hashes=protocol['source_hashes'],correction_only=protocol['correction_only'])
     if protocol!=expected:raise ValueError('Unsupported or altered protocol; rebuild before observing outcomes')
     if args.worker>=0:
         try:worker(args,protocol)

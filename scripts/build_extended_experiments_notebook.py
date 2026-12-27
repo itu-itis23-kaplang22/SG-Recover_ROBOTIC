@@ -20,8 +20,8 @@ replace_once("result=run_episode(adapter,models,band,Method(method),job['seed'],
     "result=run_episode(adapter,models,band,Method(protocol['variants'][method]['method']),job['seed'],job['condition'],Config(**protocol['variants'][method]['config']))")
 replace_once("atomic_json(folder/'in-progress.json',row)",
     "row['variant_configuration']=protocol['variants'][method]\n        atomic_json(folder/'in-progress.json',row)")
-replace_once("workers=protocol['workers'],source_hashes=protocol['source_hashes'])",
-    "workers=protocol['workers'],source_hashes=protocol['source_hashes'],mode=protocol['mode'])")
+replace_once("workers=protocol['workers'],source_hashes=protocol['source_hashes'],correction_only=protocol['correction_only'])",
+    "workers=protocol['workers'],source_hashes=protocol['source_hashes'],correction_only=protocol['correction_only'],mode=protocol['mode'])")
 replace_once("len(jobs(protocol))*7", "len(jobs(protocol))*len(protocol['methods'])")
 runtime=runtime.replace('all four predeclared contrasts','all predeclared contrasts')
 replace_once("sum(e.get('selection_mode')=='failure_aware' and e.get('failed_counterparts',0)>0 for e in actions)",
@@ -64,7 +64,7 @@ start=init.index('protocol=dict(PROTOCOL_TEMPLATE');end=init.index('\nif RESUME_
 init=init[:start]+r'''
 protocol=dict(PROTOCOL_TEMPLATE)
 if MODE=='main':
-    protocol['mode']='main';protocol['kind']='can_extended_experiments_v1';protocol['scope']='can_fresh_seed_larger_grid'
+    protocol['mode']='main';protocol['kind']='can_extended_experiments_v2';protocol['scope']='can_fresh_seed_larger_grid'
     protocol['methods']=['policy','detect_stop','blind_retry','random_k','sg_recover','failure_aware','early_abort']
     standard=PROTOCOL_TEMPLATE['variants']['sg_k8']['config']
     protocol['variants']={name:dict(method=name,config=dict(standard)) for name in protocol['methods']}
@@ -96,3 +96,14 @@ cell('code',codes[-1])
 target=root/'notebooks/19_can_parameter_ablations.ipynb'
 target.write_text(json.dumps(dict(cells=cells,metadata=base['metadata'],nbformat=4,nbformat_minor=5),indent=1,ensure_ascii=False)+'\n',encoding='utf-8',newline='\n')
 print(target)
+
+# Dedicated rerun: preserve old outputs; never resume a different protocol.
+correction=json.loads(target.read_text(encoding='utf-8'))
+for c in correction['cells']:
+    if c['cell_type']=='code' and 'PROTOCOL_TEMPLATE =' in c['source']:
+        marker='\nif RESUME_RUN:'
+        c['source']=c['source'].replace(marker,"\nprotocol['conditions']=['object_displacement','gripper_open']\nprotocol['correction_only']=True"+marker,1)
+correction['cells'][0]['source']='# Corrected two-condition rerun — physical timing v2\n\nObject displacement: physical step 24. Gripper fault: physical steps 48–55 (eight commands). Same seeds, methods, models and budgets; only these two conditions are rerun. RESUME_RUN must be None for the first v2 run. Preserve all original evidence. This replay-informed correction must be disclosed; it is not an independent confirmatory experiment.\n\n'+correction['cells'][0]['source']
+correction_target=target.with_name(target.stem+'_timing_v2.ipynb')
+correction_target.write_text(json.dumps(correction,indent=1,ensure_ascii=False)+'\n',encoding='utf-8')
+print(correction_target)

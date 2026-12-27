@@ -134,3 +134,14 @@ target=root/'notebooks/17_can_comparison_ablation.ipynb'
 target.write_text(json.dumps(dict(cells=cells,metadata=dict(kernelspec=dict(display_name='Python 3',language='python',name='python3'),
     language_info=dict(name='python'),accelerator='GPU'),nbformat=4,nbformat_minor=5),indent=1,ensure_ascii=False)+'\n',encoding='utf-8',newline='\n')
 print(target)
+
+# Dedicated rerun: preserve old outputs; never resume a different protocol.
+correction=json.loads(target.read_text(encoding='utf-8'))
+for c in correction['cells']:
+    if c['cell_type']=='code' and 'PROTOCOL_TEMPLATE =' in c['source']:
+        marker='\nif RESUME_RUN:'
+        c['source']=c['source'].replace(marker,"\nprotocol['conditions']=['object_displacement','gripper_open']\nprotocol['correction_only']=True"+marker,1)
+correction['cells'][0]['source']='# Corrected two-condition rerun — physical timing v2\n\nObject displacement: physical step 24. Gripper fault: physical steps 48–55 (eight commands). Same seeds, methods, models and budgets; only these two conditions are rerun. RESUME_RUN must be None for the first v2 run. Preserve all original evidence. This replay-informed correction must be disclosed; it is not an independent confirmatory experiment.\n\n'+correction['cells'][0]['source']
+correction_target=target.with_name(target.stem+'_timing_v2.ipynb')
+correction_target.write_text(json.dumps(correction,indent=1,ensure_ascii=False)+'\n',encoding='utf-8')
+print(correction_target)

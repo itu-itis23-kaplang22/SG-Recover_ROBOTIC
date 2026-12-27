@@ -36,3 +36,11 @@ No integrated recovery advantage has been demonstrated. The baseline model's rep
 The owner explicitly reopened Square and the remaining parameter experiments. The new Square baseline/score/calibration pipeline is prepared; the eventual Square recovery benchmark still depends on a successful model and separate valid artifacts. Active Can configs are not silently treated as two-task execution. [Scope update](docs/decisions/0007-reopen-square-and-parameter-experiments.md). The original two-task proposal is not complete. No new percentage is assigned: component readiness, executed results and remaining gates are more useful than notebook count.
 
 See the [final report draft](docs/FINAL_REPORT_DRAFT.md), [proposal commitment audit](docs/PROPOSAL_PROGRESS_AUDIT.md) and [historical status snapshots](STATUS_HISTORY.md). Earlier percentages, old-policy 0/3 results and separate contributor task assignments remain historical records.
+
+
+## Pending corrected experiments and presentation clip
+
+- Physical timing v2: object displacement at step 24; gripper opening at steps 48–55. Two-condition notebooks are prepared, not cloud-executed or validated physical successes.
+- Original notebook-17/19 evidence remains separate. No completed notebook-17 comparison has been received locally.
+- Square training pipeline is unchanged. Short-demo code is prepared; final robot video selection/export is pending.
+- PR 3 must not be merged. Replacement branch: gonca/recovery-integration.

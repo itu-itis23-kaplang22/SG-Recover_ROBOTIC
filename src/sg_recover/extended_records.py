@@ -13,8 +13,8 @@ def variant(method='sg_recover',**changes):
     return dict(method=method,config=asdict(Config(**changes)))
 
 
-def make_protocol(*,mode='ablations',seeds_per_condition=3,max_hours=4.,workers=2,source_hashes=None):
-    protocol=base_protocol(seeds_per_condition=seeds_per_condition,max_hours=max_hours,workers=workers,source_hashes=source_hashes)
+def make_protocol(*,mode='ablations',seeds_per_condition=3,max_hours=4.,workers=2,source_hashes=None,correction_only=False):
+    protocol=base_protocol(seeds_per_condition=seeds_per_condition,max_hours=max_hours,workers=workers,source_hashes=source_hashes,correction_only=correction_only)
     if mode not in ('ablations','main'):raise ValueError('Choose ablations or main before inspecting outcomes')
     if mode=='ablations':
         variants={f'sg_k{k}':variant(candidates=k) for k in (1,4,8,16)}
@@ -28,7 +28,7 @@ def make_protocol(*,mode='ablations',seeds_per_condition=3,max_hours=4.,workers=
         first_seed=60000
     else:
         variants={method:variant(method) for method in METHODS};comparisons=list(CONTRASTS);first_seed=52000
-    protocol.update(kind='can_extended_experiments_v1',mode=mode,variants=variants,methods=list(variants),
+    protocol.update(kind='can_extended_experiments_v2',mode=mode,variants=variants,methods=list(variants),
         seeds=list(range(first_seed,first_seed+seeds_per_condition)),contrasts=[list(pair) for pair in comparisons],
         ordering='seed then condition; all declared variants in deterministic rotation; a worker owns each complete block',
         primary_contrasts=[list(pair) for pair in CONTRASTS[:3]] if mode=='main' else [],
