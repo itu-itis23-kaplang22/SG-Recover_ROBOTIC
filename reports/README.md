@@ -1,3 +1,7 @@
+## Square baseline confirmation
+
+[December 27 Square baseline report](2026-12-27-square-baseline-confirmation/README.md): 10/10 versus parent 0/10 on ten fresh paired starts, selected step 13888. All 388 inventory entries and 31 runtime-source hashes verified. This intermediate archive has no completed scores/band or videos; the video packaging omission is documented and repairable from full saved outputs. No Square recovery gain is claimed.
+
 ## Latest imported experiment
 
 [Real nominal recovery integration, December 27](2026-12-27-real-recovery-nominal-pilot/README.md): 14/14 completed successes across seven methods and two starts; 1,337 physical steps; no alarms, rewinds or recovery selections. Verified all inventory/runtime-source hashes. This passes nominal integration, not a recovery-benefit comparison. Next is notebook 17's disturbed exploratory grid.

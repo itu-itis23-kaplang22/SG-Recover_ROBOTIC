@@ -1,0 +1,42 @@
+{
+  "best": {
+    "file": "best.pt",
+    "step": 13888,
+    "total_epochs": 36.25106642291286,
+    "bytes": 1112194943,
+    "sha256": "11378d5761638113de3daa9717df797f836f9c00aa526a64ce64b74455a853f9",
+    "identity": {
+      "task": "square",
+      "source_data_sha256": "08aa2d987061ed6e30da20e64ad8f56c0b8524bf55b516181754b22c271d4f1e",
+      "split_sha256": "164e848ac846dd9e60db288763d9afa0a612307daf39efd665f8269a726582da",
+      "source_manifest_sha256": "c5a374841f67858f2cb84c0f9946dbaef7bceed61946d81e453110fe56467430",
+      "normalizer_sha256": "4569a0d05539a0718734ef10ebae66828fa86ecc2c269c88da7a9559506bb38f",
+      "parent_checkpoint_sha256": "c123981a812d7f1950156c7ac90992cc956da698c017cfe6900ad3b827d80c79",
+      "trainer_sha256": "978cac6dacdc4a3462125490edacf044e4b6cfb6b07c4d092e084e666577a822",
+      "building_blocks_sha256": "f08eeeca30e542a38399eb96a89f7eb4050849aaca1eaacd5d8cacd8f9034d55",
+      "config_sha256": "22ae625110a623518c30f5394205481e5b51fea1ed135a14a71c6bd4fb448961"
+    },
+    "kind": "ema_policy_weights",
+    "save_seconds": 4.012043221999193
+  },
+  "last": {
+    "file": "last.pt",
+    "step": 13888,
+    "total_epochs": 36.25106642291286,
+    "bytes": 4448677075,
+    "sha256": "88c279fd4c3d72961549747e5282302e7503aee2a29bbe1f4fba15ec035b6fa2",
+    "identity": {
+      "task": "square",
+      "source_data_sha256": "08aa2d987061ed6e30da20e64ad8f56c0b8524bf55b516181754b22c271d4f1e",
+      "split_sha256": "164e848ac846dd9e60db288763d9afa0a612307daf39efd665f8269a726582da",
+      "source_manifest_sha256": "c5a374841f67858f2cb84c0f9946dbaef7bceed61946d81e453110fe56467430",
+      "normalizer_sha256": "4569a0d05539a0718734ef10ebae66828fa86ecc2c269c88da7a9559506bb38f",
+      "parent_checkpoint_sha256": "c123981a812d7f1950156c7ac90992cc956da698c017cfe6900ad3b827d80c79",
+      "trainer_sha256": "978cac6dacdc4a3462125490edacf044e4b6cfb6b07c4d092e084e666577a822",
+      "building_blocks_sha256": "f08eeeca30e542a38399eb96a89f7eb4050849aaca1eaacd5d8cacd8f9034d55",
+      "config_sha256": "22ae625110a623518c30f5394205481e5b51fea1ed135a14a71c6bd4fb448961"
+    },
+    "kind": "fast_training_continuation",
+    "save_seconds": 16.5809675419996
+  }
+}

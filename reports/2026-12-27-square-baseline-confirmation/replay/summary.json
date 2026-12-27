@@ -1,0 +1,63 @@
+{
+  "verdict": "simulator_usable",
+  "task": "square",
+  "records": [
+    {
+      "demo": "demo_176",
+      "status": "completed",
+      "valid": true,
+      "success": true,
+      "start_eef_error_m": 5.83695139972606e-16,
+      "lifted": true,
+      "steps": 118,
+      "median_eef_error_m": 0.000291655049668586,
+      "maximum_eef_error_m": 0.005549252749153568
+    },
+    {
+      "demo": "demo_152",
+      "status": "completed",
+      "valid": true,
+      "success": true,
+      "start_eef_error_m": 5.2373712139713e-16,
+      "lifted": true,
+      "steps": 134,
+      "median_eef_error_m": 0.00038123524988487945,
+      "maximum_eef_error_m": 0.005388073260231224
+    },
+    {
+      "demo": "demo_35",
+      "status": "completed",
+      "valid": true,
+      "success": true,
+      "start_eef_error_m": 4.653199694809314e-16,
+      "lifted": true,
+      "steps": 170,
+      "median_eef_error_m": 0.0006105609511562653,
+      "maximum_eef_error_m": 0.004183238331850525
+    },
+    {
+      "demo": "demo_129",
+      "status": "completed",
+      "valid": true,
+      "success": true,
+      "start_eef_error_m": 3.410000434866797e-16,
+      "lifted": true,
+      "steps": 150,
+      "median_eef_error_m": 0.0003843946565135857,
+      "maximum_eef_error_m": 0.00214979651583303
+    },
+    {
+      "demo": "demo_92",
+      "status": "completed",
+      "valid": true,
+      "success": true,
+      "start_eef_error_m": 3.2930516687588397e-16,
+      "lifted": true,
+      "steps": 159,
+      "median_eef_error_m": 0.0003615271796331719,
+      "maximum_eef_error_m": 0.0038293354102402815
+    }
+  ],
+  "valid": 5,
+  "successes": 5
+}

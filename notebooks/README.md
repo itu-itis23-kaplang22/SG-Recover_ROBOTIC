@@ -1,3 +1,7 @@
+## Square training completed; scores/calibration still in progress
+
+The notebook-18 intermediate report verifies step-13888 Square weights at 10/10 fresh confirmation versus parent 0/10. [Evidence](../reports/2026-12-27-square-baseline-confirmation/README.md). Keep the currently running score fit; do not reimport/restart to fix ZIP packaging. The original archive filter omitted per-seed MP4s; future exports are fixed, and the existing run can use the [single final export cell](../docs/SQUARE_REPORT_EXPORT.md) after all stages finish. Actual weights and videos require the full saved output, not the old small ZIP.
+
 ## Independent experimental work: Square 18 and remaining Can experiments 19
 
 - [18_square_training_pipeline.ipynb](18_square_training_pipeline.ipynb): prepared Dataset + full SG-04 Square output, GPU/Internet. Replay gate, two-hour continuation, ten fresh paired confirmation starts, then Square-only score fitting and 200-success calibration if the declared promotion gate passes. [Guide](../docs/SQUARE_PIPELINE.md). No Can band reuse; no Square recovery-benchmark claim.

@@ -11,7 +11,7 @@ values={n.targets[0].id:ast.literal_eval(n.value) for n in ast.parse(setup).body
     and isinstance(n.targets[0],ast.Name) and n.targets[0].id in ('EXPECTED_SOURCE','EMBEDDED')}
 embedded=values['EMBEDDED']
 embedded.pop('run_can_comparison.py',None)
-for name in ('square_scene',):embedded[f'sg_recover/{name}.py']=(root/f'src/sg_recover/{name}.py').read_text(encoding='utf-8')
+for name in ('square_scene','square_archive'):embedded[f'sg_recover/{name}.py']=(root/f'src/sg_recover/{name}.py').read_text(encoding='utf-8')
 for name in ('square_evaluator','train_square_fast','collect_square_calibration'):
     embedded[name+'.py']=(root/f'scripts/{name}.py').read_text(encoding='utf-8')
 for name in ('train_can_fast','collect_calibration'):
@@ -109,7 +109,11 @@ except Exception as error:gate.update(error=str(error),traceback=traceback.forma
 (run_root/'replay-gate.json').write_text(json.dumps(gate,indent=2)+'\n')
 print('Square training completed:',TRAIN_OK,'replay gate:',gate['status'])
 ''')
-archive=codes[-2].replace('sg-recover-comparison-ablation-report.zip','sg-recover-square-pipeline-report.zip')
+archive_module=(root/'src/sg_recover/square_archive.py').read_text(encoding='utf-8')
+archive_function=next(ast.get_source_segment(archive_module,node) for node in ast.parse(archive_module).body
+    if isinstance(node,ast.FunctionDef) and node.name=='snapshot_archive')
+archive='from zipfile import ZipFile,ZIP_DEFLATED\n'+archive_function+"\narchive=working/'sg-recover-square-pipeline-report.zip'\ncount=snapshot_archive(run_root,archive)\nos.chdir(working)\nprint('Report ready:',round(archive.stat().st_size/1e6,2),'MB;',count,'files')\ndisplay(FileLink(archive.name))\n"
+
 cell('markdown','## Intermediate report\n\nA report is saved before optional expensive downstream fitting. Actual `artifacts/square/best.pt` and `last.pt` remain in the full saved output.')
 cell('code',archive)
 cell('markdown','## Gated Square scores and real 100/100 calibration\n\nOnly the selected Square policy is frozen. No Can score or band is reused. All calibration trials are retained in seed order; fewer than 200 successes cannot produce a completed band. Gate failure keeps the baseline work and skips fitting rather than consuming the remaining budget blindly.')

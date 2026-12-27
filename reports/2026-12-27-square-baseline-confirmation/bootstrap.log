@@ -1,0 +1,267 @@
+$ /usr/bin/python3 -c import torch; assert torch.cuda.is_available(), 'Enable GPU'; print(torch.__version__, torch.cuda.device_count(), torch.cuda.get_device_name(0))
+2.11.0+cu130 2 Tesla T4
+
+$ /usr/bin/python3 -m pip install --target /tmp/sg-recover-square-20261227T172609426929Z/bootstrap uv==0.9.18
+Collecting uv==0.9.18
+  Using cached uv-0.9.18-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+Using cached uv-0.9.18-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (22.2 MB)
+Installing collected packages: uv
+Successfully installed uv-0.9.18
+
+$ /usr/bin/python3 -m uv venv --python /usr/bin/python3 --system-site-packages --seed /tmp/sg-recover-square-20261227T172609426929Z/venv
+warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?
+Using CPython 3.13.16 interpreter at: /usr/bin/python3
+Creating virtual environment with seed packages at: /tmp/sg-recover-square-20261227T172609426929Z/venv
+ + pip==26.3.1
+Activate with: source /tmp/sg-recover-square-20261227T172609426929Z/venv/bin/activate
+
+$ /tmp/sg-recover-square-20261227T172609426929Z/venv/bin/python -m pip install cmake==3.31.6 setuptools==80.9.0 wheel==0.45.1
+Collecting cmake==3.31.6
+  Using cached cmake-3.31.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.3 kB)
+Collecting setuptools==80.9.0
+  Using cached setuptools-80.9.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting wheel==0.45.1
+  Using cached wheel-0.45.1-py3-none-any.whl.metadata (2.3 kB)
+Using cached cmake-3.31.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (27.8 MB)
+Using cached setuptools-80.9.0-py3-none-any.whl (1.2 MB)
+Using cached wheel-0.45.1-py3-none-any.whl (72 kB)
+Installing collected packages: wheel, setuptools, cmake
+  Attempting uninstall: wheel
+    Found existing installation: wheel 0.48.0
+    Not uninstalling wheel at /usr/local/lib/python3.13/dist-packages, outside environment /tmp/sg-recover-square-20261227T172609426929Z/venv
+    Can't uninstall 'wheel'. No files were found to uninstall.
+  Attempting uninstall: setuptools
+    Found existing installation: setuptools 81.0.0
+    Not uninstalling setuptools at /usr/local/lib/python3.13/dist-packages, outside environment /tmp/sg-recover-square-20261227T172609426929Z/venv
+    Can't uninstall 'setuptools'. No files were found to uninstall.
+  Attempting uninstall: cmake
+    Found existing installation: cmake 3.31.10
+    Not uninstalling cmake at /usr/local/lib/python3.13/dist-packages, outside environment /tmp/sg-recover-square-20261227T172609426929Z/venv
+    Can't uninstall 'cmake'. No files were found to uninstall.
+
+Successfully installed cmake-3.31.6 setuptools-80.9.0 wheel-0.45.1
+
+$ /tmp/sg-recover-square-20261227T172609426929Z/venv/bin/python -c import cmake; print(cmake.CMAKE_BIN_DIR)
+/tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/cmake/data/bin
+
+$ cmake --version
+cmake version 3.31.6
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+
+$ /tmp/sg-recover-square-20261227T172609426929Z/venv/bin/python -m pip install --no-build-isolation --verbose egl_probe==1.0.2
+Using pip 26.3.1 from /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/pip (python 3.13)
+Collecting egl_probe==1.0.2
+  Using cached egl_probe-1.0.2-cp313-cp313-linux_x86_64.whl
+Installing collected packages: egl_probe
+Successfully installed egl_probe-1.0.2
+
+$ /tmp/sg-recover-square-20261227T172609426929Z/venv/bin/python -m pip install -c /kaggle/working/sg-recover-square-pipeline/20261227T172609426929Z/host-constraints.txt robomimic==0.2.0 diffusers==0.35.1 einops==0.8.1 omegaconf==2.3.0 zarr==2.18.7 numcodecs==0.15.1 dill==0.3.9 matplotlib>=3.7,<4 robosuite==1.5.1 mujoco==3.3.7 numba==0.61.2 imageio>=2.31,<3 imageio-ffmpeg>=0.5,<0.7 PyOpenGL>=3.1.7,<4
+Collecting robomimic==0.2.0
+  Using cached robomimic-0.2.0-py3-none-any.whl
+Collecting diffusers==0.35.1
+  Using cached diffusers-0.35.1-py3-none-any.whl.metadata (20 kB)
+Collecting einops==0.8.1
+  Using cached einops-0.8.1-py3-none-any.whl.metadata (13 kB)
+Collecting omegaconf==2.3.0
+  Using cached omegaconf-2.3.0-py3-none-any.whl.metadata (3.9 kB)
+Collecting zarr==2.18.7
+  Using cached zarr-2.18.7-py3-none-any.whl.metadata (5.8 kB)
+Collecting numcodecs==0.15.1
+  Using cached numcodecs-0.15.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.9 kB)
+Collecting dill==0.3.9
+  Using cached dill-0.3.9-py3-none-any.whl.metadata (10 kB)
+Requirement already satisfied: matplotlib<4,>=3.7 in /usr/local/lib/python3.13/dist-packages (3.10.0)
+Collecting robosuite==1.5.1
+  Using cached robosuite-1.5.1-py3-none-any.whl.metadata (6.6 kB)
+Collecting mujoco==3.3.7
+  Using cached mujoco-3.3.7-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (41 kB)
+Requirement already satisfied: numba==0.61.2 in /usr/local/lib/python3.13/dist-packages (0.61.2)
+Requirement already satisfied: imageio<3,>=2.31 in /usr/local/lib/python3.13/dist-packages (2.38.1)
+Requirement already satisfied: imageio-ffmpeg<0.7,>=0.5 in /usr/local/lib/python3.13/dist-packages (0.6.0)
+Requirement already satisfied: PyOpenGL<4,>=3.1.7 in /usr/local/lib/python3.13/dist-packages (3.1.10)
+Requirement already satisfied: numpy>=1.13.3 in /usr/local/lib/python3.13/dist-packages (from robomimic==0.2.0) (2.1.3)
+Requirement already satisfied: h5py in /usr/local/lib/python3.13/dist-packages (from robomimic==0.2.0) (3.14.0)
+Requirement already satisfied: psutil in /usr/local/lib/python3.13/dist-packages (from robomimic==0.2.0) (5.9.5)
+Requirement already satisfied: tqdm in /usr/local/lib/python3.13/dist-packages (from robomimic==0.2.0) (4.67.3)
+Requirement already satisfied: termcolor in /usr/local/lib/python3.13/dist-packages (from robomimic==0.2.0) (3.3.0)
+Requirement already satisfied: tensorboard in /usr/local/lib/python3.13/dist-packages (from robomimic==0.2.0) (2.21.0)
+Collecting tensorboardX (from robomimic==0.2.0)
+  Using cached tensorboardx-2.6.5-py3-none-any.whl.metadata (6.6 kB)
+Requirement already satisfied: egl_probe>=1.0.1 in /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages (from robomimic==0.2.0) (1.0.2)
+Requirement already satisfied: torch in /usr/local/lib/python3.13/dist-packages (from robomimic==0.2.0) (2.11.0+cu130)
+Requirement already satisfied: torchvision in /usr/local/lib/python3.13/dist-packages (from robomimic==0.2.0) (0.26.0+cu130)
+Requirement already satisfied: importlib_metadata in /usr/local/lib/python3.13/dist-packages (from diffusers==0.35.1) (8.9.0)
+Requirement already satisfied: filelock in /usr/local/lib/python3.13/dist-packages (from diffusers==0.35.1) (4.2.4)
+Requirement already satisfied: huggingface-hub>=0.34.0 in /usr/local/lib/python3.13/dist-packages (from diffusers==0.35.1) (1.33.0)
+Requirement already satisfied: regex!=2019.12.17 in /usr/local/lib/python3.13/dist-packages (from diffusers==0.35.1) (2025.11.3)
+Requirement already satisfied: requests in /usr/local/lib/python3.13/dist-packages (from diffusers==0.35.1) (2.34.2)
+Requirement already satisfied: safetensors>=0.3.1 in /usr/local/lib/python3.13/dist-packages (from diffusers==0.35.1) (0.8.0)
+Requirement already satisfied: Pillow in /usr/local/lib/python3.13/dist-packages (from diffusers==0.35.1) (13.0.0)
+Collecting antlr4-python3-runtime==4.9.* (from omegaconf==2.3.0)
+  Using cached antlr4_python3_runtime-4.9.3-py3-none-any.whl
+Requirement already satisfied: PyYAML>=5.1.0 in /usr/local/lib/python3.13/dist-packages (from omegaconf==2.3.0) (6.0.3)
+Collecting asciitree (from zarr==2.18.7)
+  Using cached asciitree-1.0.0-py3-none-any.whl.metadata (1.2 kB)
+Collecting fasteners (from zarr==2.18.7)
+  Using cached fasteners-0.20-py3-none-any.whl.metadata (4.8 kB)
+Requirement already satisfied: deprecated in /usr/local/lib/python3.13/dist-packages (from numcodecs==0.15.1) (3.0.1)
+Requirement already satisfied: scipy>=1.2.3 in /usr/local/lib/python3.13/dist-packages (from robosuite==1.5.1) (1.16.3)
+Collecting mink>=0.0.5 (from robosuite==1.5.1)
+  Using cached mink-1.5.0-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (10 kB)
+Requirement already satisfied: opencv-python in /usr/local/lib/python3.13/dist-packages (from robosuite==1.5.1) (4.14.0.94)
+Collecting pynput (from robosuite==1.5.1)
+  Using cached pynput-1.8.2-py2.py3-none-any.whl.metadata (32 kB)
+Requirement already satisfied: pytest in /usr/local/lib/python3.13/dist-packages (from robosuite==1.5.1) (8.4.2)
+Requirement already satisfied: absl-py in /usr/local/lib/python3.13/dist-packages (from mujoco==3.3.7) (2.0.0)
+Requirement already satisfied: etils[epath] in /usr/local/lib/python3.13/dist-packages (from mujoco==3.3.7) (1.14.0)
+Collecting glfw (from mujoco==3.3.7)
+  Using cached glfw-2.11.1-py2.py3-none-manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+Requirement already satisfied: llvmlite<0.45,>=0.44.0dev0 in /usr/local/lib/python3.13/dist-packages (from numba==0.61.2) (0.44.0)
+Requirement already satisfied: contourpy>=1.0.1 in /usr/local/lib/python3.13/dist-packages (from matplotlib<4,>=3.7) (1.4.0)
+Requirement already satisfied: cycler>=0.10 in /usr/local/lib/python3.13/dist-packages (from matplotlib<4,>=3.7) (0.12.1)
+Requirement already satisfied: fonttools>=4.22.0 in /usr/local/lib/python3.13/dist-packages (from matplotlib<4,>=3.7) (4.67.0)
+Requirement already satisfied: kiwisolver>=1.3.1 in /usr/local/lib/python3.13/dist-packages (from matplotlib<4,>=3.7) (1.5.1)
+Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.13/dist-packages (from matplotlib<4,>=3.7) (26.3)
+Requirement already satisfied: pyparsing>=2.3.1 in /usr/local/lib/python3.13/dist-packages (from matplotlib<4,>=3.7) (3.3.3)
+Requirement already satisfied: python-dateutil>=2.7 in /usr/local/lib/python3.13/dist-packages (from matplotlib<4,>=3.7) (2.9.0.post0)
+Requirement already satisfied: click<9.0.0,>=8.4.2 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub>=0.34.0->diffusers==0.35.1) (8.5.0)
+Requirement already satisfied: fsspec>=2023.5.0 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub>=0.34.0->diffusers==0.35.1) (2025.12.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.6.0 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub>=0.34.0->diffusers==0.35.1) (1.7.0)
+Requirement already satisfied: httpx<1,>=0.23.0 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub>=0.34.0->diffusers==0.35.1) (0.28.1)
+Requirement already satisfied: typing-extensions>=4.1.0 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub>=0.34.0->diffusers==0.35.1) (4.16.0)
+Requirement already satisfied: anyio in /usr/local/lib/python3.13/dist-packages (from httpx<1,>=0.23.0->huggingface-hub>=0.34.0->diffusers==0.35.1) (4.15.1)
+Requirement already satisfied: certifi in /usr/local/lib/python3.13/dist-packages (from httpx<1,>=0.23.0->huggingface-hub>=0.34.0->diffusers==0.35.1) (2026.10.23)
+Requirement already satisfied: httpcore==1.* in /usr/local/lib/python3.13/dist-packages (from httpx<1,>=0.23.0->huggingface-hub>=0.34.0->diffusers==0.35.1) (1.0.9)
+Requirement already satisfied: idna in /usr/local/lib/python3.13/dist-packages (from httpx<1,>=0.23.0->huggingface-hub>=0.34.0->diffusers==0.35.1) (3.20)
+Requirement already satisfied: h11>=0.16 in /usr/local/lib/python3.13/dist-packages (from httpcore==1.*->httpx<1,>=0.23.0->huggingface-hub>=0.34.0->diffusers==0.35.1) (0.16.0)
+Collecting mink>=0.0.5 (from robosuite==1.5.1)
+  Using cached mink-1.4.0-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.4 kB)
+INFO: pip is looking at multiple versions of mink to determine which version is compatible with other requirements. This could take a while.
+  Using cached mink-1.3.0-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.4 kB)
+  Using cached mink-1.2.0-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.4 kB)
+  Using cached mink-1.1.1-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.4 kB)
+  Using cached mink-1.1.0-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+Collecting qpsolvers>=4.3.1 (from qpsolvers[daqp]>=4.3.1->mink>=0.0.5->robosuite==1.5.1)
+  Using cached qpsolvers-4.14.0-py3-none-any.whl.metadata (14 kB)
+Requirement already satisfied: six>=1.5 in /usr/local/lib/python3.13/dist-packages (from python-dateutil>=2.7->matplotlib<4,>=3.7) (1.17.0)
+Collecting daqp>=0.8.2 (from qpsolvers[daqp]>=4.3.1->mink>=0.0.5->robosuite==1.5.1)
+  Using cached daqp-0.12.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (1.4 kB)
+Requirement already satisfied: wrapt<3,>=1.16 in /usr/local/lib/python3.13/dist-packages (from deprecated->numcodecs==0.15.1) (2.5.1)
+Requirement already satisfied: zipp in /usr/local/lib/python3.13/dist-packages (from etils[epath]->mujoco==3.3.7) (4.1.2)
+Collecting evdev>=1.3 (from pynput->robosuite==1.5.1)
+  Using cached evdev-2.0.0-cp313-cp313-linux_x86_64.whl
+Collecting python-xlib>=0.17 (from pynput->robosuite==1.5.1)
+  Using cached python_xlib-0.33-py2.py3-none-any.whl.metadata (6.2 kB)
+Requirement already satisfied: iniconfig>=1 in /usr/local/lib/python3.13/dist-packages (from pytest->robosuite==1.5.1) (2.3.1)
+Requirement already satisfied: pluggy<2,>=1.5 in /usr/local/lib/python3.13/dist-packages (from pytest->robosuite==1.5.1) (1.7.0)
+Requirement already satisfied: pygments>=2.7.2 in /usr/local/lib/python3.13/dist-packages (from pytest->robosuite==1.5.1) (2.21.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.13/dist-packages (from requests->diffusers==0.35.1) (3.4.9)
+Requirement already satisfied: urllib3<3,>=1.26 in /usr/local/lib/python3.13/dist-packages (from requests->diffusers==0.35.1) (2.8.0)
+Requirement already satisfied: grpcio<2.0,>=1.74.0 in /usr/local/lib/python3.13/dist-packages (from tensorboard->robomimic==0.2.0) (1.85.1)
+Requirement already satisfied: markdown>=2.6.8 in /usr/local/lib/python3.13/dist-packages (from tensorboard->robomimic==0.2.0) (3.11.2)
+Requirement already satisfied: protobuf<8.0.0,>=6.31.1 in /usr/local/lib/python3.13/dist-packages (from tensorboard->robomimic==0.2.0) (7.36.2)
+Requirement already satisfied: setuptools>=41.0.0 in /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages (from tensorboard->robomimic==0.2.0) (80.9.0)
+Requirement already satisfied: tensorboard-data-server<0.8.0,>=0.7.0 in /usr/local/lib/python3.13/dist-packages (from tensorboard->robomimic==0.2.0) (0.7.2)
+Requirement already satisfied: werkzeug>=1.0.1 in /usr/local/lib/python3.13/dist-packages (from tensorboard->robomimic==0.2.0) (3.1.9)
+Requirement already satisfied: markupsafe>=2.1.1 in /usr/local/lib/python3.13/dist-packages (from werkzeug>=1.0.1->tensorboard->robomimic==0.2.0) (3.0.4)
+Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.13/dist-packages (from torch->robomimic==0.2.0) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in /usr/local/lib/python3.13/dist-packages (from torch->robomimic==0.2.0) (3.7)
+Requirement already satisfied: jinja2 in /usr/local/lib/python3.13/dist-packages (from torch->robomimic==0.2.0) (3.1.6)
+Requirement already satisfied: cuda-toolkit==13.0.2 in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (13.0.2)
+Requirement already satisfied: cuda-bindings<14,>=13.0.3 in /usr/local/lib/python3.13/dist-packages (from torch->robomimic==0.2.0) (13.0.3)
+Requirement already satisfied: nvidia-cudnn-cu13==9.19.0.56 in /usr/local/lib/python3.13/dist-packages (from torch->robomimic==0.2.0) (9.19.0.56)
+Requirement already satisfied: nvidia-cusparselt-cu13==0.8.0 in /usr/local/lib/python3.13/dist-packages (from torch->robomimic==0.2.0) (0.8.0)
+Requirement already satisfied: nvidia-nccl-cu13==2.28.9 in /usr/local/lib/python3.13/dist-packages (from torch->robomimic==0.2.0) (2.28.9)
+Requirement already satisfied: nvidia-nvshmem-cu13==3.4.5 in /usr/local/lib/python3.13/dist-packages (from torch->robomimic==0.2.0) (3.4.5)
+Requirement already satisfied: triton==3.6.0 in /usr/local/lib/python3.13/dist-packages (from torch->robomimic==0.2.0) (3.6.0)
+Requirement already satisfied: nvidia-cublas==13.1.0.3.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (13.1.0.3)
+Requirement already satisfied: nvidia-cuda-runtime==13.0.96.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (13.0.96)
+Requirement already satisfied: nvidia-cufft==12.0.0.61.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (12.0.0.61)
+Requirement already satisfied: nvidia-cufile==1.15.1.6.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (1.15.1.6)
+Requirement already satisfied: nvidia-cuda-cupti==13.0.85.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (13.0.85)
+Requirement already satisfied: nvidia-curand==10.4.0.35.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (10.4.0.35)
+Requirement already satisfied: nvidia-cusolver==12.0.4.66.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (12.0.4.66)
+Requirement already satisfied: nvidia-cusparse==12.6.3.3.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (12.6.3.3)
+Requirement already satisfied: nvidia-nvjitlink==13.0.88.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (13.0.88)
+Requirement already satisfied: nvidia-cuda-nvrtc==13.0.88.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (13.0.88)
+Requirement already satisfied: nvidia-nvtx==13.0.85.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->robomimic==0.2.0) (13.0.85)
+Requirement already satisfied: cuda-pathfinder~=1.1 in /usr/local/lib/python3.13/dist-packages (from cuda-bindings<14,>=13.0.3->torch->robomimic==0.2.0) (1.8.4)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.13/dist-packages (from sympy>=1.13.3->torch->robomimic==0.2.0) (1.3.0)
+Using cached diffusers-0.35.1-py3-none-any.whl (4.1 MB)
+Using cached einops-0.8.1-py3-none-any.whl (64 kB)
+Using cached omegaconf-2.3.0-py3-none-any.whl (79 kB)
+Using cached zarr-2.18.7-py3-none-any.whl (211 kB)
+Using cached numcodecs-0.15.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (8.8 MB)
+Using cached dill-0.3.9-py3-none-any.whl (119 kB)
+Using cached robosuite-1.5.1-py3-none-any.whl (152.0 MB)
+Using cached mujoco-3.3.7-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.9 MB)
+Using cached mink-1.1.0-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (70 kB)
+Using cached qpsolvers-4.14.0-py3-none-any.whl (108 kB)
+Using cached daqp-0.12.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.2 MB)
+Using cached asciitree-1.0.0-py3-none-any.whl (5.3 kB)
+Using cached fasteners-0.20-py3-none-any.whl (18 kB)
+Using cached glfw-2.11.1-py2.py3-none-manylinux_2_28_x86_64.whl (248 kB)
+Using cached pynput-1.8.2-py2.py3-none-any.whl (92 kB)
+Using cached python_xlib-0.33-py2.py3-none-any.whl (182 kB)
+Using cached tensorboardx-2.6.5-py3-none-any.whl (87 kB)
+Installing collected packages: glfw, daqp, asciitree, antlr4-python3-runtime, tensorboardX, python-xlib, omegaconf, fasteners, evdev, einops, dill, qpsolvers, pynput, numcodecs, zarr, mujoco, mink, diffusers, robosuite, robomimic
+  Attempting uninstall: omegaconf
+    Found existing installation: omegaconf 2.4.0
+    Not uninstalling omegaconf at /usr/local/lib/python3.13/dist-packages, outside environment /tmp/sg-recover-square-20261227T172609426929Z/venv
+    Can't uninstall 'omegaconf'. No files were found to uninstall.
+  Attempting uninstall: einops
+    Found existing installation: einops 0.8.2
+    Not uninstalling einops at /usr/local/lib/python3.13/dist-packages, outside environment /tmp/sg-recover-square-20261227T172609426929Z/venv
+    Can't uninstall 'einops'. No files were found to uninstall.
+  Attempting uninstall: dill
+    Found existing installation: dill 0.4.1
+    Not uninstalling dill at /usr/local/lib/python3.13/dist-packages, outside environment /tmp/sg-recover-square-20261227T172609426929Z/venv
+    Can't uninstall 'dill'. No files were found to uninstall.
+  Attempting uninstall: diffusers
+    Found existing installation: diffusers 0.42.0
+    Not uninstalling diffusers at /usr/local/lib/python3.13/dist-packages, outside environment /tmp/sg-recover-square-20261227T172609426929Z/venv
+    Can't uninstall 'diffusers'. No files were found to uninstall.
+
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+pathos 0.3.5 requires dill>=0.4.1, but you have dill 0.3.9 which is incompatible.
+multiprocess 0.70.19 requires dill>=0.4.1, but you have dill 0.3.9 which is incompatible.
+Successfully installed antlr4-python3-runtime-4.9.3 asciitree-1.0.0 daqp-0.12.1 diffusers-0.35.1 dill-0.3.9 einops-0.8.1 evdev-2.0.0 fasteners-0.20 glfw-2.11.1 mink-1.1.0 mujoco-3.3.7 numcodecs-0.15.1 omegaconf-2.3.0 pynput-1.8.2 python-xlib-0.33 qpsolvers-4.14.0 robomimic-0.2.0 robosuite-1.5.1 tensorboardX-2.6.5 zarr-2.18.7
+
+$ /tmp/sg-recover-square-20261227T172609426929Z/venv/bin/python -m pip freeze --local
+antlr4-python3-runtime==4.9.3
+asciitree==1.0.0
+cmake==3.31.6
+daqp==0.12.1
+diffusers==0.35.1
+dill==0.3.9
+egl_probe==1.0.2
+einops==0.8.1
+evdev==2.0.0
+fasteners==0.20
+glfw==2.11.1
+mink==1.1.0
+mujoco==3.3.7
+numcodecs==0.15.1
+omegaconf==2.3.0
+pynput==1.8.2
+python-xlib==0.33
+qpsolvers==4.14.0
+robomimic==0.2.0
+robosuite==1.5.1
+setuptools==80.9.0
+tensorboardX==2.6.5
+wheel==0.45.1
+zarr==2.18.7
+
+$ /tmp/sg-recover-square-20261227T172609426929Z/venv/bin/python -c import torch, robosuite, mujoco, h5py, train_square_fast, live_evaluator; from sg_recover.scores import build_scores; print("Imports passed", torch.cuda.device_count(), "GPU(s)")
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+[robosuite WARNING] Could not import robosuite_models. Some robots may not be available. If you want to use these robots, please install robosuite_models from source (https://github.com/ARISE-Initiative/robosuite_models) or through pip install. (__init__.py:30)
+[robosuite WARNING] Could not load the mink-based whole-body IK. Make sure you install related import properly, otherwise you will not be able to use the default IK controller setting for GR1 robot. (__init__.py:40)
+Imports passed 2 GPU(s)
+
+$ /tmp/sg-recover-square-20261227T172609426929Z/venv/bin/python -c import torch; print(torch.cuda.device_count())
+2
+

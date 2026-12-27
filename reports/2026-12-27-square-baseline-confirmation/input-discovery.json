@@ -1,0 +1,12 @@
+{
+  "dataset": [
+    "/kaggle/input/datasets/goncakaplan/sg-recover-demonstrations/sg-recover-dataset"
+  ],
+  "square_parents": [
+    {
+      "step": 1000,
+      "path": "/kaggle/input/notebooks/goncakaplan/sg-04-model-train/sg-recover-training/20261216T135248928797Z/artifacts/square"
+    }
+  ],
+  "ready": true
+}

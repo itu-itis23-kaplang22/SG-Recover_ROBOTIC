@@ -1,0 +1,11 @@
+{
+  "demo": "demo_129",
+  "status": "completed",
+  "valid": true,
+  "success": true,
+  "start_eef_error_m": 3.410000434866797e-16,
+  "lifted": true,
+  "steps": 150,
+  "median_eef_error_m": 0.0003843946565135857,
+  "maximum_eef_error_m": 0.00214979651583303
+}

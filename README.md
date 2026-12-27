@@ -10,6 +10,10 @@ Use the [finishing plan](docs/FINISHING_PLAN.md), [current status](STATUS.md) an
 
 Repository: [itu-itis23-kaplang22/SG-Recover_ROBOTIC](https://github.com/itu-itis23-kaplang22/SG-Recover_ROBOTIC). Python package: `sg-recover`. Repository documentation, authored reports, notebook text and command messages use English.
 
+## Latest Square baseline result
+
+The independently audited notebook-18 intermediate output confirms Square 10/10 versus parent 0/10 on the same ten fresh starts, selected step 13888. This is baseline learning, not Square recovery success. [Evidence](reports/2026-12-27-square-baseline-confirmation/README.md). Score fitting is in progress; later-stage results remain pending. [Repair missing report videos without retraining](docs/SQUARE_REPORT_EXPORT.md).
+
 ## Additional experimental work
 
 The owner reopened the original Square task. [Notebook 18](notebooks/18_square_training_pipeline.ipynb) independently prepares Square continuation, fresh before/after confirmation, and gated Square-only score/calibration stages. [Notebook 19](notebooks/19_can_parameter_ablations.ipynb) prepares K/lambda/minimum-age/abort ablations or an optional fresh-seed larger Can grid. Both preserve all generated evidence; neither is claimed executed or complete. [Square guide](docs/SQUARE_PIPELINE.md), [remaining Can experiments](docs/EXTENDED_EXPERIMENTS.md).
@@ -41,7 +45,7 @@ After the real notebook-15 pilot is audited, [notebook 17](notebooks/17_can_comp
 
 ## Verified so far
 
-- **Latest local suite: 179 tests run, 153 passed and 26 skipped.** These are implementation checks, not GPU task outcomes. The [validation record](reports/parallel-experiments-local-validation/summary.json) also records the handled-setup-failure archive check. The original 19 core checks passed in Linux/Python 3.12.
+- **Latest local suite: 182 tests run, 156 passed and 26 skipped.** These are implementation checks, not GPU task outcomes. The [validation record](reports/square-export-local-validation/summary.json) also records the handled-setup-failure archive check. The original 19 core checks passed in Linux/Python 3.12.
 - **175 synthetic episode checks** cover seven methods, five conditions and five seeds. These use a software fixture, not robot physics or trained models.
 - **Can and Square physics/camera checks** each completed 100 control steps with two 84x84 cameras and a maximum pose-hold error below 1 cm after correcting the orientation frame. The renderer was Mesa llvmpipe through EGL.
 - Failed setup attempts, a native OSMesa crash and the earlier body-frame control error are preserved in the [simulator validation report](reports/2026-12-15-simulator-validation/README.md).

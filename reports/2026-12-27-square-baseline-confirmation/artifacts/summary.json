@@ -1,0 +1,102 @@
+{
+  "kind": "fast_square_training",
+  "task": "square",
+  "status": "completed_stage",
+  "confirmation": {
+    "id": "confirmation",
+    "step": 13888,
+    "episodes": 10,
+    "errors": 0,
+    "successes": 10,
+    "lifted": 10,
+    "grasped": 10,
+    "median_reach_m": 0.05796880936519666
+  },
+  "baseline": {
+    "id": "baseline",
+    "step": 1000,
+    "episodes": 10,
+    "errors": 0,
+    "successes": 0,
+    "lifted": 0,
+    "grasped": 5,
+    "median_reach_m": 0.02660348025994335
+  },
+  "parent_step": 1000,
+  "resumed_optimizer": false,
+  "identity": {
+    "task": "square",
+    "source_data_sha256": "08aa2d987061ed6e30da20e64ad8f56c0b8524bf55b516181754b22c271d4f1e",
+    "split_sha256": "164e848ac846dd9e60db288763d9afa0a612307daf39efd665f8269a726582da",
+    "source_manifest_sha256": "c5a374841f67858f2cb84c0f9946dbaef7bceed61946d81e453110fe56467430",
+    "normalizer_sha256": "4569a0d05539a0718734ef10ebae66828fa86ecc2c269c88da7a9559506bb38f",
+    "parent_checkpoint_sha256": "c123981a812d7f1950156c7ac90992cc956da698c017cfe6900ad3b827d80c79",
+    "trainer_sha256": "978cac6dacdc4a3462125490edacf044e4b6cfb6b07c4d092e084e666577a822",
+    "building_blocks_sha256": "f08eeeca30e542a38399eb96a89f7eb4050849aaca1eaacd5d8cacd8f9034d55",
+    "config_sha256": "22ae625110a623518c30f5394205481e5b51fea1ed135a14a71c6bd4fb448961"
+  },
+  "selection_seeds": [
+    43000,
+    43001,
+    43002,
+    43003,
+    43004,
+    43005,
+    43006,
+    43007,
+    43008,
+    43009
+  ],
+  "confirmation_seeds": [
+    44000,
+    44001,
+    44002,
+    44003,
+    44004,
+    44005,
+    44006,
+    44007,
+    44008,
+    44009
+  ],
+  "evaluation_mode": "separate_gpu_async",
+  "selected": {
+    "id": "final",
+    "step": 13888,
+    "total_epochs": 36.25106642291286,
+    "validation_flow_mse": 0.04590187966823578,
+    "episodes": 10,
+    "errors": 0,
+    "successes": 8,
+    "lifted": 8,
+    "grasped": 10,
+    "median_reach_m": 0.05894873400963205
+  },
+  "selected_step": 13888,
+  "final_step": 13888,
+  "applied_updates": 12888,
+  "skipped_updates": 0,
+  "sampler_check": [
+    {
+      "sampler_steps": 10,
+      "windows": 64,
+      "mean_position_error_cm": 2.1656599044799805,
+      "median_position_error_cm": 1.9643985033035278,
+      "gripper_sign_agreement": 0.916015625
+    },
+    {
+      "sampler_steps": 20,
+      "windows": 64,
+      "mean_position_error_cm": 2.2906596660614014,
+      "median_position_error_cm": 2.1298744678497314,
+      "gripper_sign_agreement": 0.908203125
+    },
+    {
+      "sampler_steps": 100,
+      "windows": 64,
+      "mean_position_error_cm": 2.4221081733703613,
+      "median_position_error_cm": 2.2713427543640137,
+      "gripper_sign_agreement": 0.908203125
+    }
+  ]
+}

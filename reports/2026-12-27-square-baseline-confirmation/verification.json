@@ -1,0 +1,72 @@
+{
+  "status": "verified_intermediate_square_training",
+  "archive_sha256": "d7f3d617a2c7db250ab44639e917148be151a4bd8c28af9f98762a4c923eff3c",
+  "original_files": 389,
+  "inventory_entries_verified": 388,
+  "runtime_source_hashes_verified": 31,
+  "replay_successes": 5,
+  "replay_trials": 5,
+  "selection_seed_count": 10,
+  "fresh_confirmation_seed_count": 10,
+  "baseline_successes": 0,
+  "selected_successes": 10,
+  "paired_errors": 0,
+  "selected_step": 13888,
+  "selected_policy_advertised_sha256": "11378d5761638113de3daa9717df797f836f9c00aa526a64ce64b74455a853f9",
+  "selected_weight_bytes": 1112194943,
+  "actual_weight_bytes_in_archive": false,
+  "applied_updates": 12888,
+  "skipped_updates": 0,
+  "logged_training_rows": 515,
+  "live_episode_records": 100,
+  "live_record_groups": {
+    "baseline": {
+      "episodes": 10,
+      "successes": 0
+    },
+    "confirmation": {
+      "episodes": 10,
+      "successes": 10
+    },
+    "epoch-0006": {
+      "episodes": 10,
+      "successes": 1
+    },
+    "epoch-0012": {
+      "episodes": 10,
+      "successes": 2
+    },
+    "epoch-0018": {
+      "episodes": 10,
+      "successes": 5
+    },
+    "epoch-0023": {
+      "episodes": 10,
+      "successes": 5
+    },
+    "epoch-0028": {
+      "episodes": 10,
+      "successes": 7
+    },
+    "epoch-0032": {
+      "episodes": 10,
+      "successes": 8
+    },
+    "final": {
+      "episodes": 10,
+      "successes": 8
+    },
+    "start": {
+      "episodes": 10,
+      "successes": 0
+    }
+  },
+  "physical_csv_rows_verified": 29179,
+  "png_files": 107,
+  "videos_in_supplied_archive": 0,
+  "packaging_defect": "Generic video filter expected episode.json, but Square stores seed-N.json. Full output may retain the original videos; archive omission is verified, file existence outside archive is not.",
+  "scores_completed_in_this_archive": false,
+  "calibration_completed_in_this_archive": false,
+  "square_recovery_benchmark_completed": false,
+  "uncertainty_note": "Ten independent paired starts. Empirical all-win bootstrap interval [1,1] is degenerate and does not imply a certain population effect."
+}

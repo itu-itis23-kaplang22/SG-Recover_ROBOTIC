@@ -1,3 +1,7 @@
+## Observed result and archive correction
+
+The first supplied intermediate output completed Square policy training: step 13888, fresh confirmation 10/10 versus parent 0/10. [Verification](../reports/2026-12-27-square-baseline-confirmation/README.md). Square score fitting subsequently started; completed scores/calibration/recovery results are pending. A generic active-video filter omitted finalized Square MP4s from the supplied ZIP. Future archive generation recognizes per-seed sidecars; the running notebook does not need to be changed. Use the [final export cell](SQUARE_REPORT_EXPORT.md) from full output after completion. Training code and model settings were not altered by the export repair.
+
 # Independent Square work while the Can comparison runs
 
 The owner explicitly reopened the original Square task. Notebook 17 remains an immutable Can run; preparing this workflow does not change that running source snapshot.

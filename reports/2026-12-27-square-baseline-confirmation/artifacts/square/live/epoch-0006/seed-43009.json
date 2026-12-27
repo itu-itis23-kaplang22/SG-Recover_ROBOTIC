@@ -1,0 +1,16 @@
+{
+  "seed": 43009,
+  "status": "completed",
+  "success": false,
+  "grasped": true,
+  "lifted": true,
+  "minimum_reach_m": 0.019916133836723825,
+  "first_grasp_step": 255,
+  "first_lift_step": 274,
+  "chunks": 50,
+  "control_steps": 400,
+  "termination": "environment_done",
+  "inference_seconds": 24.3772157229987,
+  "wall_seconds": 51.76336906199958,
+  "maximum_square_rise_m": 0.07188086346231581
+}

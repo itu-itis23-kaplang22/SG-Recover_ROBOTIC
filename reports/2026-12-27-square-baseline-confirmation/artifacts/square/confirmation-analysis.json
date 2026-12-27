@@ -1,0 +1,54 @@
+{
+  "task": "square",
+  "counts": {
+    "baseline": {
+      "planned": 10,
+      "completed": 10,
+      "errors": 0,
+      "missing": 0,
+      "successes": 0,
+      "success_rate": 0.0,
+      "wilson_95": [
+        0.0,
+        0.2775327998628892
+      ]
+    },
+    "confirmation": {
+      "planned": 10,
+      "completed": 10,
+      "errors": 0,
+      "missing": 0,
+      "successes": 10,
+      "success_rate": 1.0,
+      "wilson_95": [
+        0.7224672001371107,
+        1.0
+      ]
+    }
+  },
+  "paired_seeds": [
+    44000,
+    44001,
+    44002,
+    44003,
+    44004,
+    44005,
+    44006,
+    44007,
+    44008,
+    44009
+  ],
+  "paired_n": 10,
+  "missing_or_error_pairs": 0,
+  "after_minus_before": {
+    "difference": 1.0,
+    "ci95": [
+      1.0,
+      1.0
+    ],
+    "wins": 10,
+    "losses": 0,
+    "mcnemar_exact_p": 0.001953125
+  },
+  "limits": "Ten fresh starts; selection outcomes are separate. Both snapshots use the same new live settings; not a recovery comparison."
+}

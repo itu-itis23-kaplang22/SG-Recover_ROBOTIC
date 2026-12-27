@@ -1,3 +1,9 @@
+## Latest verified Square result
+
+Notebook 18 policy training completed: selected step 13888, fresh paired confirmation 10/10 versus starting weights 0/10, five recorded replays successful. [Audited intermediate report](reports/2026-12-27-square-baseline-confirmation/README.md). Square score training has started in the owner's subsequent log; completed Square scores, band and recovery comparison are not yet verified. The intermediate ZIP omitted videos due to a packaging filter; [export repair](docs/SQUARE_REPORT_EXPORT.md) recovers available files from full outputs without retraining.
+
+The owner now prioritizes a minimum viable, transparently limited experimental submission. Large 50/100-start grids are optional extensions rather than mandatory blockers to finishing the existing small comparisons. Missing original-proposal commitments remain disclosed; small-sample results are not relabeled full-proposal completion. [Scope](docs/decisions/0008-minimum-viable-experimental-submission.md).
+
 # Current project status
 
 The owner reports **notebook 17 running**. The next independent execution is **Square notebook 18**, with **notebook 19** prepared for the remaining Can parameter ablations or a separately budgeted larger grid. [Parallel experimental instructions](docs/SQUARE_PIPELINE.md). Notebook 15 completed all 14 nominal episodes successfully, with no alarms or rewinds. No further Can training or rerun of completed diagnostic notebooks is currently scheduled. Gonca owns all remaining work. [Finishing plan and acceptance gates](docs/FINISHING_PLAN.md).
@@ -15,7 +21,7 @@ The owner reports **notebook 17 running**. The next independent execution is **S
 | Main comparison | Seven methods and statistical utilities exist | Measure full recovery throughput; lock scope/settings/seeds/N; execute paired evaluation |
 | Final deliverables | Evidence-backed English report draft prepared | Fill audited experiment tables, then produce slides, selected videos and release index |
 
-Latest local suite: 179 tests run, 153 passed, 26 skipped. This is software validation, not a learned recovery success rate. [Validation record](reports/parallel-experiments-local-validation/summary.json).
+Latest local suite: 182 tests run, 156 passed, 26 skipped. This is software validation, not a learned recovery success rate. [Validation record](reports/square-export-local-validation/summary.json).
 
 ## Immediate Kaggle action
 

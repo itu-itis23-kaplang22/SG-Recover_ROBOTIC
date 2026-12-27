@@ -1,0 +1,18 @@
+{
+  "tests_run": 182,
+  "tests_passed": 156,
+  "tests_skipped": 26,
+  "new_export_tests": 3,
+  "finalized_training_seed_video_fixture_passed": true,
+  "finalized_calibration_seed_video_fixture_passed": true,
+  "active_video_exclusion_fixture_passed": true,
+  "archive_hash_inventory_fixture_passed": true,
+  "actual_cloud_videos_recovered": false,
+  "training_implementation_unchanged": true,
+  "source_sha256": {
+    "src/sg_recover/square_archive.py": "4c678045a72661128a1649a62984e41b3127591a8181790313cf864bcb573d5c",
+    "scripts/build_square_pipeline_notebook.py": "82bfdd460dd840a9e2c7023e32e4bbd4b6272cf4c9be7ada818d47d12d3d0b10",
+    "notebooks/18_square_training_pipeline.ipynb": "70abe2930afb1cdc4660a3c9448f954b6bc54b00e720cc93ca12bc667d00d642",
+    "tests/test_square_archive.py": "d559dc34b082cdd5708c7f40df018abd9367668ec37ae30ce43f709df4a13ab0"
+  }
+}
