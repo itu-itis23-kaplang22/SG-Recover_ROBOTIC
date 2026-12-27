@@ -1,3 +1,7 @@
+## Corrected disturbances: notebook 20
+
+[20_can_corrected_disturbances.ipynb](20_can_corrected_disturbances.ipynb) repeats the seven-method comparison with a working object displacement and gripper opening. In notebooks 17 and 19 these two conditions did not act as intended ([decision 0009](../docs/decisions/0009-corrected-disturbances.md)). Same four inputs, GPU T4 x2 and Internet. The default is 70 episodes; `MODE='main'` runs 700. It has not run yet.
+
 ## Square training completed; scores/calibration still in progress
 
 The notebook-18 intermediate report verifies step-13888 Square weights at 10/10 fresh confirmation versus parent 0/10. [Evidence](../reports/2026-12-27-square-baseline-confirmation/README.md). Keep the currently running score fit; do not reimport/restart to fix ZIP packaging. The original archive filter omitted per-seed MP4s; future exports are fixed, and the existing run can use the [single final export cell](../docs/SQUARE_REPORT_EXPORT.md) after all stages finish. Actual weights and videos require the full saved output, not the old small ZIP.

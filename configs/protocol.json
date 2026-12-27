@@ -13,9 +13,9 @@
   "sample_size": {"target_per_task_condition": 100, "fallback_before_main_only": 50, "main_episode_target": 3500},
   "perturbations": {
     "camera_shift": {"agentview_up_m": 0.1, "persistent": true},
-    "object_displacement": {"onset_cumulative_step": null, "translation_m": null, "once": true},
+    "object_displacement": {"onset_cumulative_step": 24, "translation_m": [0.0, 0.04, 0.0], "once": true, "skipped_if_can_held": true},
     "initial_pose_shift": {"valid_ranges": null, "persistent": true},
-    "gripper_open": {"onset_cumulative_step": null, "duration_steps": null, "once": true}
+    "gripper_open": {"onset": "first cumulative step from 48 on with the can held", "duration_steps": 8, "once": true}
   },
   "task_budgets": {"can": 400, "square": 400},
   "analysis": {"success_ci": "Wilson 95%", "difference_ci": "paired percentile bootstrap 10000", "tests": "exact McNemar", "multiplicity": "Holm across all primary perturbed comparisons (12 for Can with four disturbances; was 24 with Square)", "comparisons": [["sg_recover", "blind_retry"], ["sg_recover", "random_k"], ["failure_aware", "sg_recover"]]}

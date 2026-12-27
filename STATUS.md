@@ -1,3 +1,5 @@
+> **December 27 (Büşra):** the object displacement and gripper opening used by notebooks 17 and 19 did not act as intended. Do not draw conclusions from those two conditions. [Notebook 20](notebooks/20_can_corrected_disturbances.ipynb) has corrected versions and has not run yet ([decision 0009](docs/decisions/0009-corrected-disturbances.md)).
+
 ## Latest verified Square result
 
 Notebook 18 policy training completed: selected step 13888, fresh paired confirmation 10/10 versus starting weights 0/10, five recorded replays successful. [Audited intermediate report](reports/2026-12-27-square-baseline-confirmation/README.md). Square score training has started in the owner's subsequent log; completed Square scores, band and recovery comparison are not yet verified. The intermediate ZIP omitted videos due to a packaging filter; [export repair](docs/SQUARE_REPORT_EXPORT.md) recovers available files from full outputs without retraining.

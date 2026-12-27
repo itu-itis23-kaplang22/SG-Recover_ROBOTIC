@@ -1,3 +1,11 @@
+## 2026-12-27 / Two disturbances did not act as intended; corrected in notebook 20 (Büşra)
+
+Notebook 19 was submitted unchanged on Kaggle as SG-19 version 1 (script version 389128463); it was waiting for a GPU when this was written.
+
+Replaying notebook 15's recorded commands showed that the four-step gripper opening never drops the can, and that the displacement at step 48 hits a can that is already held and throws it. Both settings are used by notebooks 17 and 19. The corrected scene, the plan and notebook 20 are ready; [decision 0009](decisions/0009-corrected-disturbances.md) has the evidence and rules. No corrected episode has run with the real policy.
+
+**Planned next:** agree with Gonca on the corrected rules, then run notebook 20.
+
 ## Gonca / Square baseline independently confirmed and video-export omission repaired
 
 Audited the intermediate notebook-18 archive: 389 original files, all 388 inventory entries and 31 runtime-source hashes match. The selected Square EMA is step 13888, advertised SHA 11378d5761638113de3daa9717df797f836f9c00aa526a64ce64b74455a853f9. Five recorded replays passed; 12888 real updates applied with none skipped. Same ten fresh starts: parent step 1000 succeeds 0/10, selected policy 10/10, no errors or missing pairs. Verified 515 periodic training rows, 100 live record/CSV pairs and 29179 physical CSV rows; repeated selection starts are not independent test samples. The producer's empirical all-win bootstrap interval is degenerate and is not population certainty. Square logpZO epoch 1/200 is subsequently reported, but this archive has no completed score fit/band/recovery benchmark.
