@@ -49,12 +49,13 @@ if IN_COLAB:
     from google.colab import drive
     drive.mount('/content/drive')            # Google asks you to allow this
     import kagglehub
-    try: kagglehub.whoami()
+    try: assert kagglehub.whoami()['username'] == 'busraas6'  # a saved Colab secret can belong to another account
     except Exception:
         from getpass import getpass
         from kagglehub.config import set_kaggle_api_token
-        set_kaggle_api_token(getpass('Paste your Kaggle API token (it stays hidden), then press Enter: ').strip())
-        kagglehub.whoami()
+        set_kaggle_api_token(getpass('Paste the Kaggle API token of busraas6 (it stays hidden), then press Enter: ').strip())
+        account = kagglehub.whoami()['username']
+        if account != 'busraas6': raise RuntimeError('This token belongs to '+account+'. Run this cell again with a token of busraas6.')
     inputs, saved = Path(INPUT_ROOT), Path('/content/drive/MyDrive/sg-recover')
     inputs.mkdir(parents=True, exist_ok=True); Path('/kaggle/working').mkdir(parents=True, exist_ok=True); saved.mkdir(exist_ok=True)
     def fetch(name, download):
@@ -137,7 +138,7 @@ Replaces the `object_displacement` and `gripper_open` results of notebooks 17 an
 - `MODE='main'` (default on Colab): five conditions, seven methods, up to 50 new starts, **1,750 episodes planned**, at most five hours. It works through complete starts in order and stops only on time, never on results. Report the number of starts actually completed.
 - `MODE='ablations'`: notebook 19's twelve variants (number of candidates, failure penalty, checkpoint age, early abort), five conditions, five starts, **300 episodes**.
 
-On Colab, choose a GPU runtime with High-RAM, run all cells, allow Google Drive and paste your own Kaggle API token when asked. The report is copied to `MyDrive/sg-recover` every five minutes.
+On Colab, choose a GPU runtime with High-RAM, run all cells, allow Google Drive and paste a Kaggle API token of `busraas6`, who owns SG-09, SG-10 and SG-13, when asked. The report is copied to `MyDrive/sg-recover` every five minutes.
 
 | Disturbance | Before | Now |
 | --- | --- | --- |

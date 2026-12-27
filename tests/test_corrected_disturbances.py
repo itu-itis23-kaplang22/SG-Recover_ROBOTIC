@@ -148,7 +148,7 @@ class CorrectedPlanTests(unittest.TestCase):
             drive_root, mesa = root/'drive', root/'mesa.json'; drive_root.mkdir(); mesa.write_text('{}')
             tokens, names = [], []
             def whoami():
-                if not tokens: raise RuntimeError('Not signed in')
+                return {'username': 'busraas6' if tokens == ['token'] else 'someone-else'}  # first a saved login of another account
             def download(name):
                 self.assertEqual(tokens, ['token']); names.append(name); return str(downloaded)
             module = lambda name, **values: types.ModuleType(name) if not values else vars(m := types.ModuleType(name)).update(values) or m
@@ -166,6 +166,9 @@ class CorrectedPlanTests(unittest.TestCase):
                 self.assertEqual(os.environ['__EGL_VENDOR_LIBRARY_FILENAMES'], str(mesa))
             self.assertTrue(scope['IN_COLAB']); self.assertEqual((tokens, len(names)), (['token'], 4)); self.assertTrue(install.called and copies.called)
             self.assertEqual(len(list((root/'inputs').glob('*/x.txt'))), 4)
+            tokens.clear()
+            with patch.dict(sys.modules, modules), patch.dict(os.environ, environment, clear=True), patch('getpass.getpass', return_value='wrong'), \
+                    self.assertRaisesRegex(RuntimeError, 'someone-else'): exec(code, {})
 
 
 if __name__ == '__main__': unittest.main()
