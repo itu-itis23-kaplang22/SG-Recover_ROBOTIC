@@ -102,7 +102,9 @@ class CorrectedPlanTests(unittest.TestCase):
         ablations = make_protocol(mode='ablations')
         self.assertEqual((len(ablations['methods']), len(ablations['conditions']), ablations['seeds'][0]), (12, 5, 60000))
         self.assertEqual(ablations['disturbances'], repair['disturbances']); self.assertEqual(ablations['disturbances']['object_onset'], 24)
-        for bad in (dict(mode='other'), dict(workers=0), dict(workers=13)):
+        parts = [make_protocol(mode='main', seeds_per_condition=10, first_start=k)['seeds'] for k in range(0, 50, 10)]
+        self.assertEqual(sum(parts, []), main['seeds'])
+        for bad in (dict(mode='other'), dict(workers=0), dict(workers=13), dict(first_start=-1)):
             with self.assertRaises(ValueError): make_protocol(**bad)
 
     def test_notebook_matches_the_sources_and_archives_missing_inputs(self):
@@ -130,7 +132,7 @@ class CorrectedPlanTests(unittest.TestCase):
                         code = codes[1].replace("MODE = 'main' if IN_COLAB else 'repair'", f"MODE = '{mode}'", 1)
                         exec(code.replace("'/kaggle/working'", repr(str(work))), scope)
                         plan = scope['protocol']
-                        self.assertEqual(plan, make_protocol(mode=mode, seeds_per_condition=len(plan['seeds']), max_hours=plan['max_hours'],
+                        self.assertEqual(plan, make_protocol(mode=mode, seeds_per_condition=len(plan['seeds']), max_hours=plan['max_hours'], first_start=plan['first_start'],
                                                              workers=plan['workers'], source_hashes=plan['source_hashes']))
                         self.assertEqual(len(jobs(plan))*len(plan['methods']), dict(repair=70, main=1750, ablations=300)[mode]); self.assertEqual(plan['workers'], 4)
                         for code in codes[2:-1]: exec(code, scope)

@@ -36,6 +36,7 @@ def build_runner():
         ("device=torch.device('cuda:'+str(args.worker))", "device=torch.device('cuda:'+str(args.worker%max(1,torch.cuda.device_count())))"),
         ("workers=min(protocol['workers'],torch.cuda.device_count());", "workers=protocol['workers'];"),
         ("workers,'GPU workers;'", "workers,'workers on',torch.cuda.device_count(),'GPU(s);'"),
+        ("mode=protocol['mode'])", "mode=protocol['mode'],first_start=protocol['first_start'])"),
         ('partial-extended-report.zip', 'partial-corrected-report.zip'))
 
 
@@ -73,7 +74,7 @@ if IN_COLAB:
         while True:
             time.sleep(300)
             for path in Path('/kaggle/working').rglob('*report.zip'):
-                try: shutil.copyfile(path, saved/(globals().get('MODE', 'run')+'-'+path.name))
+                try: shutil.copyfile(path, saved/f"{globals().get('MODE', 'run')}-from-{globals().get('FIRST_START', 0)}-{path.name}")
                 except OSError as error: print('Drive copy failed:', error, flush=True)
     threading.Thread(target=keep_copies, daemon=True).start()
 print('Colab' if IN_COLAB else 'Kaggle', '-', os.cpu_count(), 'CPUs')
@@ -106,12 +107,13 @@ def main():
     first = first[:start]+f'PLANS = {plans!r}\n'+first[end:]
     start, end = first.index('protocol=dict(PROTOCOL_TEMPLATE)'), first.index('\nif RESUME_RUN:')
     first = first[:start]+'''if MODE not in PLANS: raise ValueError('Choose repair, main or ablations')
-protocol=dict(PLANS[MODE]);first_seed=protocol['seeds'][0]
-protocol.update(seeds=list(range(first_seed,first_seed+SEEDS_PER_CONDITION)),max_hours=float(MAX_RUN_HOURS),workers=GPU_WORKERS)
+protocol=dict(PLANS[MODE]);first_seed=protocol['seeds'][0]+FIRST_START
+protocol.update(seeds=list(range(first_seed,first_seed+SEEDS_PER_CONDITION)),max_hours=float(MAX_RUN_HOURS),workers=GPU_WORKERS,first_start=FIRST_START)
 '''+first[end:]
     first = '''# Choose these BEFORE looking at any result.
 MODE = 'main' if IN_COLAB else 'repair'  # 'repair': the two corrected conditions on notebook 17's five starts. 'main': all five conditions on new starts. 'ablations': notebook 19's twelve variants.
 SEEDS_PER_CONDITION = dict(repair=5,main=50,ablations=5)[MODE]
+FIRST_START = 0  # Parallel sessions: give each its own starts, for example 0, 10, 20 with SEEDS_PER_CONDITION = 10
 MAX_RUN_HOURS = 4.0 if MODE=='repair' else 5.0
 GPU_WORKERS = max(2,min(12,os.cpu_count()*2//3)) if IN_COLAB else 4  # Robot processes in total, shared over the GPUs
 RESUME_RUN = None  # A saved notebook-20 run folder, to continue it with the same settings
@@ -121,7 +123,10 @@ RESUME_RUN = None  # A saved notebook-20 run folder, to continue it with the sam
     try: print(command([python, '-c', 'import mujoco; c=mujoco.GLContext(64,64); c.make_current(); from OpenGL import GL; print("Renderer:", GL.glGetString(GL.GL_RENDERER).decode())'], env=dict(environment, MUJOCO_EGL_DEVICE_ID='0'))[-200:])
     except Exception as error: print('Renderer name unavailable:', str(error)[-200:])
     SETUP_OK=True
-'''), ("Path('/kaggle/input').rglob", 'Path(INPUT_ROOT).rglob'))
+'''), ("Path('/kaggle/input').rglob", 'Path(INPUT_ROOT).rglob'),
+        # numba 0.61.2 needs numpy < 2.3, but Colab has a newer one. Use the version of the Kaggle runs.
+        ("f'{key}=={metadata.version(key)}\\n'", "f'{key}=={NUMPY_VERSION if key==\"numpy\" else metadata.version(key)}\\n'"),
+        ("    protected = ['torch'", "    NUMPY_VERSION = '2.1.3' if IN_COLAB else metadata.version('numpy')\n    protected = ['torch'"))
 
     cells = []
     def cell(kind, text):
