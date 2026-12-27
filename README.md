@@ -12,6 +12,8 @@ Repository: [itu-itis23-kaplang22/SG-Recover_ROBOTIC](https://github.com/itu-iti
 
 ## Project guide
 
+After the real notebook-15 pilot is audited, [notebook 17](notebooks/17_can_comparison_ablation.ipynb) runs the exploratory Can comparison and component ablations in one workflow, retaining all videos, telemetry, tables and figures. [Settings, resume and interpretation](docs/COMPARISON_ABLATION.md). It is prepared, not a completed benchmark.
+
 | Document | Purpose |
 |---|---|
 | [Submission checklist](docs/SUBMISSION_CHECKLIST.md) | Required formats, controlled ablations and evidence checks |
@@ -35,7 +37,7 @@ Repository: [itu-itis23-kaplang22/SG-Recover_ROBOTIC](https://github.com/itu-iti
 
 ## Verified so far
 
-- **Latest local suite: 160 tests run, 134 passed and 26 skipped.** These are implementation checks, not GPU task outcomes. The [validation record](reports/disturbance-components-local-validation/summary.json) also records the handled-setup-failure archive check. The original 19 core checks passed in Linux/Python 3.12.
+- **Latest local suite: 169 tests run, 143 passed and 26 skipped.** These are implementation checks, not GPU task outcomes. The [validation record](reports/comparison-ablation-local-validation/summary.json) also records the handled-setup-failure archive check. The original 19 core checks passed in Linux/Python 3.12.
 - **175 synthetic episode checks** cover seven methods, five conditions and five seeds. These use a software fixture, not robot physics or trained models.
 - **Can and Square physics/camera checks** each completed 100 control steps with two 84x84 cameras and a maximum pose-hold error below 1 cm after correcting the orientation frame. The renderer was Mesa llvmpipe through EGL.
 - Failed setup attempts, a native OSMesa crash and the earlier body-frame control error are preserved in the [simulator validation report](reports/2026-12-15-simulator-validation/README.md).

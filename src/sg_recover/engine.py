@@ -209,7 +209,9 @@ def run_episode(env: Environment, models: Models, band: Band,
         selected = chunks[index]
         trace.append((phase, selected.copy()))
         result.events.append(dict(kind='action', step=result.steps, phase=phase,
-                                  candidates=count, selected=index, recovery=in_recovery))
+                                  candidates=count, selected=index, recovery=in_recovery,
+                                  selection_mode=mode, failed_counterparts=len(counterparts),
+                                  candidate_scores=scores.tolist(), selected_chunk_normalized=selected.tolist()))
         for action in selected[cfg.action_start:cfg.action_start + cfg.execute]:
             if not alive():
                 break

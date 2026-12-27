@@ -1,3 +1,7 @@
+## After notebook 15: one comparison and ablation notebook
+
+[17_can_comparison_ablation.ipynb](17_can_comparison_ablation.ipynb): the same four inputs, GPU T4 x2 and Internet. Seven methods, five conditions, five paired starts (175 planned exploratory Can episodes); up to two GPU workers, four-hour soft evaluation limit, per-episode video/CSV/JSONL/events, paired component contrasts, PNG/SVG figures, visible errors/missing pairs, verified continuation and intermediate ZIP snapshots. Run only after auditing notebook 15. Download sg-recover-comparison-ablation-report.zip. [Guide and limits](../docs/COMPARISON_ABLATION.md). No new training or report-writing task is introduced. Real GPU execution is pending.
+
 # Current Kaggle execution priority
 
 **Run notebook 15 next** after its four input roles are READY. [Input list and finishing sequence](../docs/FINISHING_PLAN.md). Do not rerun training or old diagnostics to complete this gate. The original supplied notebook-15 attempt executed zero episodes because input discovery failed.

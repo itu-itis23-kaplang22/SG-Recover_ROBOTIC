@@ -15,7 +15,7 @@ The next execution is the **real recovery integration pilot in notebook 15**. No
 | Main comparison | Seven methods and statistical utilities exist | Measure full recovery throughput; lock scope/settings/seeds/N; execute paired evaluation |
 | Final deliverables | Evidence-backed English report draft prepared | Fill audited experiment tables, then produce slides, selected videos and release index |
 
-Latest local suite: 160 tests run, 134 passed, 26 skipped. This is software validation, not a learned recovery success rate. [Validation record](reports/disturbance-components-local-validation/summary.json).
+Latest local suite: 169 tests run, 143 passed, 26 skipped. This is software validation, not a learned recovery success rate. [Validation record](reports/comparison-ablation-local-validation/summary.json).
 
 ## Immediate Kaggle action
 

@@ -1,0 +1,28 @@
+{
+  "tests_run": 169,
+  "tests_passed": 143,
+  "tests_skipped": 26,
+  "new_comparison_tests": 9,
+  "notebook_missing_input_archive_fixture_passed": true,
+  "resume_integrity_and_missing_pair_fixtures_passed": true,
+  "real_engine_memory_and_rank_event_fixture_passed": true,
+  "source_notebook_contracts_passed": true,
+  "documentation_broken_local_links": 0,
+  "gpu_execution_verified": false,
+  "real_model_evaluated": false,
+  "policy_or_score_weights_changed": false,
+  "engine_selection_semantics_changed": false,
+  "scope": "prepared_can_only_exploratory_comparison",
+  "planned_default_episodes": 175,
+  "default_soft_execution_hours": 4,
+  "source_sha256": {
+    "src/sg_recover/engine.py": "4d290a3cf505ccb7afa26401cc0caefd05cd6855427dd5c8af494e46a8c221f2",
+    "src/sg_recover/comparison_records.py": "57a1c43a2858174b191a797fe10bff29854ca1debf89c2ca902deff60843fcb7",
+    "scripts/run_can_comparison.py": "be23014ad2b72b5a67ff5f292944e344ffc21546f732c77825666ee5a0e60b56",
+    "scripts/build_comparison_notebook.py": "7cf7ba5448a669c634a0e2caa13e85f58d1526755c48e991b030c559e20e025f",
+    "notebooks/17_can_comparison_ablation.ipynb": "56abccf3b0dff5c15fb8410be393bc58e6ed2bb13dcebf5e2dc118ef2156d0d9",
+    "notebooks/15_can_recovery_integration_pilot.ipynb": "4a0f21f219affb6e12c547e2b3cb86ae51a9a23100656fc610a2e736287cf3f3",
+    "tests/test_comparison.py": "6e1520053918e0a59718954cf8fbdd64ef676603124b6068bda971f5e8adc25d",
+    "docs/COMPARISON_ABLATION.md": "725d21abe466c56a9d0679d07c0beeeea7dc259bc979341c3b6112a9f7d41699"
+  }
+}
