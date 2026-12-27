@@ -31,7 +31,7 @@ The replays repeat recorded commands. How the policy reacts, and whether recover
 
 ## Consequences
 
-- [Notebook 20](../../notebooks/20_can_corrected_disturbances.ipynb) runs the seven methods with these rules. `repair` (default) repeats only the two conditions on notebook 17's five starts, 70 episodes. `main` runs all five conditions on 20 new starts from seed 56000, 700 episodes.
+- [Notebook 20](../../notebooks/20_can_corrected_disturbances.ipynb) runs the seven methods with these rules. `repair` (default) repeats only the two conditions on notebook 17's five starts, 70 episodes. `main` runs all five conditions on up to 50 new starts from seed 56000 and stops only on time, at most five hours. `ablations` repeats notebook 19's twelve variants, 300 episodes. Every mode uses several robot processes per GPU, because rendering runs on the CPU.
 - The problem was found from nominal runs, before looking at any result of notebooks 17 or 19.
-- `disturbances.py` and notebooks 16, 17 and 19 stay unchanged as records of what ran. The parameter ablations of notebook 19 are not repeated here.
+- `disturbances.py` and notebooks 16, 17 and 19 stay unchanged as records of what ran. In notebook 19 the problem affects 72 of the 180 planned runs.
 - The initial pose shift is still not verified to lie outside the training range, which the proposal asks for.

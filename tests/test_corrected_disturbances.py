@@ -92,14 +92,18 @@ class CorrectedDisturbanceTests(unittest.TestCase):
 
 class CorrectedPlanTests(unittest.TestCase):
     def test_plans(self):
-        repair, main = make_protocol(), make_protocol(mode='main', seeds_per_condition=20)
+        repair, main = make_protocol(), make_protocol(mode='main', seeds_per_condition=50)
         self.assertEqual((repair['conditions'], repair['seeds']), (['object_displacement', 'gripper_open'], list(range(50000, 50005))))
-        self.assertEqual(len(jobs(repair))*len(repair['methods']), 70); self.assertEqual(len(jobs(main))*len(main['methods']), 700)
+        self.assertEqual(len(jobs(repair))*len(repair['methods']), 70); self.assertEqual(len(jobs(main))*len(main['methods']), 1750)
         self.assertFalse(set(main['seeds']) & (set(range(20000, 20320)) | set(range(50000, 50100)) | set(range(52000, 52050)) | set(range(60000, 60003))))
         self.assertEqual(json.loads(json.dumps(repair)), repair)
         analysis = summarize(repair, []); self.assertEqual(analysis['planned'], 70)
         self.assertEqual({r['family_size'] for r in analysis['contrasts'] if r['family'] == 'primary_perturbed'}, {6})
-        with self.assertRaises(ValueError): make_protocol(mode='ablations')
+        ablations = make_protocol(mode='ablations')
+        self.assertEqual((len(ablations['methods']), len(ablations['conditions']), ablations['seeds'][0]), (12, 5, 60000))
+        self.assertEqual(ablations['disturbances'], repair['disturbances']); self.assertEqual(ablations['disturbances']['object_onset'], 24)
+        for bad in (dict(mode='other'), dict(workers=0), dict(workers=13)):
+            with self.assertRaises(ValueError): make_protocol(**bad)
 
     def test_notebook_matches_the_sources_and_archives_missing_inputs(self):
         from build_corrected_notebook import build_runner
@@ -109,25 +113,26 @@ class CorrectedPlanTests(unittest.TestCase):
         notebook = json.loads((ROOT/'notebooks/20_can_corrected_disturbances.ipynb').read_text(encoding='utf-8'))
         codes = [c['source'] for c in notebook['cells'] if c['cell_type'] == 'code']
         for code in codes: ast.parse(code); self.assertNotIn('extended-experiments', code); self.assertNotIn('run_can_extended', code)
-        embedded = next(ast.literal_eval(n.value) for n in ast.parse(codes[1]).body if isinstance(n, ast.Assign) and getattr(n.targets[0], 'id', None) == 'EMBEDDED')
+        embedded = next(ast.literal_eval(n.value) for n in ast.parse(codes[2]).body if isinstance(n, ast.Assign) and getattr(n.targets[0], 'id', None) == 'EMBEDDED')
         self.assertEqual(embedded['run_can_corrected.py'], runner)
         for name in ('corrected_disturbances', 'corrected_records', 'extended_records', 'comparison_records', 'disturbances', 'engine', 'live_recovery'):
             self.assertEqual(embedded[f'sg_recover/{name}.py'], (ROOT/f'src/sg_recover/{name}.py').read_text(encoding='utf-8'), name)
         display = types.ModuleType('IPython.display'); display.display = lambda *a, **k: None; display.FileLink = str
         ipython = types.ModuleType('IPython'); ipython.display = display; before = Path.cwd()
-        for mode in ('repair', 'main'):
+        for mode in ('repair', 'main', 'ablations'):
             with tempfile.TemporaryDirectory() as temporary:
                 try:
                     work, inputs, scope = Path(temporary)/'work', Path(temporary)/'inputs', {}; work.mkdir(); inputs.mkdir()
                     with patch.dict(sys.modules, {'IPython': ipython, 'IPython.display': display}), contextlib.redirect_stdout(io.StringIO()), \
                             patch('subprocess.run', side_effect=AssertionError('No setup without inputs')):
-                        code = codes[0].replace("MODE = 'repair'", f"MODE = '{mode}'", 1)
+                        exec(codes[0], scope); self.assertFalse(scope['IN_COLAB'])
+                        code = codes[1].replace("MODE = 'main' if IN_COLAB else 'repair'", f"MODE = '{mode}'", 1)
                         exec(code.replace("'/kaggle/working'", repr(str(work))).replace("'/kaggle/input'", repr(str(inputs))), scope)
                         plan = scope['protocol']
                         self.assertEqual(plan, make_protocol(mode=mode, seeds_per_condition=len(plan['seeds']), max_hours=plan['max_hours'],
                                                              workers=plan['workers'], source_hashes=plan['source_hashes']))
-                        self.assertEqual(len(jobs(plan))*len(plan['methods']), dict(repair=70, main=700)[mode])
-                        for code in codes[1:-1]: exec(code, scope)
+                        self.assertEqual(len(jobs(plan))*len(plan['methods']), dict(repair=70, main=1750, ablations=300)[mode]); self.assertEqual(plan['workers'], 4)
+                        for code in codes[2:-1]: exec(code, scope)
                     with ZipFile(work/'sg-recover-corrected-disturbances-report.zip') as archive:
                         self.assertIn('runtime-code/run_can_corrected.py', archive.namelist()); self.assertIn('setup-error.json', archive.namelist())
                 finally: os.chdir(before)

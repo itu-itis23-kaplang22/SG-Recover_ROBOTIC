@@ -32,7 +32,45 @@ def build_runner():
         ("row['external_intervention_event_count']=len(scene.events)", "row['external_intervention_event_count']=len(scene.applied_events())"),
         ("status='locked_for_this_exploratory_comparison'", "status='locked_for_this_corrected_comparison'"),
         ('from sg_recover.extended_records import make_protocol', 'from sg_recover.corrected_records import make_protocol'),
+        # Several workers share a GPU: rendering runs on the CPU and takes most of the time.
+        ("device=torch.device('cuda:'+str(args.worker))", "device=torch.device('cuda:'+str(args.worker%max(1,torch.cuda.device_count())))"),
+        ("workers=min(protocol['workers'],torch.cuda.device_count());", "workers=protocol['workers'];"),
+        ("workers,'GPU workers;'", "workers,'workers on',torch.cuda.device_count(),'GPU(s);'"),
         ('partial-extended-report.zip', 'partial-corrected-report.zip'))
+
+
+COLAB = '''
+import os
+IN_COLAB = 'KAGGLE_KERNEL_RUN_TYPE' not in os.environ and 'COLAB_RELEASE_TAG' in os.environ
+if IN_COLAB:
+    import shutil, subprocess, threading, time
+    from pathlib import Path
+    from google.colab import drive
+    drive.mount('/content/drive')            # Google asks you to allow this
+    import kagglehub
+    kagglehub.login()                        # Enter your own Kaggle token here
+    inputs, saved = Path('/kaggle/input'), Path('/content/drive/MyDrive/sg-recover')
+    inputs.mkdir(parents=True, exist_ok=True); Path('/kaggle/working').mkdir(parents=True, exist_ok=True); saved.mkdir(exist_ok=True)
+    def fetch(name, download):
+        if not (inputs/name).exists(): shutil.copytree(download(), inputs/name)
+        print('Input ready:', name, flush=True)
+    fetch('demonstrations', lambda: kagglehub.dataset_download('goncakaplan/sg-recover-demonstrations'))
+    for name in ('sg-10-fast-can-training', 'sg-09-can-score-fitting', 'sg-13-can-alarm-calibration'):
+        fetch(name, lambda name=name: kagglehub.notebook_output_download('busraas6/'+name))
+    # Render with Mesa on the CPU, as on Kaggle, where the alarm was calibrated.
+    subprocess.run('apt-get -qq update && apt-get -qq install -y libegl1 libegl-mesa0 libgl1-mesa-dri libgles2 libopengl0', shell=True, check=True)
+    mesa = Path('/usr/share/glvnd/egl_vendor.d/50_mesa.json')
+    if not mesa.exists(): raise RuntimeError('Mesa renderer is missing')
+    os.environ['__EGL_VENDOR_LIBRARY_FILENAMES'] = str(mesa)
+    def keep_copies():
+        while True:
+            time.sleep(300)
+            for path in Path('/kaggle/working').rglob('*report.zip'):
+                try: shutil.copyfile(path, saved/(globals().get('MODE', 'run')+'-'+path.name))
+                except OSError as error: print('Drive copy failed:', error, flush=True)
+    threading.Thread(target=keep_copies, daemon=True).start()
+print('Colab' if IN_COLAB else 'Kaggle', '-', os.cpu_count(), 'CPUs')
+'''
 
 
 def main():
@@ -47,7 +85,7 @@ def main():
     for name in ('corrected_disturbances', 'corrected_records'):
         embedded[f'sg_recover/{name}.py'] = (ROOT/f'src/sg_recover/{name}.py').read_text(encoding='utf-8')
     hashes = {k: hashlib.sha256(v.encode()).hexdigest() for k, v in embedded.items()}
-    plans = {mode: make_protocol(mode=mode, source_hashes=hashes) for mode in ('repair', 'main')}
+    plans = {mode: make_protocol(mode=mode, source_hashes=hashes) for mode in ('repair', 'main', 'ablations')}
 
     names = (('sg-recover-extended-experiments', 'sg-recover-corrected-disturbances'), ('sg-recover-extended-', 'sg-recover-corrected-'),
              ('run_can_extended', 'run_can_corrected'))
@@ -60,18 +98,22 @@ def main():
     start, end = first.index('PROTOCOL_TEMPLATE ='), first.index('import math')
     first = first[:start]+f'PLANS = {plans!r}\n'+first[end:]
     start, end = first.index('protocol=dict(PROTOCOL_TEMPLATE)'), first.index('\nif RESUME_RUN:')
-    first = first[:start]+'''if MODE not in PLANS: raise ValueError('Choose repair or main')
+    first = first[:start]+'''if MODE not in PLANS: raise ValueError('Choose repair, main or ablations')
 protocol=dict(PLANS[MODE]);first_seed=protocol['seeds'][0]
 protocol.update(seeds=list(range(first_seed,first_seed+SEEDS_PER_CONDITION)),max_hours=float(MAX_RUN_HOURS),workers=GPU_WORKERS)
 '''+first[end:]
     first = '''# Choose these BEFORE looking at any result.
-MODE = 'repair'  # 'repair': the two corrected conditions on notebook 17's five starts. 'main': all five conditions on new starts.
-SEEDS_PER_CONDITION = 5 if MODE=='repair' else 20
-MAX_RUN_HOURS = 4.0 if MODE=='repair' else 10.0
-GPU_WORKERS = 2
+MODE = 'main' if IN_COLAB else 'repair'  # 'repair': the two corrected conditions on notebook 17's five starts. 'main': all five conditions on new starts. 'ablations': notebook 19's twelve variants.
+SEEDS_PER_CONDITION = dict(repair=5,main=50,ablations=5)[MODE]
+MAX_RUN_HOURS = 4.0 if MODE=='repair' else 5.0
+GPU_WORKERS = max(2,min(8,os.cpu_count()*2//3)) if IN_COLAB else 4  # Robot processes in total, shared over the GPUs
 RESUME_RUN = None  # A saved notebook-20 run folder, to continue it with the same settings
-'''+renamed(first)
-    setup = codes[1][codes[1].index('SETUP_OK=False'):]
+'''+replaced(renamed(first), ('GPU_WORKERS not in (1,2)', 'not 1<=GPU_WORKERS<=12'))
+    setup = replaced(codes[1][codes[1].index('SETUP_OK=False'):], ('\n    SETUP_OK=True\n', '''
+    try: print(command([python, '-c', 'import mujoco; c=mujoco.GLContext(64,64); c.make_current(); from OpenGL import GL; print("Renderer:", GL.glGetString(GL.GL_RENDERER).decode())'], env=dict(environment, MUJOCO_EGL_DEVICE_ID='0'))[-200:])
+    except Exception as error: print('Renderer name unavailable:', str(error)[-200:])
+    SETUP_OK=True
+'''))
 
     cells = []
     def cell(kind, text):
@@ -84,13 +126,17 @@ Replaces the `object_displacement` and `gripper_open` results of notebooks 17 an
 
 **Attach** the same four inputs as notebooks 17 and 19: SG-Recover Demonstrations, SG-10 (version 3), SG-09 and SG-13. **Set** GPU T4 x2 and Internet on, then Save Version / Save & Run All.
 
-- `MODE='repair'` (default): two corrected conditions, seven methods, notebook 17's five starts, **70 episodes**.
-- `MODE='main'`: five conditions, seven methods, 20 new starts, **700 episodes**. It may need a second session; continue it with `RESUME_RUN`.
+- `MODE='repair'` (default on Kaggle): two corrected conditions, seven methods, notebook 17's five starts, **70 episodes**.
+- `MODE='main'` (default on Colab): five conditions, seven methods, up to 50 new starts, **1,750 episodes planned**, at most five hours. It works through complete starts in order and stops only on time, never on results. Report the number of starts actually completed.
+- `MODE='ablations'`: notebook 19's twelve variants (number of candidates, failure penalty, checkpoint age, early abort), five conditions, five starts, **300 episodes**.
+
+On Colab, choose a GPU runtime with High-RAM, run all cells, allow Google Drive and enter your own Kaggle token when asked. The report is copied to `MyDrive/sg-recover` every five minutes.
 
 | Disturbance | Before | Now |
 | --- | --- | --- |
 | Object displacement (4 cm) | step 48, usually while the can is held | step 24, before the grasp; skipped and recorded if the can is already held |
 | Gripper opening | steps 48-51 | 8 steps, starting at the first step from 48 on at which the can is held |''')
+    cell('code', COLAB)
     cell('code', first)
     cell('markdown', '## Set up')
     cell('code', f"EXPECTED_SOURCE = {values['EXPECTED_SOURCE']!r}\nEMBEDDED = {embedded!r}\n"+renamed(setup))

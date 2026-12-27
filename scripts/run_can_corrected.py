@@ -134,7 +134,7 @@ def worker(args, protocol):
     from PIL import Image
     import imageio.v2 as imageio
     sys.path.insert(0,str(args.source_root));torch.set_num_threads(1)
-    sha=digest(protocol);device=torch.device('cuda:'+str(args.worker))
+    sha=digest(protocol);device=torch.device('cuda:'+str(args.worker%max(1,torch.cuda.device_count())))
     assigned=[j for j in jobs(protocol) if j['block']%args.active_workers==args.worker]
     pending=[(j,m) for j in assigned for m in j['methods'] if completed_record(args.output/'episodes'/episode_key(j['seed'],j['condition'],m),sha) is None]
     if not pending:print('All assigned episodes already complete.',flush=True);return
@@ -252,13 +252,13 @@ def worker(args, protocol):
 def coordinator(args, protocol):
     import torch
     if not torch.cuda.is_available():raise RuntimeError('GPU is required for the real comparison')
-    workers=min(protocol['workers'],torch.cuda.device_count());args.output.mkdir(parents=True,exist_ok=True)
+    workers=protocol['workers'];args.output.mkdir(parents=True,exist_ok=True)
     deadline=time.time()+protocol['max_hours']*3600
     atomic_json(args.output/'invocation.json',dict(started_unix=time.time(),deadline_unix=deadline,
         active_gpu_workers=workers,requested_gpu_workers=protocol['workers'],protocol_sha256=digest(protocol)))
     atomic_json(args.output/'planned-episodes.json',[dict(seed=j['seed'],condition=j['condition'],method=m,
         block=j['block'],gpu_worker=j['block']%workers) for j in jobs(protocol) for m in j['methods']])
-    print('LOCKED PLAN:',len(jobs(protocol))*len(protocol['methods']),'episodes;',workers,'GPU workers;',protocol['max_hours'],'hour soft limit',flush=True)
+    print('LOCKED PLAN:',len(jobs(protocol))*len(protocol['methods']),'episodes;',workers,'workers on',torch.cuda.device_count(),'GPU(s);',protocol['max_hours'],'hour soft limit',flush=True)
     processes=[];files=[];offsets=[0]*workers;last_signature=None;last_archive=0.
     archive=args.output.parent/'partial-corrected-report.zip'
     try:

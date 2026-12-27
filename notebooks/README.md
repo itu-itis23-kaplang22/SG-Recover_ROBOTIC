@@ -1,6 +1,6 @@
 ## Corrected disturbances: notebook 20
 
-[20_can_corrected_disturbances.ipynb](20_can_corrected_disturbances.ipynb) repeats the seven-method comparison with a working object displacement and gripper opening. In notebooks 17 and 19 these two conditions did not act as intended ([decision 0009](../docs/decisions/0009-corrected-disturbances.md)). Same four inputs, GPU T4 x2 and Internet. The default is 70 episodes; `MODE='main'` runs 700. It has not run yet.
+[20_can_corrected_disturbances.ipynb](20_can_corrected_disturbances.ipynb) repeats the seven-method comparison with a working object displacement and gripper opening. In notebooks 17 and 19 these two conditions did not act as intended ([decision 0009](../docs/decisions/0009-corrected-disturbances.md)). Same four inputs, GPU T4 x2 and Internet. The default is 70 episodes. `MODE='main'` runs up to 1,750 in at most five hours and also works on Colab; `MODE='ablations'` replaces notebook 19 (300 episodes). It has not run yet.
 
 ## Square training completed; scores/calibration still in progress
 
