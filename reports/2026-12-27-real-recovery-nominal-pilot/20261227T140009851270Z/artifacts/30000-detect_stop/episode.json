@@ -1,0 +1,12 @@
+{
+  "seed": 30000,
+  "method": "detect_stop",
+  "status": "completed",
+  "success": true,
+  "steps": 83,
+  "rewinds": 0,
+  "rewind_steps": 0,
+  "alarms": 0,
+  "reason": "success",
+  "wall_seconds": 29.893123599999967
+}

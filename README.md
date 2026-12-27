@@ -2,7 +2,7 @@
 
 SG-Recover studies whether a robot can respond to a calibrated failure alarm by physically returning only the robot to an eligible pose and selecting a fresh action chunk using frozen learned scores.
 
-**Next:** execute [notebook 15](notebooks/15_can_recovery_integration_pilot.ipynb) with the selected Can policy, fitted scores and real calibrated band. Its supplied attempt stopped at input discovery and executed zero episodes. Run the updated first cell until all four input roles are READY, then run the 14-episode nominal integration pilot. [Instructions](docs/REAL_RECOVERY_PILOT.md).
+**Next:** run [notebook 17](notebooks/17_can_comparison_ablation.ipynb) with the same four real inputs for the exploratory disturbed Can comparison and component ablations. [Instructions](docs/COMPARISON_ABLATION.md). Notebook 15 has now completed all 14 nominal episodes on two starts with no errors, alarms or rewinds. This passes nominal wiring, not recovery effectiveness. [Verified result](reports/2026-12-27-real-recovery-nominal-pilot/README.md).
 
 **Evidence:** contributor records report 17/20 fresh Can baseline successes at step 10,300, fitted scores and successful alarm calibration; full source outputs still require import. Independently archived evidence verifies demonstration replay and a physical robot-only rewind component. These do not establish a learned recovery advantage. The original Square commitment and the main paired comparison remain unresolved.
 

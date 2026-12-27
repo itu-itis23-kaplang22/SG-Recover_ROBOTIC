@@ -1,0 +1,46 @@
+
+============= Initialized Observation Utils with Obs Spec =============
+
+using obs modality: low_dim with keys: ['robot0_gripper_qpos', 'robot0_eef_quat', 'robot0_eef_pos']
+using obs modality: rgb with keys: ['robot0_eye_in_hand_image', 'agentview_image']
+using obs modality: depth with keys: []
+using obs modality: scan with keys: []
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=None`.
+  warnings.warn(msg)
+Diffusion params: 2.556120e+08
+Vision params: 2.239418e+07
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /tmp/sg-recover-recovery-pilot-20261227T140009851270Z/venv/lib/python3.13/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+[robosuite WARNING] Could not import robosuite_models. Some robots may not be available. If you want to use these robots, please install robosuite_models from source (https://github.com/ARISE-Initiative/robosuite_models) or through pip install. (__init__.py:30)
+[robosuite WARNING] Could not load the mink-based whole-body IK. Make sure you install related import properly, otherwise you will not be able to use the default IK controller setting for GR1 robot. (__init__.py:40)
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-recovery-pilot-20261227T140009851270Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+30000 policy completed success True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-recovery-pilot-20261227T140009851270Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+30000 detect_stop completed success True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-recovery-pilot-20261227T140009851270Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+30000 blind_retry completed success True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-recovery-pilot-20261227T140009851270Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+30000 random_k completed success True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-recovery-pilot-20261227T140009851270Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+30000 sg_recover completed success True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-recovery-pilot-20261227T140009851270Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+30000 failure_aware completed success True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-recovery-pilot-20261227T140009851270Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+30000 early_abort completed success True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-recovery-pilot-20261227T140009851270Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+30001 policy completed success True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-recovery-pilot-20261227T140009851270Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+30001 detect_stop completed success True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-recovery-pilot-20261227T140009851270Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+30001 blind_retry completed success True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-recovery-pilot-20261227T140009851270Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+30001 random_k completed success True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-recovery-pilot-20261227T140009851270Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+30001 sg_recover completed success True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-recovery-pilot-20261227T140009851270Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+30001 failure_aware completed success True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-recovery-pilot-20261227T140009851270Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+30001 early_abort completed success True

@@ -1,3 +1,7 @@
+## Latest imported experiment
+
+[Real nominal recovery integration, December 27](2026-12-27-real-recovery-nominal-pilot/README.md): 14/14 completed successes across seven methods and two starts; 1,337 physical steps; no alarms, rewinds or recovery selections. Verified all inventory/runtime-source hashes. This passes nominal integration, not a recovery-benefit comparison. Next is notebook 17's disturbed exploratory grid.
+
 # Evidence for the final submission
 
 Use the [final report draft](../docs/FINAL_REPORT_DRAFT.md) for cross-report synthesis and the [finishing plan](../docs/FINISHING_PLAN.md) for missing experimental outputs. Existing dated reports retain their own chronology and raw files. The selected step-10,300 policy, fitted scores and real alarm calibration are contributor-reported until their complete reports are imported; no integrated learned-recovery advantage is established.

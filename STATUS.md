@@ -1,6 +1,6 @@
 # Current project status
 
-The next execution is the **real recovery integration pilot in notebook 15**. No further Can training or rerun of completed diagnostic notebooks is currently scheduled. Gonca owns all remaining work. [Finishing plan and acceptance gates](docs/FINISHING_PLAN.md).
+The next execution is the **disturbed real-policy comparison and component ablations in notebook 17**. Notebook 15 completed all 14 nominal episodes successfully, with no alarms or rewinds. No further Can training or rerun of completed diagnostic notebooks is currently scheduled. Gonca owns all remaining work. [Finishing plan and acceptance gates](docs/FINISHING_PLAN.md).
 
 ## Evidence and readiness
 
@@ -10,7 +10,7 @@ The next execution is the **real recovery integration pilot in notebook 15**. No
 | Selected Can manipulation policy | Contributor reports 17/20 fresh successes at step 10,300 versus older model 5/20 | Obtain full SG-10 v3 output and independently import its evidence |
 | Learned scores and alarm | Contributor reports fitted logpZO/RND, a small ranking effect and 200 successful calibration runs | Obtain SG-09 scores and completed real calibration output; audit raw reports |
 | Physical robot-only return | Notebook 14 component passed; 30 physical rewind steps; about 0.106 mm final error | Validate behavior within learned-policy recovery, including contacts and cumulative budget |
-| Real integrated recovery | Notebook 15 is implemented; supplied attempt stopped at input discovery, zero episodes | Run the updated first cell until all four input roles are READY, then run all 14 pilot episodes |
+| Real integrated recovery | Notebook 15: 14/14 nominal successes on two starts, 0 errors, 0 alarms/rewinds | Normal model/score/band wiring passed; actual alarm-driven recovery remains to be exercised under disturbances |
 | Disturbances | Five components implemented; notebook 16 and six new local tests prepared | Real mechanics output and learned-runner integration; provisional settings are not main protocol |
 | Main comparison | Seven methods and statistical utilities exist | Measure full recovery throughput; lock scope/settings/seeds/N; execute paired evaluation |
 | Final deliverables | Evidence-backed English report draft prepared | Fill audited experiment tables, then produce slides, selected videos and release index |
@@ -19,9 +19,9 @@ Latest local suite: 169 tests run, 143 passed, 26 skipped. This is software vali
 
 ## Immediate Kaggle action
 
-Open [15_can_recovery_integration_pilot.ipynb](notebooks/15_can_recovery_integration_pilot.ipynb). Attach the prepared Demonstrations Dataset, full SG-10 v3 model output, SG-09 score output and the completed real alarm calibration output. Run its first code cell only. All four roles must say READY before the full GPU run. If not, retain `sg-recover-input-check.zip` to identify the exact blocker. [Full instructions](docs/REAL_RECOVERY_PILOT.md).
+Open [17_can_comparison_ablation.ipynb](notebooks/17_can_comparison_ablation.ipynb), attach the same four inputs as the completed notebook 15, select GPU T4 x2 and Internet, check the first-cell READY states and declared grid, then Save Version / Save & Run All once. The default is an exploratory 175 planned episodes with a four-hour soft evaluation limit. Keep the saved version and download `sg-recover-comparison-ablation-report.zip`. [Guide](docs/COMPARISON_ABLATION.md).
 
-Notebook 16 is an optional input-free CPU mechanics check while artifact access is pending. It does not replace or add an input requirement to notebook 15. Older notebooks remain evidence, not a list to rerun.
+Inspect the first disturbed blocks for errors, alarms, actual rewind/candidate/memory activation and equal initial-state identities. Nominal 14/14 does not establish recovery effectiveness. [Audited notebook-15 result](reports/2026-12-27-real-recovery-nominal-pilot/README.md).
 
 ## Completion boundary
 

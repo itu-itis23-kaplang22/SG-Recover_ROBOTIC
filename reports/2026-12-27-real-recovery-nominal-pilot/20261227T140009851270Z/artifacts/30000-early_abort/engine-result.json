@@ -1,0 +1,203 @@
+{
+  "method": "early_abort",
+  "seed": 30000,
+  "condition": "nominal",
+  "success": true,
+  "steps": 83,
+  "rewind_steps": 0,
+  "rewinds": 0,
+  "alarms": 0,
+  "reason": "success",
+  "wall_seconds": 29.82613259200002,
+  "selection_seconds": [
+    0.5726818429999412,
+    0.5461851190000289,
+    0.5682415080000283,
+    0.5662366590000829,
+    0.5444097260000262,
+    0.5567386179999403,
+    0.5818958620000103,
+    0.5531258809999144,
+    0.5498189850000017,
+    0.5661468309999691,
+    0.5404144830000632
+  ],
+  "events": [
+    {
+      "kind": "monitor",
+      "step": 0,
+      "phase": 0,
+      "score": 52.95793914794922,
+      "threshold": 96.46941007641398,
+      "high": false
+    },
+    {
+      "kind": "action",
+      "step": 0,
+      "phase": 0,
+      "candidates": 1,
+      "selected": 0,
+      "recovery": false
+    },
+    {
+      "kind": "monitor",
+      "step": 8,
+      "phase": 8,
+      "score": 100.94685363769531,
+      "threshold": 120.1920791803599,
+      "high": false
+    },
+    {
+      "kind": "action",
+      "step": 8,
+      "phase": 8,
+      "candidates": 1,
+      "selected": 0,
+      "recovery": false
+    },
+    {
+      "kind": "monitor",
+      "step": 16,
+      "phase": 16,
+      "score": 120.8287353515625,
+      "threshold": 222.65719085580972,
+      "high": false
+    },
+    {
+      "kind": "action",
+      "step": 16,
+      "phase": 16,
+      "candidates": 1,
+      "selected": 0,
+      "recovery": false
+    },
+    {
+      "kind": "monitor",
+      "step": 24,
+      "phase": 24,
+      "score": 139.07911682128906,
+      "threshold": 206.86095645632622,
+      "high": false
+    },
+    {
+      "kind": "action",
+      "step": 24,
+      "phase": 24,
+      "candidates": 1,
+      "selected": 0,
+      "recovery": false
+    },
+    {
+      "kind": "monitor",
+      "step": 32,
+      "phase": 32,
+      "score": 81.71561431884766,
+      "threshold": 209.06665082362866,
+      "high": false
+    },
+    {
+      "kind": "action",
+      "step": 32,
+      "phase": 32,
+      "candidates": 1,
+      "selected": 0,
+      "recovery": false
+    },
+    {
+      "kind": "monitor",
+      "step": 40,
+      "phase": 40,
+      "score": 69.68304443359375,
+      "threshold": 218.17550770994114,
+      "high": false
+    },
+    {
+      "kind": "action",
+      "step": 40,
+      "phase": 40,
+      "candidates": 1,
+      "selected": 0,
+      "recovery": false
+    },
+    {
+      "kind": "monitor",
+      "step": 48,
+      "phase": 48,
+      "score": 57.56790542602539,
+      "threshold": 223.77442325109854,
+      "high": false
+    },
+    {
+      "kind": "action",
+      "step": 48,
+      "phase": 48,
+      "candidates": 1,
+      "selected": 0,
+      "recovery": false
+    },
+    {
+      "kind": "monitor",
+      "step": 56,
+      "phase": 56,
+      "score": 45.47859191894531,
+      "threshold": 219.23971557617188,
+      "high": false
+    },
+    {
+      "kind": "action",
+      "step": 56,
+      "phase": 56,
+      "candidates": 1,
+      "selected": 0,
+      "recovery": false
+    },
+    {
+      "kind": "monitor",
+      "step": 64,
+      "phase": 64,
+      "score": 48.007225036621094,
+      "threshold": 213.6999292124463,
+      "high": false
+    },
+    {
+      "kind": "action",
+      "step": 64,
+      "phase": 64,
+      "candidates": 1,
+      "selected": 0,
+      "recovery": false
+    },
+    {
+      "kind": "monitor",
+      "step": 72,
+      "phase": 72,
+      "score": 59.9494514465332,
+      "threshold": 222.16087209230727,
+      "high": false
+    },
+    {
+      "kind": "action",
+      "step": 72,
+      "phase": 72,
+      "candidates": 1,
+      "selected": 0,
+      "recovery": false
+    },
+    {
+      "kind": "monitor",
+      "step": 80,
+      "phase": 80,
+      "score": 89.6301040649414,
+      "threshold": 208.01781568036992,
+      "high": false
+    },
+    {
+      "kind": "action",
+      "step": 80,
+      "phase": 80,
+      "candidates": 1,
+      "selected": 0,
+      "recovery": false
+    }
+  ]
+}

@@ -1,3 +1,7 @@
+## Latest result and next run
+
+Notebook 15 now completed 14/14 nominal episodes on two starts with no errors, alarms or rewinds. [Verified result](../reports/2026-12-27-real-recovery-nominal-pilot/README.md). Next use [17_can_comparison_ablation.ipynb](17_can_comparison_ablation.ipynb), same four inputs, GPU T4 x2 and Internet, for the exploratory disturbed comparison. Real recovery/ablation effects remain unmeasured. Preparation-time pending statements below retain their own chronology.
+
 ## After notebook 15: one comparison and ablation notebook
 
 [17_can_comparison_ablation.ipynb](17_can_comparison_ablation.ipynb): the same four inputs, GPU T4 x2 and Internet. Seven methods, five conditions, five paired starts (175 planned exploratory Can episodes); up to two GPU workers, four-hour soft evaluation limit, per-episode video/CSV/JSONL/events, paired component contrasts, PNG/SVG figures, visible errors/missing pairs, verified continuation and intermediate ZIP snapshots. Run only after auditing notebook 15. Download sg-recover-comparison-ablation-report.zip. [Guide and limits](../docs/COMPARISON_ABLATION.md). No new training or report-writing task is introduced. Real GPU execution is pending.

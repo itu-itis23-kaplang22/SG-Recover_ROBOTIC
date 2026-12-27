@@ -1,3 +1,7 @@
+# Latest execution: nominal integration completed
+
+Run 20261227T140009851270Z completed all fourteen episodes without error, using the selected real policy, scores and band. Both starts succeeded under every method, with zero alarms/rewinds and exactly matching commands/EEF trajectories. [Verified output](../reports/2026-12-27-real-recovery-nominal-pilot/README.md). This validates nominal wiring but does not exercise recovery. Proceed to [notebook 17](../notebooks/17_can_comparison_ablation.ipynb) for the disturbed exploratory comparison. The earlier input-gate failure and preparation instructions below remain historical/reproduction records.
+
 # Real Can policy, scores, calibrated alarm and physical recovery
 
 The first supplied pilot archive stopped at the input gate; no episode ran. Use the updated notebook first code cell as a dependency-free input check. All four roles must say READY before Save & Run All. MISSING/AMBIGUOUS states include mount/candidate/rejection details and a downloadable sg-recover-input-check.zip. See the [preserved failed-input report](../reports/2026-12-25-recovery-input-gate/README.md).

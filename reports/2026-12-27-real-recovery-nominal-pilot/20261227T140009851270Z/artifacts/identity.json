@@ -1,0 +1,38 @@
+{
+  "policy_sha256": "2fca531c8ca0046e6151a473113e090d6084a35de506e284c9b469dfe52c9efd",
+  "scores_sha256": "25aa9df3f3070187b6bf09ce6a448f8f2fe0cad6f20a2f925a65c67e26802b30",
+  "band_sha256": "74796f9b1dbe1ce6694e365276bf166bc162884e2e96dcbb05ba187f8d74ad77",
+  "policy_settings": {
+    "sampler_steps": 20,
+    "sample_autocast": true,
+    "demonstration_look": true
+  },
+  "config": {
+    "budget": 400,
+    "horizon": 16,
+    "execute": 8,
+    "action_start": 1,
+    "candidates": 8,
+    "recovery_replans": 5,
+    "max_rewinds": 2,
+    "checkpoint_age": 16,
+    "penalty": 1.0,
+    "lift": 0.05,
+    "steps_per_leg": 10
+  },
+  "workspace_bounds": [
+    [
+      -1.0,
+      -1.0,
+      0.6
+    ],
+    [
+      1.0,
+      1.0,
+      1.7
+    ]
+  ],
+  "runner_sha256": "81614adf7078fdf8d135b166779690d6c8384ae8c3bd471ba5ae11c40a39974b",
+  "history": "latest two physical observations; first frame repeated",
+  "renderer_device": 0
+}

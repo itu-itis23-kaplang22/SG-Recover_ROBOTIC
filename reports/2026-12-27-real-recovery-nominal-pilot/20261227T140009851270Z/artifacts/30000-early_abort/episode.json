@@ -1,0 +1,12 @@
+{
+  "seed": 30000,
+  "method": "early_abort",
+  "status": "completed",
+  "success": true,
+  "steps": 83,
+  "rewinds": 0,
+  "rewind_steps": 0,
+  "alarms": 0,
+  "reason": "success",
+  "wall_seconds": 29.82613259200002
+}

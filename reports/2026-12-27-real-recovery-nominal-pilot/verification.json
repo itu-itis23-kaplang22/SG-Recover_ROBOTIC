@@ -1,0 +1,122 @@
+{
+  "status": "verified_nominal_integration_pilot",
+  "run": "20261227T140009851270Z",
+  "archive_sha256": "5fa8cfb12bb57fbbe66f4f0218987c40c9c3ef8663e580c3bfc6ecfe93902e1e",
+  "original_files": 119,
+  "inventory_entries_verified": 118,
+  "runtime_source_hashes_verified": 23,
+  "episodes": 14,
+  "completed": 14,
+  "errors": 0,
+  "successes": 14,
+  "independent_initial_seeds": [
+    30000,
+    30001
+  ],
+  "physical_steps": 1337,
+  "telemetry_kinds": {
+    "policy": 1337
+  },
+  "learned_monitor_events": 175,
+  "above_band_monitor_events": 0,
+  "action_events": 175,
+  "recovery_action_events": 0,
+  "candidate_counts": {
+    "1": 175
+  },
+  "alarms": 0,
+  "rewinds": 0,
+  "min_threshold_minus_score": 19.245225542664585,
+  "videos_with_mp4_container_headers": 14,
+  "summed_episode_wall_seconds": 498.26411912299994,
+  "artifact_identity_fields_match_selected": true,
+  "actual_weight_bytes_in_archive": false,
+  "paired_trajectory_checks": [
+    {
+      "seed": 30000,
+      "method": "policy",
+      "max_abs_action_difference": 0.0,
+      "max_abs_eef_difference_m": 0.0
+    },
+    {
+      "seed": 30000,
+      "method": "detect_stop",
+      "max_abs_action_difference": 0.0,
+      "max_abs_eef_difference_m": 0.0
+    },
+    {
+      "seed": 30000,
+      "method": "blind_retry",
+      "max_abs_action_difference": 0.0,
+      "max_abs_eef_difference_m": 0.0
+    },
+    {
+      "seed": 30000,
+      "method": "random_k",
+      "max_abs_action_difference": 0.0,
+      "max_abs_eef_difference_m": 0.0
+    },
+    {
+      "seed": 30000,
+      "method": "sg_recover",
+      "max_abs_action_difference": 0.0,
+      "max_abs_eef_difference_m": 0.0
+    },
+    {
+      "seed": 30000,
+      "method": "failure_aware",
+      "max_abs_action_difference": 0.0,
+      "max_abs_eef_difference_m": 0.0
+    },
+    {
+      "seed": 30000,
+      "method": "early_abort",
+      "max_abs_action_difference": 0.0,
+      "max_abs_eef_difference_m": 0.0
+    },
+    {
+      "seed": 30001,
+      "method": "policy",
+      "max_abs_action_difference": 0.0,
+      "max_abs_eef_difference_m": 0.0
+    },
+    {
+      "seed": 30001,
+      "method": "detect_stop",
+      "max_abs_action_difference": 0.0,
+      "max_abs_eef_difference_m": 0.0
+    },
+    {
+      "seed": 30001,
+      "method": "blind_retry",
+      "max_abs_action_difference": 0.0,
+      "max_abs_eef_difference_m": 0.0
+    },
+    {
+      "seed": 30001,
+      "method": "random_k",
+      "max_abs_action_difference": 0.0,
+      "max_abs_eef_difference_m": 0.0
+    },
+    {
+      "seed": 30001,
+      "method": "sg_recover",
+      "max_abs_action_difference": 0.0,
+      "max_abs_eef_difference_m": 0.0
+    },
+    {
+      "seed": 30001,
+      "method": "failure_aware",
+      "max_abs_action_difference": 0.0,
+      "max_abs_eef_difference_m": 0.0
+    },
+    {
+      "seed": 30001,
+      "method": "early_abort",
+      "max_abs_action_difference": 0.0,
+      "max_abs_eef_difference_m": 0.0
+    }
+  ],
+  "learned_recovery_improvement_established": false,
+  "limits": "Two nominal starts repeated across seven inactive intervention methods. Not 14 independent starts; no learned alarm/rewind/ranking/abort exercised. Videos were container-checked, not visually reviewed."
+}
