@@ -2,25 +2,31 @@
 
 SG-Recover studies whether a robot can respond to a calibrated failure alarm by physically returning only the robot to an eligible pose and selecting a fresh action chunk using frozen learned scores.
 
-**Next:** run [notebook 17](notebooks/17_can_comparison_ablation.ipynb) with the same four real inputs for the exploratory disturbed Can comparison and component ablations. [Instructions](docs/COMPARISON_ABLATION.md). Notebook 15 has now completed all 14 nominal episodes on two starts with no errors, alarms or rewinds. This passes nominal wiring, not recovery effectiveness. [Verified result](reports/2026-12-27-real-recovery-nominal-pilot/README.md).
+The robot follows a flow-matching policy learned from demonstrations. When a calibrated alarm fires, only the arm moves back to an earlier pose. The policy then proposes several actions, and a learned score chooses one.
 
-**Evidence:** contributor records report 17/20 fresh Can baseline successes at step 10,300, fitted scores and successful alarm calibration; full source outputs still require import. Independently archived evidence verifies demonstration replay and a physical robot-only rewind component. These do not establish a learned recovery advantage. The original Square commitment and the main paired comparison remain unresolved.
-
-Use the [finishing plan](docs/FINISHING_PLAN.md), [current status](STATUS.md) and [final report draft](docs/FINAL_REPORT_DRAFT.md). Completed diagnostic notebooks do not need to be rerun. No new training is currently scheduled. [Earlier README snapshot](README_HISTORY.md).
+**Result:** on 40 paired starts in five conditions, choosing with the score was not better than a random choice or a simple retry. Recovery often stopped early because the arm returned with a closed, empty gripper. Opening it helped all methods in a small follow-up. [Final results](reports/2026-12-28-can-corrected-comparison/README.md).
 
 Repository: [itu-itis23-kaplang22/SG-Recover_ROBOTIC](https://github.com/itu-itis23-kaplang22/SG-Recover_ROBOTIC). Python package: `sg-recover`. Repository documentation, authored reports, notebook text and command messages use English.
 
-## Latest Square baseline result
+## Run it
 
-The independently audited notebook-18 intermediate output confirms Square 10/10 versus parent 0/10 on the same ten fresh starts, selected step 13888. This is baseline learning, not Square recovery success. [Evidence](reports/2026-12-27-square-baseline-confirmation/README.md). Score fitting is in progress; later-stage results remain pending. [Repair missing report videos without retraining](docs/SQUARE_REPORT_EXPORT.md).
+```
+pip install -e .
+python -m unittest discover -s tests
+```
 
-## Additional experimental work
+The tests need NumPy, SciPy, h5py, Matplotlib and PyTorch. The experiments run on Kaggle or Colab with a GPU:
 
-The owner reopened the original Square task. [Notebook 18](notebooks/18_square_training_pipeline.ipynb) independently prepares Square continuation, fresh before/after confirmation, and gated Square-only score/calibration stages. [Notebook 19](notebooks/19_can_parameter_ablations.ipynb) prepares K/lambda/minimum-age/abort ablations or an optional fresh-seed larger Can grid. Both preserve all generated evidence; neither is claimed executed or complete. [Square guide](docs/SQUARE_PIPELINE.md), [remaining Can experiments](docs/EXTENDED_EXPERIMENTS.md).
+| Notebook | Purpose |
+|---|---|
+| [10](notebooks/10_train_can_fast.ipynb) | Train the Can policy and select it with live tests |
+| [09](notebooks/09_fit_score_models.ipynb) | Fit the alarm and selection scores |
+| [13](notebooks/13_calibrate_can_alarm.ipynb) | Calibrate the alarm on 200 successful runs |
+| [20](notebooks/20_can_corrected_disturbances.ipynb) | Main comparison, ablations and follow-up (`MODE`) |
+
+The main code is in `src/sg_recover`: `engine.py` (recovery loop and seven methods), `scores.py`, `calibration.py`, `ranking.py`, `rewind.py`, `gripper_release.py`, `corrected_disturbances.py` and `statistics.py`.
 
 ## Project guide
-
-After the real notebook-15 pilot is audited, [notebook 17](notebooks/17_can_comparison_ablation.ipynb) runs the exploratory Can comparison and component ablations in one workflow, retaining all videos, telemetry, tables and figures. [Settings, resume and interpretation](docs/COMPARISON_ABLATION.md). It is prepared, not a completed benchmark.
 
 | Document | Purpose |
 |---|---|

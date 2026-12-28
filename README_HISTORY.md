@@ -123,3 +123,23 @@ GitHub Actions is configured for the core checks on Python 3.10/3.12; no remote 
 ## Reference
 
 Pinned [FAIL-Detect source](https://github.com/CXU-TRI/FAIL-Detect): `b758e55f7c0c988188f2e4876ffc03ae8a3c30ed`. Third-party code retains its upstream license. This new core is not presented as a verified exact reproduction of the upstream training or calibration implementation.
+
+## README sections replaced on December 28, 2026
+
+**Next:** run [notebook 17](notebooks/17_can_comparison_ablation.ipynb) with the same four real inputs for the exploratory disturbed Can comparison and component ablations. [Instructions](docs/COMPARISON_ABLATION.md). Notebook 15 has now completed all 14 nominal episodes on two starts with no errors, alarms or rewinds. This passes nominal wiring, not recovery effectiveness. [Verified result](reports/2026-12-27-real-recovery-nominal-pilot/README.md).
+
+**Evidence:** contributor records report 17/20 fresh Can baseline successes at step 10,300, fitted scores and successful alarm calibration; full source outputs still require import. Independently archived evidence verifies demonstration replay and a physical robot-only rewind component. These do not establish a learned recovery advantage. The original Square commitment and the main paired comparison remain unresolved.
+
+Use the [finishing plan](docs/FINISHING_PLAN.md), [current status](STATUS.md) and [final report draft](docs/FINAL_REPORT_DRAFT.md). Completed diagnostic notebooks do not need to be rerun. No new training is currently scheduled. [Earlier README snapshot](README_HISTORY.md).
+
+### Latest Square baseline result
+
+The independently audited notebook-18 intermediate output confirms Square 10/10 versus parent 0/10 on the same ten fresh starts, selected step 13888. This is baseline learning, not Square recovery success. [Evidence](reports/2026-12-27-square-baseline-confirmation/README.md). Score fitting is in progress; later-stage results remain pending. [Repair missing report videos without retraining](docs/SQUARE_REPORT_EXPORT.md).
+
+### Additional experimental work
+
+The owner reopened the original Square task. [Notebook 18](notebooks/18_square_training_pipeline.ipynb) independently prepares Square continuation, fresh before/after confirmation, and gated Square-only score/calibration stages. [Notebook 19](notebooks/19_can_parameter_ablations.ipynb) prepares K/lambda/minimum-age/abort ablations or an optional fresh-seed larger Can grid. Both preserve all generated evidence; neither is claimed executed or complete. [Square guide](docs/SQUARE_PIPELINE.md), [remaining Can experiments](docs/EXTENDED_EXPERIMENTS.md).
+
+### Project guide
+
+After the real notebook-15 pilot is audited, [notebook 17](notebooks/17_can_comparison_ablation.ipynb) runs the exploratory Can comparison and component ablations in one workflow, retaining all videos, telemetry, tables and figures. [Settings, resume and interpretation](docs/COMPARISON_ABLATION.md). It is prepared, not a completed benchmark.

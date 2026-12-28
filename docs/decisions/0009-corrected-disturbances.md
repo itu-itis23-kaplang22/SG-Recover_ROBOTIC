@@ -1,6 +1,6 @@
 # Decision 0009: corrected object displacement and gripper opening
 
-Date: December 27, 2026. Status: implemented by Büşra; Gonca's agreement is pending. No run has used the corrected settings yet.
+Date: December 27, 2026. Status: implemented by Büşra; Gonca found the same problem and prefers this workflow (docs/TIMING_REVISION.md on the branch gonca/recovery-integration). Results: [final comparison](../../reports/2026-12-28-can-corrected-comparison/README.md).
 
 ## Problem
 

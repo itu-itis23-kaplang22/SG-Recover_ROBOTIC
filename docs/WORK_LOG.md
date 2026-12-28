@@ -1,3 +1,7 @@
+## 2026-12-28 / Final Can comparison, ablations and gripper follow-up (Büşra)
+
+Ran notebook 20 in all modes on Kaggle and Colab: 1,965 episodes without errors. The Colab session of the main run was lost after 263 episodes; the Drive copy kept 260 of them, with seven complete starts. Ranking showed no benefit on 40 paired starts. Rewinds with a closed, empty gripper always kept the alarm on, so a follow-up opened it during the rewind (decision 0010). [Results](../reports/2026-12-28-can-corrected-comparison/README.md).
+
 ## 2026-12-27 / Two disturbances did not act as intended; corrected in notebook 20 (Büşra)
 
 Notebook 19 was submitted unchanged on Kaggle as SG-19 version 1 (script version 389128463); it was waiting for a GPU when this was written.

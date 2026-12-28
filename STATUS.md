@@ -1,3 +1,5 @@
+> **December 28:** the Can comparison with corrected disturbances is complete: 40 paired starts, 1,965 episodes in all runs, no errors. [Final results](reports/2026-12-28-can-corrected-comparison/README.md). Older statements below keep their own date.
+
 > **December 27 (Büşra):** the object displacement and gripper opening used by notebooks 17 and 19 did not act as intended. Do not draw conclusions from those two conditions. [Notebook 20](notebooks/20_can_corrected_disturbances.ipynb) has corrected versions and has not run yet ([decision 0009](docs/decisions/0009-corrected-disturbances.md)).
 
 ## Latest verified Square result

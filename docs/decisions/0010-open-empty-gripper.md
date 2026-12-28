@@ -23,3 +23,7 @@ In the simulator, the empty gripper opened from 0.1 to 7.9 cm in two replayed ru
 Notebook 20, `MODE='followup'`: blind retry, random-K, SG-Recover and failure-aware; object displacement, gripper opening and nominal; starts 56035-56049, 180 episodes. The starts are split over two sessions, 56035-56042 on Colab and 56043-56049 on Kaggle. The original rule runs on the same starts in SG-21, so the two rules can be compared in pairs. No start of this range was used to find the problem, and its results had not been looked at.
 
 This is an exploratory follow-up, planned after seeing SG-19, SG-20 and interim counts of the main run on other starts. The main comparison keeps the original rule and is reported unchanged, whatever the follow-up shows.
+
+## Result
+
+Added after the runs. Each method won 3 or 4 of 30 disturbed episodes and lost at most 1. See the [final comparison](../../reports/2026-12-28-can-corrected-comparison/README.md).
