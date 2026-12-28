@@ -104,6 +104,11 @@ class CorrectedPlanTests(unittest.TestCase):
         self.assertEqual(ablations['disturbances'], repair['disturbances']); self.assertEqual(ablations['disturbances']['object_onset'], 24)
         parts = [make_protocol(mode='main', seeds_per_condition=10, first_start=k)['seeds'] for k in range(0, 50, 10)]
         self.assertEqual(sum(parts, []), main['seeds'])
+        followup = make_protocol(mode='followup', seeds_per_condition=15, first_start=35)
+        self.assertEqual(len(jobs(followup))*len(followup['methods']), 180); self.assertEqual(followup['seeds'], main['seeds'][35:])
+        self.assertEqual({m: main['variants'][m] for m in followup['methods']}, followup['variants']); self.assertEqual(followup['disturbances'], main['disturbances'])
+        self.assertTrue(followup['open_empty_gripper']); self.assertFalse(any('open_empty_gripper' in p for p in (repair, main, ablations)))
+        self.assertEqual(summarize(followup, [])['planned'], 180)
         for bad in (dict(mode='other'), dict(workers=0), dict(workers=13), dict(first_start=-1)):
             with self.assertRaises(ValueError): make_protocol(**bad)
 
@@ -117,11 +122,11 @@ class CorrectedPlanTests(unittest.TestCase):
         for code in codes: ast.parse(code); self.assertNotIn('extended-experiments', code); self.assertNotIn('run_can_extended', code)
         embedded = next(ast.literal_eval(n.value) for n in ast.parse(codes[2]).body if isinstance(n, ast.Assign) and getattr(n.targets[0], 'id', None) == 'EMBEDDED')
         self.assertEqual(embedded['run_can_corrected.py'], runner)
-        for name in ('corrected_disturbances', 'corrected_records', 'extended_records', 'comparison_records', 'disturbances', 'engine', 'live_recovery'):
+        for name in ('corrected_disturbances', 'corrected_records', 'extended_records', 'comparison_records', 'disturbances', 'engine', 'live_recovery', 'gripper_release'):
             self.assertEqual(embedded[f'sg_recover/{name}.py'], (ROOT/f'src/sg_recover/{name}.py').read_text(encoding='utf-8'), name)
         display = types.ModuleType('IPython.display'); display.display = lambda *a, **k: None; display.FileLink = str
         ipython = types.ModuleType('IPython'); ipython.display = display; before = Path.cwd()
-        for mode in ('repair', 'main', 'ablations'):
+        for mode in ('repair', 'main', 'ablations', 'followup'):
             with tempfile.TemporaryDirectory() as temporary:
                 try:
                     work, inputs, scope = Path(temporary)/'work', Path(temporary)/'inputs', {}; work.mkdir(); inputs.mkdir()
@@ -134,7 +139,7 @@ class CorrectedPlanTests(unittest.TestCase):
                         plan = scope['protocol']
                         self.assertEqual(plan, make_protocol(mode=mode, seeds_per_condition=len(plan['seeds']), max_hours=plan['max_hours'], first_start=plan['first_start'],
                                                              workers=plan['workers'], source_hashes=plan['source_hashes']))
-                        self.assertEqual(len(jobs(plan))*len(plan['methods']), dict(repair=70, main=1750, ablations=300)[mode]); self.assertEqual(plan['workers'], 4)
+                        self.assertEqual(len(jobs(plan))*len(plan['methods']), dict(repair=70, main=1750, ablations=300, followup=180)[mode]); self.assertEqual(plan['workers'], 4)
                         for code in codes[2:-1]: exec(code, scope)
                     with ZipFile(work/'sg-recover-corrected-disturbances-report.zip') as archive:
                         self.assertIn('runtime-code/run_can_corrected.py', archive.namelist()); self.assertIn('setup-error.json', archive.namelist())

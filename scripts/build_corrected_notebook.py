@@ -32,6 +32,11 @@ def build_runner():
         ("row['external_intervention_event_count']=len(scene.events)", "row['external_intervention_event_count']=len(scene.applied_events())"),
         ("status='locked_for_this_exploratory_comparison'", "status='locked_for_this_corrected_comparison'"),
         ('from sg_recover.extended_records import make_protocol', 'from sg_recover.corrected_records import make_protocol'),
+        ('from sg_recover.live_recovery import LiveRecoveryEnvironment',
+         'from sg_recover.live_recovery import LiveRecoveryEnvironment\n    from sg_recover.gripper_release import ReleasingRecoveryEnvironment'),
+        ('adapter=LiveRecoveryEnvironment(factory', "adapter=(ReleasingRecoveryEnvironment if protocol.get('open_empty_gripper') else LiveRecoveryEnvironment)(factory"),
+        ("            atomic_json(folder/'engine-result.json',asdict(result))\n",
+         "            atomic_json(folder/'engine-result.json',asdict(result))\n            row['gripper_releases']=getattr(adapter,'releases',0)\n"),
         # Several workers share a GPU: rendering runs on the CPU and takes most of the time.
         ("device=torch.device('cuda:'+str(args.worker))", "device=torch.device('cuda:'+str(args.worker%max(1,torch.cuda.device_count())))"),
         ("workers=min(protocol['workers'],torch.cuda.device_count());", "workers=protocol['workers'];"),
@@ -91,10 +96,10 @@ def main():
               and getattr(n.targets[0], 'id', None) in ('EXPECTED_SOURCE', 'EMBEDDED')}
     embedded = values['EMBEDDED']; embedded.pop('run_can_extended.py')
     embedded['run_can_corrected.py'] = runner
-    for name in ('corrected_disturbances', 'corrected_records'):
+    for name in ('corrected_disturbances', 'corrected_records', 'gripper_release'):
         embedded[f'sg_recover/{name}.py'] = (ROOT/f'src/sg_recover/{name}.py').read_text(encoding='utf-8')
     hashes = {k: hashlib.sha256(v.encode()).hexdigest() for k, v in embedded.items()}
-    plans = {mode: make_protocol(mode=mode, source_hashes=hashes) for mode in ('repair', 'main', 'ablations')}
+    plans = {mode: make_protocol(mode=mode, source_hashes=hashes) for mode in ('repair', 'main', 'ablations', 'followup')}
 
     names = (('sg-recover-extended-experiments', 'sg-recover-corrected-disturbances'), ('sg-recover-extended-', 'sg-recover-corrected-'),
              ('run_can_extended', 'run_can_corrected'))
@@ -107,13 +112,13 @@ def main():
     start, end = first.index('PROTOCOL_TEMPLATE ='), first.index('import math')
     first = first[:start]+f'PLANS = {plans!r}\n'+first[end:]
     start, end = first.index('protocol=dict(PROTOCOL_TEMPLATE)'), first.index('\nif RESUME_RUN:')
-    first = first[:start]+'''if MODE not in PLANS: raise ValueError('Choose repair, main or ablations')
+    first = first[:start]+'''if MODE not in PLANS: raise ValueError('Choose repair, main, ablations or followup')
 protocol=dict(PLANS[MODE]);first_seed=protocol['seeds'][0]+FIRST_START
 protocol.update(seeds=list(range(first_seed,first_seed+SEEDS_PER_CONDITION)),max_hours=float(MAX_RUN_HOURS),workers=GPU_WORKERS,first_start=FIRST_START)
 '''+first[end:]
     first = '''# Choose these BEFORE looking at any result.
-MODE = 'main' if IN_COLAB else 'repair'  # 'repair': the two corrected conditions on notebook 17's five starts. 'main': all five conditions on new starts. 'ablations': notebook 19's twelve variants.
-SEEDS_PER_CONDITION = dict(repair=5,main=50,ablations=5)[MODE]
+MODE = 'main' if IN_COLAB else 'repair'  # 'repair': the two corrected conditions on notebook 17's five starts. 'main': all five conditions on new starts. 'ablations': notebook 19's twelve variants. 'followup': rewind that opens an empty gripper.
+SEEDS_PER_CONDITION = dict(repair=5,main=50,ablations=5,followup=15)[MODE]
 FIRST_START = 0  # Parallel sessions: give each its own starts, for example 0, 10, 20 with SEEDS_PER_CONDITION = 10
 MAX_RUN_HOURS = 4.0 if MODE=='repair' else 5.0
 GPU_WORKERS = max(2,min(12,os.cpu_count()*2//3)) if IN_COLAB else 4  # Robot processes in total, shared over the GPUs
@@ -143,6 +148,7 @@ Replaces the `object_displacement` and `gripper_open` results of notebooks 17 an
 - `MODE='repair'` (default on Kaggle): two corrected conditions, seven methods, notebook 17's five starts, **70 episodes**.
 - `MODE='main'` (default on Colab): five conditions, seven methods, up to 50 new starts, **1,750 episodes planned**, at most five hours. It works through complete starts in order and stops only on time, never on results. Report the number of starts actually completed.
 - `MODE='ablations'`: notebook 19's twelve variants (number of candidates, failure penalty, checkpoint age, early abort), five conditions, five starts, **300 episodes**.
+- `MODE='followup'`: four recovery methods with a rewind that opens a closed, empty gripper (docs/decisions/0010-open-empty-gripper.md), three conditions, 15 starts of `main`, **180 episodes**.
 
 On Colab, choose a GPU runtime with High-RAM, run all cells, allow Google Drive and paste your own Kaggle API token (`busraas6` or `goncakaplan`) when asked. The report is copied to `MyDrive/sg-recover` every five minutes.
 

@@ -125,6 +125,7 @@ def worker(args, protocol):
     from sg_recover.calibration import Band
     from sg_recover.fast_policy import build_policy
     from sg_recover.live_recovery import LiveRecoveryEnvironment
+    from sg_recover.gripper_release import ReleasingRecoveryEnvironment
     from sg_recover.recovery_inputs import POLICY_SHA256,SCORES_SHA256,verify_calibration
     from sg_recover.scores import FrozenScoreModels
     from sg_recover.training_records import file_sha256
@@ -219,10 +220,11 @@ def worker(args, protocol):
                         print('PROGRESS',key,value['step'],'/400',value['kind'],round(elapsed,1),'s',flush=True)
                     if time.perf_counter()-started>protocol['episode_timeout_seconds']:
                         raise TimeoutError('Episode wall timeout; censored/error, not robot task failure')
-                adapter=LiveRecoveryEnvironment(factory,unnormalize,bounds=[[-1,-1,.6],[1,1,1.7]],
+                adapter=(ReleasingRecoveryEnvironment if protocol.get('open_empty_gripper') else LiveRecoveryEnvironment)(factory,unnormalize,bounds=[[-1,-1,.6],[1,1,1.7]],
                     budget=400,transform=transform,on_step=physical)
                 result=run_episode(adapter,models,band,Method(protocol['variants'][method]['method']),job['seed'],job['condition'],Config(**protocol['variants'][method]['config']))
             atomic_json(folder/'engine-result.json',asdict(result))
+            row['gripper_releases']=getattr(adapter,'releases',0)
             Image.fromarray(panel(adapter.last,True)).save(folder/'final.png')
             actions=[e for e in result.events if e['kind']=='action']
             row.update(status='completed',success=result.success,steps=result.steps,rewinds=result.rewinds,
