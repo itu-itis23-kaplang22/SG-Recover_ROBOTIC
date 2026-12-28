@@ -1,0 +1,12 @@
+{
+  "first_seed": 45000,
+  "successes": 200,
+  "maximum_attempts": 500,
+  "hours": 2.0,
+  "workers_per_gpu": 1,
+  "max_steps": 400,
+  "execute": 8,
+  "alpha": 0.05,
+  "minimum_active": 20,
+  "example_videos": 500
+}

@@ -30,6 +30,8 @@ The main code is in `src/sg_recover`: `engine.py` (recovery loop and seven metho
 
 | Document | Purpose |
 |---|---|
+| [Experiment summary](docs/EXPERIMENT_SUMMARY.md) | Every experiment on Can and Square with its result |
+| [Experiment summary](docs/EXPERIMENT_SUMMARY.md) | Every experiment: what was done, the result and what it means |
 | [Submission checklist](docs/SUBMISSION_CHECKLIST.md) | Required formats, controlled ablations and evidence checks |
 | [Finishing plan](docs/FINISHING_PLAN.md) | Current execution gates and submission criteria |
 | [Final report draft](docs/FINAL_REPORT_DRAFT.md) | Evidence-backed manuscript and visibly pending experimental results |
@@ -109,7 +111,7 @@ The development core environment used an existing PsychoPy Python with `--system
 | `failure_aware` | Also penalize similarity to corresponding failed chunks |
 | `early_abort` | Stop when both initial post-rewind checks remain anomalous |
 
-Actual RND/logpZO networks are not connected yet. The engine receives them through the `Models` interface; synthetic scores only exercise that contract.
+The engine receives the fitted RND/logpZO networks through the `Models` interface (`FrozenScoreModels`); synthetic scores in the tests only exercise that contract.
 
 ## Experimental invariants
 

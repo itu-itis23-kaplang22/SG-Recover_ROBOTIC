@@ -2,6 +2,16 @@
 
 > **December 27 (Büşra):** the object displacement and gripper opening used by notebooks 17 and 19 did not act as intended. Do not draw conclusions from those two conditions. [Notebook 20](notebooks/20_can_corrected_disturbances.ipynb) has corrected versions and has not run yet ([decision 0009](docs/decisions/0009-corrected-disturbances.md)).
 
+## Current state, December 28
+
+- **All experiments and results in one place:** [experiment summary](docs/EXPERIMENT_SUMMARY.md).
+- **Square pipeline (notebook 18) completed:** policy 10/10 fresh confirmation, scores fitted, alarm band fitted from 200 successes in 256 attempts (78.1%). [Verified report](reports/2026-12-28-square-scores-calibration/README.md). No Square recovery comparison has been run.
+- **Main Can comparison:** use notebook 20 `main`, split over two accounts. Gonca runs [20_can_main_gonca.ipynb](notebooks/20_can_main_gonca.ipynb), starts 56025-56049; Büşra runs starts 56000-56024 (`FIRST_START=0`, `SEEDS_PER_CONDITION=25`). No result yet.
+- **Notebook 17 is not needed:** notebook 20 covers its methods and conditions with more starts and a grasp-triggered gripper fault. Five starts cannot reach p < 0.05 in an exact McNemar test.
+- **Before merging `fix-disturbances`:** `corrected_disturbances.py` passes `ProbeDisturbances` arguments by position. Commit 9c57ced inserted `object_onset`, so the merged code raises `ValueError`. Use keyword arguments. Running notebook-20 sessions embed their own source and are not affected.
+
+Sections below keep their earlier wording.
+
 ## Latest verified Square result
 
 Notebook 18 policy training completed: selected step 13888, fresh paired confirmation 10/10 versus starting weights 0/10, five recorded replays successful. [Audited intermediate report](reports/2026-12-27-square-baseline-confirmation/README.md). Square score training has started in the owner's subsequent log; completed Square scores, band and recovery comparison are not yet verified. The intermediate ZIP omitted videos due to a packaging filter; [export repair](docs/SQUARE_REPORT_EXPORT.md) recovers available files from full outputs without retraining.
@@ -40,3 +50,11 @@ No integrated recovery advantage has been demonstrated. The baseline model's rep
 The owner explicitly reopened Square and the remaining parameter experiments. The new Square baseline/score/calibration pipeline is prepared; the eventual Square recovery benchmark still depends on a successful model and separate valid artifacts. Active Can configs are not silently treated as two-task execution. [Scope update](docs/decisions/0007-reopen-square-and-parameter-experiments.md). The original two-task proposal is not complete. No new percentage is assigned: component readiness, executed results and remaining gates are more useful than notebook count.
 
 See the [final report draft](docs/FINAL_REPORT_DRAFT.md), [proposal commitment audit](docs/PROPOSAL_PROGRESS_AUDIT.md) and [historical status snapshots](STATUS_HISTORY.md). Earlier percentages, old-policy 0/3 results and separate contributor task assignments remain historical records.
+
+
+## Pending corrected experiments and presentation clip
+
+- Physical timing v2: object displacement at step 24; gripper opening at steps 48–55. Two-condition notebooks are prepared, not cloud-executed or validated physical successes.
+- Original notebook-17/19 evidence remains separate. No completed notebook-17 comparison has been received locally.
+- Square training pipeline is unchanged. Short-demo code is prepared; final robot video selection/export is pending.
+- PR 3 must not be merged. Replacement branch: gonca/recovery-integration.

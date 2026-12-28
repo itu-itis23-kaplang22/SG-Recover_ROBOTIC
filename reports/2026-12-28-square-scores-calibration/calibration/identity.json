@@ -1,0 +1,11 @@
+{
+  "task": "square",
+  "policy_checkpoint_sha256": "11378d5761638113de3daa9717df797f836f9c00aa526a64ce64b74455a853f9",
+  "score_models_sha256": "ac6ba6238d012b785b120da2d04ca0f806795536fd67049c8e24a3b47629dec2",
+  "policy_settings": {
+    "sampler_steps": 20,
+    "sample_autocast": true,
+    "demonstration_look": true
+  },
+  "collector_sha256": "bf027ce0d475427a5eaf11378e1e4ef7f0e61cb199770f6cd30270afcf829634"
+}

@@ -17,18 +17,20 @@ def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()).hexdigest()
 
 
-def make_protocol(*, seeds_per_condition=5, max_hours=4., workers=2, source_hashes=None):
+def make_protocol(*, seeds_per_condition=5, max_hours=4., workers=2, source_hashes=None, correction_only=False):
     if not isinstance(seeds_per_condition, int) or not 1 <= seeds_per_condition <= 100:
         raise ValueError('Choose 1 to 100 paired starts before observing outcomes')
     if workers not in (1, 2) or not np.isfinite(max_hours) or not .1 <= max_hours <= 12:
         raise ValueError('Use one/two GPU workers and an explicit 0.1 to 12 hour soft limit')
-    return dict(kind='can_comparison_ablation_v1', scope='can_only_exploratory_not_full_proposal',
-        methods=list(METHODS), conditions=list(CONDITIONS), seeds=list(range(50000, 50000+seeds_per_condition)),
+    return dict(kind='can_comparison_ablation_v2', protocol_revision='physical-timing-v2',
+        correction_only=bool(correction_only), supersedes_conditions=['object_displacement','gripper_open'],
+        correction_reason='Replay-informed manipulation validity correction, not performance-based model selection', scope='can_only_exploratory_not_full_proposal',
+        methods=list(METHODS), conditions=list(CONDITIONS[:2] if correction_only else CONDITIONS), seeds=list(range(50000, 50000+seeds_per_condition)),
         max_hours=float(max_hours), workers=workers, episode_timeout_seconds=1200,
         ordering='seed then condition; all seven methods in a rotated order per block; workers own entire blocks',
         stop_rule='soft wall deadline checked between episodes; no outcome-based stopping; incomplete pairs explicit',
         video='all physical steps, 20 fps, two camera panel; no frame skipping',
-        disturbances=dict(onset=48, gripper_duration=4, object_translation=[0., .04, 0.],
+        disturbances=dict(onset=48, object_onset=24, gripper_duration=8, object_translation=[0., .04, 0.],
             initial_translation=[.04, 0., 0.], camera_up=.10,
             object_xy_low=[-.4, -.7], object_xy_high=[.5, .4]),
         initial_shift_outside_training_distribution_verified=False,
@@ -146,7 +148,7 @@ def summarize(protocol, records):
         row['holm_p']=p if row['paired_n'] else None
         row['family_size']=len(primary)
     return dict(groups=groups, contrasts=contrasts, pairing_errors=pairing_errors,completed=sum(r['status']=='completed' for r in records),
-        errors=sum(r['status']=='error' for r in records), planned=planned*len(CONDITIONS)*len(METHODS),
+        errors=sum(r['status']=='error' for r in records), planned=planned*len(protocol['conditions'])*len(protocol['methods']),
         inferential_limit='Exploratory small sample; complete-pair estimates may be biased by missing/error runs. No post-intervention CP guarantee.')
 
 

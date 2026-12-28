@@ -1,0 +1,82 @@
+{
+  "kind": "score_model_fit",
+  "task": "square",
+  "status": "completed_score_fit",
+  "validation_used_for_fitting": false,
+  "failure_detection_measured": false,
+  "robot_rollouts": false,
+  "policy_checkpoint_sha256": "11378d5761638113de3daa9717df797f836f9c00aa526a64ce64b74455a853f9",
+  "policy_step": 13888,
+  "policy_settings": {
+    "sampler_steps": 20,
+    "sample_autocast": true,
+    "demonstration_look": true
+  },
+  "feature_seconds": 121.86479256800158,
+  "windows": {
+    "fit": 22974,
+    "validation": 5780
+  },
+  "feature_dim": 274,
+  "action_dim": 10,
+  "horizon": 16,
+  "features_sha256": "81c6a98582368a57972fd9e91df455b47d4c4e3fcd053f9a99bf0aafd036f7ad",
+  "parameters": {
+    "logpzo": 62070666,
+    "rnd_predictor": 66923402
+  },
+  "logpzo_seconds": 3939.4767831009995,
+  "rnd_seconds": 6746.751868282998,
+  "score_models_sha256": "ac6ba6238d012b785b120da2d04ca0f806795536fd67049c8e24a3b47629dec2",
+  "scores": {
+    "logpzo/fit": {
+      "n": 22974,
+      "mean": 37.7258824146457,
+      "median": 36.285400390625,
+      "p95": 53.55702953338623,
+      "max": 137.7415313720703
+    },
+    "logpzo/validation": {
+      "n": 5780,
+      "mean": 47.75772610337676,
+      "median": 43.263614654541016,
+      "p95": 82.05684471130374,
+      "max": 299.3667907714844
+    },
+    "logpzo/shuffled features": {
+      "n": 5780,
+      "mean": 445.8095037440528,
+      "median": 439.4699249267578,
+      "p95": 559.6062713623047,
+      "max": 700.5371704101562
+    },
+    "rnd/fit": {
+      "n": 22974,
+      "mean": 0.15116248836933327,
+      "median": 0.14533547312021255,
+      "p95": 0.21021592691540714,
+      "max": 0.44003260135650635
+    },
+    "rnd/validation": {
+      "n": 5780,
+      "mean": 0.6037719865983745,
+      "median": 0.5033564567565918,
+      "p95": 1.3456218838691714,
+      "max": 4.3719353675842285
+    },
+    "rnd/mismatched pairs": {
+      "n": 5780,
+      "mean": 2.5919837707157365,
+      "median": 2.6457908153533936,
+      "p95": 4.197205924987793,
+      "max": 5.762427806854248
+    }
+  },
+  "auroc": {
+    "logpzo validation vs fit (overfit check; 0.5 = none)": 0.6889148007842776,
+    "logpzo shuffled vs validation (sanity; 1.0 = separates)": 0.9999996108763065,
+    "rnd validation vs fit (overfit check; 0.5 = none)": 0.994256426627001,
+    "rnd mismatched vs validation (sanity; 1.0 = separates)": 0.9684652811867674
+  },
+  "elapsed_seconds": 10895.554502428
+}

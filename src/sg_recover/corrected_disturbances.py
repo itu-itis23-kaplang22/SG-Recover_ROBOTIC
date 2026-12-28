@@ -30,8 +30,9 @@ class CorrectedDisturbances:
     def __post_init__(self):
         if not isinstance(self.object_onset, int) or self.object_onset < 0:
             raise ValueError('Nonnegative object onset required')
-        ProbeDisturbances(self.gripper_earliest, self.gripper_duration, self.object_translation, self.initial_translation,
-                          self.camera_up, self.object_xy_low, self.object_xy_high)  # same checks as before
+        ProbeDisturbances(onset=self.gripper_earliest, gripper_duration=self.gripper_duration, object_translation=self.object_translation,
+                          initial_translation=self.initial_translation, camera_up=self.camera_up,
+                          object_xy_low=self.object_xy_low, object_xy_high=self.object_xy_high)  # same checks as before
 
 
 class CorrectedCanScene(DisturbedCanScene):

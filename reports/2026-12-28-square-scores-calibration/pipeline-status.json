@@ -1,0 +1,10 @@
+{
+  "setup_ok": true,
+  "training_ok": true,
+  "downstream": {
+    "status": "completed_calibration",
+    "reason": null,
+    "score_returncode": 0,
+    "calibration_returncode": 0
+  }
+}

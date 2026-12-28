@@ -10,6 +10,16 @@ Replaying notebook 15's recorded commands showed that the four-step gripper open
 
 **Planned next:** agree with Gonca on the corrected rules, then run notebook 20.
 
+## 2026-12-28 / Square scores and calibration completed; main comparison split (Gonca)
+
+Imported the final notebook-18 archive: 1186 inventory entries and 31 source hashes match, and refitting the band from the archived scores reproduces it. Scores: logpZO validation/fit AUROC 0.689, RND 0.994 (memorisation). Calibration: 200 successes in 256 attempts, quantile 4.452; 43 of 56 failures alarmed. One shape success (seed 45074) widens the late band; the band is kept as prespecified. [Report](../reports/2026-12-28-square-scores-calibration/README.md). The Kaggle page stopped updating at 224 attempts while collection continued normally.
+
+Added `notebooks/20_can_main_gonca.ipynb`: Büşra's notebook 20 with `MODE='main'`, 25 starts from 56025, otherwise identical code. The plan was checked without a GPU; it has no result yet. Decided not to run notebook 17. Found that merging `fix-disturbances` with 9c57ced breaks `CorrectedDisturbances` through positional arguments; not fixed yet.
+
+Added [EXPERIMENT_SUMMARY.md](EXPERIMENT_SUMMARY.md), a plain summary of every experiment and its result.
+
+**Next:** collect both halves of notebook 20, audit them, then write the report, slides and demo.
+
 ## Gonca / Square baseline independently confirmed and video-export omission repaired
 
 Audited the intermediate notebook-18 archive: 389 original files, all 388 inventory entries and 31 runtime-source hashes match. The selected Square EMA is step 13888, advertised SHA 11378d5761638113de3daa9717df797f836f9c00aa526a64ce64b74455a853f9. Five recorded replays passed; 12888 real updates applied with none skipped. Same ten fresh starts: parent step 1000 succeeds 0/10, selected policy 10/10, no errors or missing pairs. Verified 515 periodic training rows, 100 live record/CSV pairs and 29179 physical CSV rows; repeated selection starts are not independent test samples. The producer's empirical all-win bootstrap interval is degenerate and is not population certainty. Square logpZO epoch 1/200 is subsequently reported, but this archive has no completed score fit/band/recovery benchmark.
@@ -364,3 +374,8 @@ At the owner's explicit request, prepare a clean initial release with author and
 **Kaggle artifact:** add a self-contained English CPU notebook that prepares `/kaggle/working/sg-recover-dataset`, records implementation provenance and explains saved-output-to-private-Dataset creation. GPU work and model training are absent. The implementation is regenerated from the library using `scripts/build_data_notebook.py`.
 
 **Validation:** 33 tests passed, including streaming selection, no full-response consumption, CRC rejection, existing-file preservation, disk guard, task/schema checks, split separation and verified restart reuse. A live probe transferred 12,389 bytes and checked 64-byte HDF5 headers for both real members. Full-file extraction and schema validation on Kaggle remain pending.
+
+
+## Physical timing v2 and short presentation-demo preparation — Gonca
+
+Replay inspection reported ineffective four-step gripper opening and held-object displacement at step 48. Separated object onset (24) from gripper onset (48), extended the gripper override to eight commands, and prepared separate 70-episode comparison / 72-episode parameter reruns with original starts and immutable protocol identities. Existing component-probe defaults remain compatible. No archived results were changed and no GPU rerun was executed locally. The latest received notebook-17 report still represents an input gate failure, not completed comparison evidence. Added a short silent qualitative demo exporter, retaining first/last frames, explicit speed and provenance; a synthetic encoding fixture passed, but no final robot clip has been exported. Do not merge PR 3; prepare replacement review from gonca/recovery-integration. See [timing revision](TIMING_REVISION.md) and [demo plan](SHORT_DEMO.md).

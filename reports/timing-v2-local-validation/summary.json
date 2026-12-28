@@ -1,0 +1,15 @@
+{
+  "kind": "local_code_validation_only",
+  "tests_run": 186,
+  "passed": 160,
+  "skipped": 26,
+  "test_seconds": 62.536,
+  "syntax_notebooks": 24,
+  "syntax_code_cells": 115,
+  "broken_document_links": 0,
+  "synthetic_video_encoding_passed": true,
+  "actual_final_robot_clip_exported": false,
+  "corrected_cloud_experiments_executed": false,
+  "square_training_modified": false,
+  "old_experimental_reports_modified": false
+}

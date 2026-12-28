@@ -1,0 +1,66 @@
+
+============= Initialized Observation Utils with Obs Spec =============
+
+using obs modality: low_dim with keys: ['robot0_eef_pos', 'robot0_eef_quat', 'robot0_gripper_qpos']
+using obs modality: rgb with keys: ['agentview_image', 'robot0_eye_in_hand_image']
+using obs modality: depth with keys: []
+using obs modality: scan with keys: []
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=None`.
+  warnings.warn(msg)
+Diffusion params: 2.556120e+08
+Vision params: 2.239418e+07
+logpzo epoch 1/200 train 0.30112 validation 0.12116 (20s)
+logpzo epoch 10/200 train 0.05768 validation 0.05590 (196s)
+logpzo epoch 20/200 train 0.04952 validation 0.05028 (393s)
+logpzo epoch 30/200 train 0.04721 validation 0.04699 (590s)
+logpzo epoch 40/200 train 0.04357 validation 0.04542 (787s)
+logpzo epoch 50/200 train 0.04217 validation 0.04284 (983s)
+logpzo epoch 60/200 train 0.04183 validation 0.04453 (1180s)
+logpzo epoch 70/200 train 0.04034 validation 0.04195 (1378s)
+logpzo epoch 80/200 train 0.04071 validation 0.04124 (1574s)
+logpzo epoch 90/200 train 0.03965 validation 0.04218 (1772s)
+logpzo epoch 100/200 train 0.03854 validation 0.04029 (1969s)
+logpzo epoch 110/200 train 0.03862 validation 0.04049 (2166s)
+logpzo epoch 120/200 train 0.03760 validation 0.04076 (2363s)
+logpzo epoch 130/200 train 0.03670 validation 0.03923 (2560s)
+logpzo epoch 140/200 train 0.03647 validation 0.03844 (2757s)
+logpzo epoch 150/200 train 0.03645 validation 0.03853 (2954s)
+logpzo epoch 160/200 train 0.03599 validation 0.03823 (3151s)
+logpzo epoch 170/200 train 0.03499 validation 0.03898 (3348s)
+logpzo epoch 180/200 train 0.03550 validation 0.03763 (3545s)
+logpzo epoch 190/200 train 0.03467 validation 0.03708 (3742s)
+logpzo epoch 200/200 train 0.03497 validation 0.03614 (3939s)
+rnd epoch 1/200 train 0.23897 validation 0.11136 (34s)
+rnd epoch 10/200 train 0.03736 validation 0.05133 (338s)
+rnd epoch 20/200 train 0.02734 validation 0.04620 (676s)
+rnd epoch 30/200 train 0.02392 validation 0.04358 (1013s)
+rnd epoch 40/200 train 0.02094 validation 0.04291 (1351s)
+rnd epoch 50/200 train 0.01931 validation 0.04130 (1688s)
+rnd epoch 60/200 train 0.01774 validation 0.04056 (2026s)
+rnd epoch 70/200 train 0.01658 validation 0.04030 (2363s)
+rnd epoch 80/200 train 0.01548 validation 0.03960 (2701s)
+rnd epoch 90/200 train 0.01472 validation 0.03953 (3038s)
+rnd epoch 100/200 train 0.01391 validation 0.03876 (3375s)
+rnd epoch 110/200 train 0.01313 validation 0.03881 (3712s)
+rnd epoch 120/200 train 0.01291 validation 0.03857 (4049s)
+rnd epoch 130/200 train 0.01222 validation 0.03840 (4386s)
+rnd epoch 140/200 train 0.01176 validation 0.03815 (4723s)
+rnd epoch 150/200 train 0.01136 validation 0.03801 (5060s)
+rnd epoch 160/200 train 0.01103 validation 0.03827 (5397s)
+rnd epoch 170/200 train 0.01060 validation 0.03811 (5734s)
+rnd epoch 180/200 train 0.01074 validation 0.03838 (6072s)
+rnd epoch 190/200 train 0.01021 validation 0.03769 (6409s)
+rnd epoch 200/200 train 0.00979 validation 0.03774 (6747s)
+{
+  "task": "square",
+  "status": "completed_score_fit",
+  "auroc": {
+    "logpzo validation vs fit (overfit check; 0.5 = none)": 0.6889148007842776,
+    "logpzo shuffled vs validation (sanity; 1.0 = separates)": 0.9999996108763065,
+    "rnd validation vs fit (overfit check; 0.5 = none)": 0.994256426627001,
+    "rnd mismatched vs validation (sanity; 1.0 = separates)": 0.9684652811867674
+  },
+  "elapsed_seconds": 10895.554502428
+}
