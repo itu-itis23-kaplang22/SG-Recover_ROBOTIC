@@ -43,7 +43,7 @@ class DemoLookTests(unittest.TestCase):
     def test_real_scene_keeps_its_physics_and_the_change_does_not_leak(self):
         sys.path.insert(0, str(ROOT/'scripts'))
         from live_evaluator import seeded_scene
-        metadata = json.loads((ROOT/'reports/2026-12-18-can-extension-complete/live/after/can-21001/environment.json').read_text())['source_metadata']
+        metadata = json.loads((ROOT/'experiments/2_can_policy/evidence/2026-12-18-can-extension-complete/live/after/can-21001/environment.json').read_text())['source_metadata']
         results = []
         for look in (False, True, False):
             scene = seeded_scene(metadata, 10000, 20, look); first = scene.reset()['agentview_image'].astype(float)

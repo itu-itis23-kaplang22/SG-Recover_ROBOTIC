@@ -84,7 +84,7 @@ class RecoveryAdapterTests(unittest.TestCase):
     def test_cpu_notebook_no_inputs_and_archive_on_setup_failure(self):
         import os,hashlib,subprocess,sys,traceback
         root=Path(__file__).resolve().parents[1]
-        nb=json.loads((root/'notebooks/14_physical_rewind_probe.ipynb').read_text(encoding='utf-8'))
+        nb=json.loads((root/'experiments/4_rewind/notebooks/14_physical_rewind_probe.ipynb').read_text(encoding='utf-8'))
         codes=[''.join(c['source']) for c in nb['cells'] if c['cell_type']=='code']
         for code in codes:ast.parse(code)
         setup=next(c for c in codes if 'EMBEDDED =' in c)

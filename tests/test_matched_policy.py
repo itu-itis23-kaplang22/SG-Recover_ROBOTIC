@@ -103,7 +103,7 @@ class MatchedPolicyTests(unittest.TestCase):
 
     def test_notebook_embedded_sources_are_hashed_and_pinned(self):
         root = Path(__file__).resolve().parents[1]
-        nb = json.loads((root/'notebooks/12_can_matched_policy_comparison.ipynb').read_text(encoding='utf-8'))
+        nb = json.loads((root/'experiments/2_can_policy/notebooks/12_can_matched_policy_comparison.ipynb').read_text(encoding='utf-8'))
         codes = [''.join(c['source']) for c in nb['cells'] if c['cell_type'] == 'code']
         assignment = next(code for code in codes if 'EMBEDDED =' in code)
         values = {node.targets[0].id: ast.literal_eval(node.value) for node in ast.parse(assignment).body
@@ -122,7 +122,7 @@ class MatchedPolicyTests(unittest.TestCase):
 
     def test_archive_exists_after_missing_input_without_gpu_or_network(self):
         root = Path(__file__).resolve().parents[1]
-        nb = json.loads((root/'notebooks/12_can_matched_policy_comparison.ipynb').read_text(encoding='utf-8'))
+        nb = json.loads((root/'experiments/2_can_policy/notebooks/12_can_matched_policy_comparison.ipynb').read_text(encoding='utf-8'))
         codes = [''.join(c['source']) for c in nb['cells'] if c['cell_type'] == 'code']
         setup = next(c for c in codes if 'EMBEDDED =' in c)
         setup = setup[setup.index('code_root='):]

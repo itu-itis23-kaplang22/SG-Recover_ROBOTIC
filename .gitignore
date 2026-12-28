@@ -10,12 +10,15 @@ data/
 checkpoints/
 runs/
 *.mp4
-!reports/**/*.mp4
+!experiments/**/*.mp4
+!docs/history/validation/**/*.mp4
+!assets/*.mp4
 .env
 .env.*
 !.env.example
 *.log
-!reports/**/*.log
+!experiments/**/*.log
+!docs/history/validation/**/*.log
 dist/
 build/
 .DS_Store

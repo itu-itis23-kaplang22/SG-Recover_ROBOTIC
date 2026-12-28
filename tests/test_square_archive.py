@@ -33,7 +33,7 @@ class SquareArchiveTests(unittest.TestCase):
     def test_canonical_notebook_uses_the_square_specific_archive_function(self):
         import ast
         root=Path(__file__).resolve().parents[1]
-        nb=json.loads((root/'notebooks/18_square_training_pipeline.ipynb').read_text(encoding='utf-8'))
+        nb=json.loads((root/'experiments/6_square/notebooks/18_square_training_pipeline.ipynb').read_text(encoding='utf-8'))
         cells=[c['source'] for c in nb['cells'] if c['cell_type']=='code']
         archives=[code for code in cells if 'count=snapshot_archive(run_root,archive)' in code]
         self.assertEqual(len(archives),2)

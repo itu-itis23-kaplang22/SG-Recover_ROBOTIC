@@ -23,6 +23,7 @@ from sg_recover.training_data import encode_actions
 from test_disturbances import FakeScene
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT/'scripts/notebook_builders'))
 COMMAND = np.array([.1, 0, 1, 0, 0, 0, 1.])
 
 
@@ -117,7 +118,7 @@ class CorrectedPlanTests(unittest.TestCase):
         runner = (ROOT/'scripts/run_can_corrected.py').read_text(encoding='utf-8')
         self.assertEqual(runner, build_runner()); ast.parse(runner)
         self.assertNotIn('DisturbedCanScene', runner)
-        notebook = json.loads((ROOT/'notebooks/20_can_corrected_disturbances.ipynb').read_text(encoding='utf-8'))
+        notebook = json.loads((ROOT/'experiments/5_comparison/notebooks/20_can_corrected_disturbances.ipynb').read_text(encoding='utf-8'))
         codes = [c['source'] for c in notebook['cells'] if c['cell_type'] == 'code']
         for code in codes: ast.parse(code); self.assertNotIn('extended-experiments', code); self.assertNotIn('run_can_extended', code)
         embedded = next(ast.literal_eval(n.value) for n in ast.parse(codes[2]).body if isinstance(n, ast.Assign) and getattr(n.targets[0], 'id', None) == 'EMBEDDED')
@@ -147,7 +148,7 @@ class CorrectedPlanTests(unittest.TestCase):
 
 
     def test_colab_cell_waits_for_the_token_and_writes_outside_the_read_only_input_folder(self):
-        notebook = json.loads((ROOT/'notebooks/20_can_corrected_disturbances.ipynb').read_text(encoding='utf-8'))
+        notebook = json.loads((ROOT/'experiments/5_comparison/notebooks/20_can_corrected_disturbances.ipynb').read_text(encoding='utf-8'))
         codes = [c['source'] for c in notebook['cells'] if c['cell_type'] == 'code']
         self.assertEqual(sum(code.count("'/kaggle/input'") for code in codes), 1)  # only the Kaggle default of INPUT_ROOT
         with tempfile.TemporaryDirectory() as temporary:

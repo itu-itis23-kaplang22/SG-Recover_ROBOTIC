@@ -33,7 +33,7 @@ class DisturbanceTests(unittest.TestCase):
         import ast,json
         from pathlib import Path
         root=Path(__file__).resolve().parents[1]
-        nb=json.loads((root/'notebooks/16_disturbance_components.ipynb').read_text(encoding='utf-8'))
+        nb=json.loads((root/'experiments/4_rewind/notebooks/16_disturbance_components.ipynb').read_text(encoding='utf-8'))
         codes=[c['source'] for c in nb['cells'] if c['cell_type']=='code']
         for code in codes:ast.parse(code)
         setup=next(c for c in codes if 'EMBEDDED =' in c)

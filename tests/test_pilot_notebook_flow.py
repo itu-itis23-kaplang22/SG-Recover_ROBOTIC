@@ -7,9 +7,9 @@ import unittest
 
 class PilotNotebookFlowTests(unittest.TestCase):
     def notebooks(self):
-        root=Path(__file__).resolve().parents[1]/'notebooks'
+        root=Path(__file__).resolve().parents[1]/'experiments'
         for name in ('05_policy_rollout_pilot.ipynb','05_square_only_pilot.ipynb','06_camera_alignment_pilot.ipynb'):
-            yield name,json.loads((root/name).read_text(encoding='utf-8'))
+            yield name,json.loads(next(root.glob(f'*/notebooks/{name}')).read_text(encoding='utf-8'))
 
     def test_archive_exists_before_optional_video_preview(self):
         for name,notebook in self.notebooks():

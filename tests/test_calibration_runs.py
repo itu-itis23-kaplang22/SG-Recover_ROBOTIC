@@ -148,7 +148,7 @@ class RankingCheckTests(unittest.TestCase):
 
 class NotebookTests(unittest.TestCase):
     def setUp(self):
-        notebook = json.loads((ROOT/'notebooks/13_calibrate_can_alarm.ipynb').read_text(encoding='utf-8'))
+        notebook = json.loads((ROOT/'experiments/3_scores/notebooks/13_calibrate_can_alarm.ipynb').read_text(encoding='utf-8'))
         self.sources = [''.join(c['source']) for c in notebook['cells'] if c['cell_type'] == 'code']
 
     def test_notebook_embeds_current_code_and_parses(self):
@@ -166,7 +166,7 @@ class NotebookTests(unittest.TestCase):
         source = self.sources[0]
         pins = {n.targets[0].id: ast.literal_eval(n.value) for n in ast.parse(source).body if isinstance(n, ast.Assign)
                 and n.targets[0].id in ('POLICY_SHA256', 'SCORES_SHA256')}
-        self.assertIn(pins['SCORES_SHA256'], (ROOT/'docs/SCORE_MODELS.md').read_text(encoding='utf-8'))
+        self.assertIn(pins['SCORES_SHA256'], (ROOT/'experiments/3_scores/guides/SCORE_MODELS.md').read_text(encoding='utf-8'))
         for scores, works in ((pins['SCORES_SHA256'], True), ('0'*64, False)):
             with tempfile.TemporaryDirectory() as holder:
                 root = Path(holder); (root/'working').mkdir()

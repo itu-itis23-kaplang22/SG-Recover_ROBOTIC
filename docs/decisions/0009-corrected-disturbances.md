@@ -1,6 +1,6 @@
 # Decision 0009: corrected object displacement and gripper opening
 
-Date: December 27, 2026. Status: implemented by Büşra; Gonca found the same problem and prefers this workflow (docs/TIMING_REVISION.md on the branch gonca/recovery-integration). Results: [final comparison](../../reports/2026-12-28-can-corrected-comparison/README.md).
+Date: December 27, 2026. Status: implemented by Büşra; Gonca found the same problem and prefers this workflow (experiments/5_comparison/guides/TIMING_REVISION.md on the branch gonca/recovery-integration). Results: [final comparison](../../experiments/5_comparison/results/README.md).
 
 ## Problem
 
@@ -31,7 +31,7 @@ The replays repeat recorded commands. How the policy reacts, and whether recover
 
 ## Consequences
 
-- [Notebook 20](../../notebooks/20_can_corrected_disturbances.ipynb) runs the seven methods with these rules. `repair` (default) repeats only the two conditions on notebook 17's five starts, 70 episodes. `main` runs all five conditions on up to 50 new starts from seed 56000 and stops only on time, at most five hours. `ablations` repeats notebook 19's twelve variants, 300 episodes. Every mode uses several robot processes per GPU, because rendering runs on the CPU.
+- [Notebook 20](../../experiments/5_comparison/notebooks/20_can_corrected_disturbances.ipynb) runs the seven methods with these rules. `repair` (default) repeats only the two conditions on notebook 17's five starts, 70 episodes. `main` runs all five conditions on up to 50 new starts from seed 56000 and stops only on time, at most five hours. `ablations` repeats notebook 19's twelve variants, 300 episodes. Every mode uses several robot processes per GPU, because rendering runs on the CPU.
 - The problem was found from nominal runs, before looking at any result of notebooks 17 or 19.
 - `disturbances.py` and notebooks 16, 17 and 19 stay unchanged as records of what ran. In notebook 19 the problem affects 72 of the 180 planned runs.
 - The initial pose shift is still not verified to lie outside the training range, which the proposal asks for.

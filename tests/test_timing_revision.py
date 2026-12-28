@@ -40,7 +40,7 @@ class TimingRevisionTests(unittest.TestCase):
 
     def test_generated_correction_cells_validate_against_runtime_protocol(self):
         for name,make in [('17_can_comparison_ablation',make_protocol),('19_can_parameter_ablations',extended)]:
-            nb=json.loads((ROOT/'notebooks'/(name+'_timing_v2.ipynb')).read_text(encoding='utf-8'))
+            nb=json.loads((ROOT/'experiments/5_comparison/notebooks'/(name+'_timing_v2.ipynb')).read_text(encoding='utf-8'))
             for c in nb['cells']:
                 if c['cell_type']=='code':ast.parse(c['source'])
             code=next(c['source'] for c in nb['cells'] if c['cell_type']=='code')

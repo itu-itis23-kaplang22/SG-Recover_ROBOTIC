@@ -75,7 +75,7 @@ class ReplayDiagnosticTests(unittest.TestCase):
 
     def notebook(self):
         root=Path(__file__).resolve().parents[1]
-        nb=json.loads((root/'notebooks/11_can_replay_diagnostic.ipynb').read_text(encoding='utf-8'))
+        nb=json.loads((root/'experiments/2_can_policy/notebooks/11_can_replay_diagnostic.ipynb').read_text(encoding='utf-8'))
         return root,[c['source'] for c in nb['cells'] if c['cell_type']=='code']
 
     def test_cpu_sources_and_controller_factory_match_current_interface(self):

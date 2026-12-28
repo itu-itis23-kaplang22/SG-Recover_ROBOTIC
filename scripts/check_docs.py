@@ -9,7 +9,7 @@ import re
 
 def check(root):
     documents = list(root.glob('*.md'))
-    for folder in ('docs', 'reports', 'notebooks'):
+    for folder in ('docs', 'experiments'):
         documents.extend((root/folder).rglob('*.md'))
     broken = []
     for path in documents:
@@ -20,7 +20,7 @@ def check(root):
             if relative and not (path.parent/relative).exists():
                 broken.append({'document': str(path.relative_to(root)), 'target': target})
     notebooks, code_cells = 0, 0
-    for path in (root/'notebooks').glob('*.ipynb'):
+    for path in sorted((root/'experiments').glob('*/notebooks/*.ipynb')):
         notebook = json.loads(path.read_text(encoding='utf-8'))
         if notebook['nbformat'] != 4:
             raise ValueError(f'Unsupported notebook format: {path.name}')

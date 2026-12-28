@@ -18,7 +18,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 UPSTREAM = Path(os.environ.get('SG_RECOVER_UPSTREAM_SOURCE',
-                               ROOT/'reports/2026-12-16-kaggle-initial-training-complete/upstream-source'))
+                               ROOT/'experiments/2_can_policy/evidence/2026-12-16-kaggle-initial-training-complete/upstream-source'))
 AVAILABLE = (importlib.util.find_spec('torch') is not None and importlib.util.find_spec('einops') is not None
              and (UPSTREAM/'diffusion_policy/model/diffusion/conditional_unet1d.py').is_file())
 if AVAILABLE:
@@ -220,7 +220,7 @@ class ScoreModelTests(unittest.TestCase):
 
 class ScoreNotebookTests(unittest.TestCase):
     def setUp(self):
-        notebook = json.loads((ROOT/'notebooks/09_fit_score_models.ipynb').read_text(encoding='utf-8'))
+        notebook = json.loads((ROOT/'experiments/3_scores/notebooks/09_fit_score_models.ipynb').read_text(encoding='utf-8'))
         self.sources = [''.join(c['source']) for c in notebook['cells'] if c['cell_type'] == 'code']
 
     def test_notebook_embeds_current_code_and_parses(self):

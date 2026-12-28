@@ -57,7 +57,7 @@ class SquarePipelineTests(unittest.TestCase):
 
     def test_notebook_preserves_task_separation_and_declared_gates(self):
         root=Path(__file__).resolve().parents[1]
-        nb=json.loads((root/'notebooks/18_square_training_pipeline.ipynb').read_text(encoding='utf-8'))
+        nb=json.loads((root/'experiments/6_square/notebooks/18_square_training_pipeline.ipynb').read_text(encoding='utf-8'))
         codes=[c['source'] for c in nb['cells'] if c['cell_type']=='code']
         for code in codes:ast.parse(code)
         setup=next(c for c in codes if c.startswith('EXPECTED_SOURCE ='))
@@ -86,7 +86,7 @@ class SquarePipelineTests(unittest.TestCase):
 
     def test_missing_inputs_skip_training_scores_and_calibration_but_archive_all_code(self):
         root=Path(__file__).resolve().parents[1]
-        nb=json.loads((root/'notebooks/18_square_training_pipeline.ipynb').read_text(encoding='utf-8'))
+        nb=json.loads((root/'experiments/6_square/notebooks/18_square_training_pipeline.ipynb').read_text(encoding='utf-8'))
         codes=[c['source'] for c in nb['cells'] if c['cell_type']=='code']
         display=ModuleType('IPython.display');display.display=lambda *a,**kw:None;display.FileLink=str
         ipython=ModuleType('IPython');ipython.display=display;before=Path.cwd()

@@ -26,4 +26,4 @@ This is an exploratory follow-up, planned after seeing SG-19, SG-20 and interim 
 
 ## Result
 
-Added after the runs. Each method won 3 or 4 of 30 disturbed episodes and lost at most 1. See the [final comparison](../../reports/2026-12-28-can-corrected-comparison/README.md).
+Added after the runs. Each method won 3 or 4 of 30 disturbed episodes and lost at most 1. See the [final comparison](../../experiments/5_comparison/results/README.md).

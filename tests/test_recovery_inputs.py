@@ -25,7 +25,7 @@ class RecoveryInputTests(unittest.TestCase):
 
     def test_generated_notebook_is_parseable_and_uses_real_inputs(self):
         root=Path(__file__).resolve().parents[1]
-        nb=json.loads((root/'notebooks/15_can_recovery_integration_pilot.ipynb').read_text(encoding='utf-8'))
+        nb=json.loads((root/'experiments/4_rewind/notebooks/15_can_recovery_integration_pilot.ipynb').read_text(encoding='utf-8'))
         codes=[''.join(c['source']) for c in nb['cells'] if c['cell_type']=='code']
         for code in codes:ast.parse(code)
         setup=next(c for c in codes if 'EXPECTED_SOURCE =' in c)

@@ -108,7 +108,7 @@ class CanExtensionTests(unittest.TestCase):
 
     def test_notebook_embeds_current_sources_and_archives_before_video_preview(self):
         root=Path(__file__).resolve().parents[1]
-        nb=json.loads((root/'notebooks/08_can_continue_compare.ipynb').read_text(encoding='utf-8'))
+        nb=json.loads((root/'experiments/2_can_policy/notebooks/08_can_continue_compare.ipynb').read_text(encoding='utf-8'))
         sources=[c['source'] for c in nb['cells'] if c['cell_type']=='code']
         self.assertIn("working/'sg-recover-can-extension'",sources[0])
         self.assertIn('additional_steps=2500',sources[0])

@@ -16,7 +16,7 @@ import unittest
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-UPSTREAM = Path(os.environ.get('SG_RECOVER_UPSTREAM_SOURCE', ROOT/'reports/2026-12-18-can-extension-complete/upstream-source'))
+UPSTREAM = Path(os.environ.get('SG_RECOVER_UPSTREAM_SOURCE', ROOT/'experiments/2_can_policy/evidence/2026-12-18-can-extension-complete/upstream-source'))
 HAS_TORCH = importlib.util.find_spec('torch') is not None and importlib.util.find_spec('h5py') is not None
 HAS_POLICY = HAS_TORCH and all(importlib.util.find_spec(n) for n in ('robomimic', 'diffusers', 'zarr', 'omegaconf')) and UPSTREAM.is_dir()
 
@@ -292,7 +292,7 @@ class GateTests(unittest.TestCase):
         self.assertEqual(verdict([row(True, True)]+[row(True, False)]*9), 'simulator_usable')
 
     def test_only_a_usable_simulator_starts_the_long_run_and_a_report_is_always_saved(self):
-        notebook = json.loads((ROOT/'notebooks/10_train_can_fast.ipynb').read_text(encoding='utf-8'))
+        notebook = json.loads((ROOT/'experiments/2_can_policy/notebooks/10_train_can_fast.ipynb').read_text(encoding='utf-8'))
         sources = [''.join(c['source']) for c in notebook['cells'] if c['cell_type'] == 'code']
         replay, run = (next(s for s in sources if text in s) for text in ("'replay-gate.json'", 'def train('))
         for verdict, code, expected in (('simulator_usable', 0, ['training']), ('inconclusive', 0, []), ('simulator_mismatch', 0, []), ('simulator_usable', 1, [])):
@@ -310,7 +310,7 @@ class GateTests(unittest.TestCase):
 
 class NotebookTests(unittest.TestCase):
     def test_notebook_embeds_current_code_and_parses(self):
-        notebook = json.loads((ROOT/'notebooks/10_train_can_fast.ipynb').read_text(encoding='utf-8'))
+        notebook = json.loads((ROOT/'experiments/2_can_policy/notebooks/10_train_can_fast.ipynb').read_text(encoding='utf-8'))
         sources = [''.join(c['source']) for c in notebook['cells'] if c['cell_type'] == 'code']
         for source in sources: ast.parse(source)
         setup = next(s for s in sources if s.startswith('UPSTREAM_MANIFEST ='))
@@ -328,7 +328,7 @@ class NotebookTests(unittest.TestCase):
             if isinstance(node, (ast.FunctionDef, ast.Lambda, ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)): return set()
             own = {node.id} if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store) else set()
             return own.union(*(assigned(child) for child in ast.iter_child_nodes(node)))
-        notebook = json.loads((ROOT/'notebooks/10_train_can_fast.ipynb').read_text(encoding='utf-8'))
+        notebook = json.loads((ROOT/'experiments/2_can_policy/notebooks/10_train_can_fast.ipynb').read_text(encoding='utf-8'))
         seen = set()
         for cell in notebook['cells']:
             if cell['cell_type'] != 'code': continue

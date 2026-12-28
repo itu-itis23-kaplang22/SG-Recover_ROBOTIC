@@ -8,7 +8,7 @@ import unittest
 from sg_recover.appearance_records import audited_patch, nonvisual_signature, paired_replay_checks, summarize_appearance, explicit_render_device
 
 ROOT=Path(__file__).resolve().parents[1]
-FIXTURE=ROOT/'reports/2026-12-23-can-replay-diagnostic/20261223T170248926159Z/artifacts/demo_176/modern-model.xml'
+FIXTURE=ROOT/'experiments/2_can_policy/evidence/2026-12-23-can-replay-diagnostic/20261223T170248926159Z/artifacts/demo_176/modern-model.xml'
 
 
 class AppearanceTests(unittest.TestCase):
@@ -55,7 +55,7 @@ class AppearanceTests(unittest.TestCase):
             self.assertFalse(result['nonvisual_xml_matches'])
 
     def test_notebook_reuses_executed_runtime_and_separates_gpu_processes(self):
-        nb=json.loads((ROOT/'notebooks/13_can_appearance_comparison.ipynb').read_text(encoding='utf-8'))
+        nb=json.loads((ROOT/'experiments/2_can_policy/notebooks/13_can_appearance_comparison.ipynb').read_text(encoding='utf-8'))
         codes=[''.join(c['source']) for c in nb['cells'] if c['cell_type']=='code']
         for code in codes:ast.parse(code)
         setup=next(c for c in codes if 'EMBEDDED =' in c)

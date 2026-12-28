@@ -11,13 +11,11 @@ output = root.parent/'output'/'project'
 output.mkdir(parents=True, exist_ok=True)
 archive_path = output/'SG-Recover-source.zip'
 files = []
-for name in ('README.md', 'PROJECT_PLAN.md', 'STATUS.md', 'CONTRIBUTING.md', 'CHANGELOG.md', 'pyproject.toml', '.gitignore', '.gitattributes'):
+for name in ('README.md', 'CONTRIBUTING.md', 'pyproject.toml', '.gitignore', '.gitattributes'):
     files.append(root/name)
-for directory in ('src', 'tests', 'configs', 'docs', 'scripts', 'vendor', 'reports', '.github', 'environments', 'notebooks'):
+for directory in ('src', 'tests', 'configs', 'docs', 'scripts', 'vendor', 'experiments', 'assets', '.github', 'environments'):
     files.extend(path for path in (root/directory).rglob('*')
                  if path.is_file() and not {'.git', '__pycache__'}.intersection(path.relative_to(root).parts))
-files.extend(path for path in (root/'source').glob('*')
-             if path.is_file() and path.suffix != '.zip')
 synthetic_runs = sorted((root/'runs').glob('synthetic-*'))
 if synthetic_runs:
     files.extend(path for path in synthetic_runs[-1].iterdir() if path.is_file())

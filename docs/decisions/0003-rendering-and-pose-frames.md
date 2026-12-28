@@ -23,7 +23,7 @@ An absolute OSC target must combine position and orientation from the same site 
 - Query actual OpenGL vendor/renderer/version. The verified renderer was Mesa llvmpipe, not NVIDIA GPU rendering.
 - Preserve a source snapshot for future simulator runs.
 
-Full metrics and failed attempts are in `reports/2026-12-15-simulator-validation`. These ideal fixed-target checks do not imply real-robot precision or recovery-policy success.
+Full metrics and failed attempts are in `experiments/1_data/evidence/2026-12-15-simulator-validation`. These ideal fixed-target checks do not imply real-robot precision or recovery-policy success.
 
 ## Effect on learned models
 

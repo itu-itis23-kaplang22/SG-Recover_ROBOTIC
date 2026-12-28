@@ -6,9 +6,9 @@ from pathlib import Path
 import shutil
 
 root = Path(__file__).resolve().parents[1]
-output = root/'reports'/'2026-12-15-simulator-validation'
+output = root/'experiments/1_data/evidence'/'2026-12-15-simulator-validation'
 output.mkdir(parents=True, exist_ok=False)
-setup = root/'reports'/'2026-12-15-simulator-setup'
+setup = root/'experiments/1_data/evidence'/'2026-12-15-simulator-setup'
 attempts = [('attempt1-seed-api', 'simulator-20261215-attempt1'),
             ('attempt3-body-frame', 'simulator-20261215-attempt3-egl'),
             ('attempt4-site-frame', 'simulator-20261215-attempt4-site-frame')]

@@ -33,7 +33,7 @@ class ExtendedExperimentTests(unittest.TestCase):
 
     def test_both_notebook_modes_match_the_validated_protocol_and_archive_missing_inputs(self):
         root=Path(__file__).resolve().parents[1]
-        notebook=json.loads((root/'notebooks/19_can_parameter_ablations.ipynb').read_text(encoding='utf-8'))
+        notebook=json.loads((root/'experiments/5_comparison/notebooks/19_can_parameter_ablations.ipynb').read_text(encoding='utf-8'))
         codes=[c['source'] for c in notebook['cells'] if c['cell_type']=='code']
         for code in codes:ast.parse(code)
         display=types.ModuleType('IPython.display');display.display=lambda *a,**kw:None;display.FileLink=str
@@ -63,7 +63,7 @@ class ExtendedExperimentTests(unittest.TestCase):
         self.assertIn("len(jobs(protocol))*len(protocol['methods'])",runtime)
         self.assertIn("mode=protocol['mode']",runtime)
         self.assertNotIn('exec(',runtime)
-        notebook=json.loads((root/'notebooks/19_can_parameter_ablations.ipynb').read_text(encoding='utf-8'))
+        notebook=json.loads((root/'experiments/5_comparison/notebooks/19_can_parameter_ablations.ipynb').read_text(encoding='utf-8'))
         setup=next(c['source'] for c in notebook['cells'] if c['cell_type']=='code' and c['source'].startswith('EXPECTED_SOURCE ='))
         embedded=next(ast.literal_eval(n.value) for n in ast.parse(setup).body if isinstance(n,ast.Assign)
             and isinstance(n.targets[0],ast.Name) and n.targets[0].id=='EMBEDDED')

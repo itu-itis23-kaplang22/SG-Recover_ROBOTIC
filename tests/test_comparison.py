@@ -92,7 +92,7 @@ class ComparisonTests(unittest.TestCase):
 
     def test_notebook_embeds_tested_sources_limits_and_archive_before_preview(self):
         root=Path(__file__).resolve().parents[1]
-        notebook=json.loads((root/'notebooks/17_can_comparison_ablation.ipynb').read_text(encoding='utf-8'))
+        notebook=json.loads((root/'experiments/5_comparison/notebooks/17_can_comparison_ablation.ipynb').read_text(encoding='utf-8'))
         codes=[c['source'] for c in notebook['cells'] if c['cell_type']=='code']
         for code in codes:ast.parse(code)
         setup=next(c for c in codes if c.startswith('EXPECTED_SOURCE ='))
@@ -120,7 +120,7 @@ class ComparisonTests(unittest.TestCase):
 
     def test_missing_inputs_reach_a_real_archive_without_setup_or_gpu(self):
         root=Path(__file__).resolve().parents[1]
-        notebook=json.loads((root/'notebooks/17_can_comparison_ablation.ipynb').read_text(encoding='utf-8'))
+        notebook=json.loads((root/'experiments/5_comparison/notebooks/17_can_comparison_ablation.ipynb').read_text(encoding='utf-8'))
         codes=[c['source'] for c in notebook['cells'] if c['cell_type']=='code']
         ipython=types.ModuleType('IPython');display=types.ModuleType('IPython.display')
         display.display=lambda *a,**k:None;display.FileLink=str;ipython.display=display

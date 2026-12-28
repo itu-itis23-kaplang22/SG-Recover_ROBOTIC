@@ -57,7 +57,7 @@ class PolicyDiagnosticTests(unittest.TestCase):
 
     def test_notebook_archives_before_preview_and_preserves_sources(self):
         root=Path(__file__).resolve().parents[1]
-        nb=json.loads((root/'notebooks/07_recorded_policy_diagnostic.ipynb').read_text())
+        nb=json.loads((root/'experiments/2_can_policy/notebooks/07_recorded_policy_diagnostic.ipynb').read_text())
         sources=[c['source'] for c in nb['cells'] if c['cell_type']=='code']
         self.assertLess(next(i for i,s in enumerate(sources) if 'with ZipFile(archive' in s),
                         next(i for i,s in enumerate(sources) if 'pd.read_csv' in s))

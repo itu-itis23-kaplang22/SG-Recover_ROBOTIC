@@ -11,6 +11,8 @@
 *.zip binary
 *.npz binary
 # Evidence hashes refer to exact bytes, including newlines.
-reports/** -text -whitespace
+experiments/*/evidence/** -text -whitespace
+experiments/*/results/** -text -whitespace
+docs/history/validation/** -text -whitespace
 # Original upstream documents are archival evidence as well.
-source/** -text -whitespace
+docs/proposal/** -text -whitespace

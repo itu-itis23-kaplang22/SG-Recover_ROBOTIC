@@ -4,7 +4,7 @@ Date: December 15, 2026. Status: modern smoke check verified; legacy compatibili
 
 ## Findings
 
-Ubuntu-24.04 WSL exposed Python 3.12.3 and the NVIDIA GPU. The first venv failed because ensurepip was unavailable. Installation evidence is under `reports/2026-12-15-simulator-setup`.
+Ubuntu-24.04 WSL exposed Python 3.12.3 and the NVIDIA GPU. The first venv failed because ensurepip was unavailable. Installation evidence is under `experiments/1_data/evidence/2026-12-15-simulator-setup`.
 
 ## Decision
 
