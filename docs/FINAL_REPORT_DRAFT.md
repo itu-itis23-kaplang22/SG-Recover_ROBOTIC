@@ -4,7 +4,7 @@ Status: evidence-backed working draft, not a completed experimental paper. Integ
 
 ## Abstract
 
-SG-Recover studies whether a frozen generative manipulation policy can recover from an alarm by physically returning only the robot to an earlier eligible pose and selecting fresh action chunks using learned scores. The implementation includes blind retry, compute-matched random selection, score-guided selection, failed-action avoidance and early abort under a common cumulative execution budget. Modern-simulator interface checks, demonstration replay and a physical rewind component have been executed and archived. Contributor records report a selected Can policy succeeding in 17 of 20 fresh starts and a conformal alarm fitted from 200 successful rollouts. The integrated recovery pilot has so far stopped at input discovery; no recovery advantage or main-benchmark success rate is established. This draft separates component evidence, reported model results and the remaining paired experiment.
+SG-Recover studies whether a frozen generative manipulation policy can recover from an alarm by physically returning only the robot to an earlier eligible pose and selecting fresh action chunks using learned scores. The implementation includes blind retry, compute-matched random selection, score-guided selection, failed-action avoidance and early abort under a common cumulative execution budget. Modern-simulator interface checks, demonstration replay and a physical rewind component have been executed and archived. Contributor records report a selected Can policy succeeding in 17 of 20 fresh starts and a conformal alarm fitted from 200 successful rollouts. The integrated pilot completed 14 of 14 nominal episodes without an alarm; no recovery advantage or main-benchmark success rate is established. This draft separates component evidence, reported model results and the remaining paired experiment.
 
 ## 1. Research question
 
@@ -65,16 +65,18 @@ Primary outcomes are task success and paired success differences. Secondary outc
 | Held-out RND ranking | Lowest-score versus random position error difference -0.19 cm, reported 95% interval -0.25 to -0.13 cm | Contributor-reported proxy; small benefit against one reference chunk, not a manipulation-success effect |
 | Real alarm calibration | 200 successes from 235 attempts; band quantile 4.686 | Contributor-reported fit; not independent detector accuracy |
 | Physical rewind, notebook 14 | 30 rewind steps; approximately 0.106 mm final position error | Imported report; physical component passed without a learned alarm or recovery policy |
-| Integrated real-policy pilot, notebook 15 | Zero episodes in supplied attempt | Imported input-gate failure; learned recovery outcome unavailable |
+| Integrated real-policy pilot, notebook 15 | 14/14 nominal episodes on two starts; no alarms or rewinds | Imported report; validates wiring, recovery not exercised |
+| Square policy, notebook 18 | 10/10 fresh starts versus 0/10 for the starting weights; 200/256 (78.1%) during calibration | Imported reports; baseline learning, no Square recovery comparison |
+| Square scores and alarm, notebook 18 | RND validation-versus-fit AUROC 0.994; band quantile 4.452; 43 of 56 failures alarmed | Imported report; RND memorisation, and one unusual success widens the late threshold |
 | Disturbance mechanics, notebook 16 | Implemented and locally tested; cloud result pending | Scripted mechanics only, no trained-policy comparison |
 
-Sources: [replay report](../reports/2026-12-23-can-replay-diagnostic/README.md), [matched-policy report](../reports/2026-12-23-can-matched-policy/README.md), [training record](decisions/0005-fast-can-training.md), [score/calibration record](SCORE_MODELS.md), [physical rewind report](../reports/2026-12-23-physical-rewind-complete/README.md), [input-gate report](../reports/2026-12-25-recovery-input-gate/README.md), [local disturbance validation](../reports/disturbance-components-local-validation/summary.json).
+Sources: [replay report](../reports/2026-12-23-can-replay-diagnostic/README.md), [matched-policy report](../reports/2026-12-23-can-matched-policy/README.md), [training record](decisions/0005-fast-can-training.md), [score/calibration record](SCORE_MODELS.md), [physical rewind report](../reports/2026-12-23-physical-rewind-complete/README.md), [nominal pilot](../reports/2026-12-27-real-recovery-nominal-pilot/README.md), [Square baseline](../reports/2026-12-27-square-baseline-confirmation/README.md), [Square scores and calibration](../reports/2026-12-28-square-scores-calibration/README.md), [earlier input-gate failure](../reports/2026-12-25-recovery-input-gate/README.md), [local disturbance validation](../reports/disturbance-components-local-validation/summary.json).
 
 ### Integrated recovery results: pending
 
 | Required output | Current state |
 | --- | --- |
-| All 14 nominal pilot episode records and termination states | Pending valid-input execution |
+| All 14 nominal pilot episode records and termination states | Complete |
 | Learned alarms and actual rewinds, with physical budget audit | Pending |
 | Paired main success table by condition and method | Pending protocol lock and evaluation |
 | Paired effect intervals and multiplicity-adjusted comparisons | Pending main outcomes |
@@ -93,4 +95,4 @@ Remaining limits include raw training/calibration evidence import, modern-versus
 
 Retain code commit, pinned upstream identity, package versions, artifact hashes, protocol/config hash, all planned seeds, per-episode raw outcomes/events/physical telemetry, error records and video locations. Keep actual checkpoints in saved cloud outputs and publish durable references. Preserve both successes and failures. Complete the contribution record from verified work history. Produce presentation slides and selected videos from the same audited tables as the report.
 
-Current next execution: [notebook 15 instructions](REAL_RECOVERY_PILOT.md). The submission sequence and acceptance gates are in the [finishing plan](FINISHING_PLAN.md).
+Current next execution: [notebook 20, Gonca's half](../notebooks/20_can_main_gonca.ipynb). The submission sequence and acceptance gates are in the [finishing plan](FINISHING_PLAN.md).

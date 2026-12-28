@@ -1,3 +1,13 @@
+## Current state, December 28
+
+- **All experiments and results in one place:** [experiment summary](docs/EXPERIMENT_SUMMARY.md).
+- **Square pipeline (notebook 18) completed:** policy 10/10 fresh confirmation, scores fitted, alarm band fitted from 200 successes in 256 attempts (78.1%). [Verified report](reports/2026-12-28-square-scores-calibration/README.md). No Square recovery comparison has been run.
+- **Main Can comparison:** use notebook 20 `main`, split over two accounts. Gonca runs [20_can_main_gonca.ipynb](notebooks/20_can_main_gonca.ipynb), starts 56025-56049; Büşra runs starts 56000-56024 (`FIRST_START=0`, `SEEDS_PER_CONDITION=25`). No result yet.
+- **Notebook 17 is not needed:** notebook 20 covers its methods and conditions with more starts and a grasp-triggered gripper fault. Five starts cannot reach p < 0.05 in an exact McNemar test.
+- **Before merging `fix-disturbances`:** `corrected_disturbances.py` passes `ProbeDisturbances` arguments by position. Commit 9c57ced inserted `object_onset`, so the merged code raises `ValueError`. Use keyword arguments. Running notebook-20 sessions embed their own source and are not affected.
+
+Sections below keep their earlier wording.
+
 ## Latest verified Square result
 
 Notebook 18 policy training completed: selected step 13888, fresh paired confirmation 10/10 versus starting weights 0/10, five recorded replays successful. [Audited intermediate report](reports/2026-12-27-square-baseline-confirmation/README.md). Square score training has started in the owner's subsequent log; completed Square scores, band and recovery comparison are not yet verified. The intermediate ZIP omitted videos due to a packaging filter; [export repair](docs/SQUARE_REPORT_EXPORT.md) recovers available files from full outputs without retraining.

@@ -1,0 +1,24 @@
+{
+  "run": "20261227T172609426929Z",
+  "source_archive_sha256": "ffa91fe61343e2c8af2957e99d06a481e193c6be5a656c9730e436d53a9b20d9",
+  "inventory_entries": 1186,
+  "inventory_verified": true,
+  "runtime_sources": 31,
+  "runtime_sources_verified": true,
+  "band_refit_from_records_matches": true,
+  "attempts": 256,
+  "extra_completed_overlap_records": 2,
+  "successes": 200,
+  "failures": 56,
+  "failures_with_alarm": 43,
+  "videos_in_archive": 0,
+  "sensitivity_without_seed_45074": {
+    "quantile": 4.662835034744825,
+    "threshold_step_160": [
+      594.9906534406963,
+      157.53219604492188
+    ],
+    "failures_with_alarm": 50,
+    "used": false
+  }
+}

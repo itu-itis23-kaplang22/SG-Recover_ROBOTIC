@@ -1,3 +1,7 @@
+## Square scores and calibration
+
+[December 28 Square score and calibration report](2026-12-28-square-scores-calibration/README.md): scores fitted, 200 successes in 256 attempts, band refit verified. One unusual success widens the late threshold. No Square recovery comparison.
+
 ## Square baseline confirmation
 
 [December 27 Square baseline report](2026-12-27-square-baseline-confirmation/README.md): 10/10 versus parent 0/10 on ten fresh paired starts, selected step 13888. All 388 inventory entries and 31 runtime-source hashes verified. This intermediate archive has no completed scores/band or videos; the video packaging omission is documented and repairable from full saved outputs. No Square recovery gain is claimed.

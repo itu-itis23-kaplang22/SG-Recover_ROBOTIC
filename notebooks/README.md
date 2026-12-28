@@ -1,3 +1,7 @@
+## Main Can comparison: notebook 20, Gonca's half
+
+[20_can_main_gonca.ipynb](20_can_main_gonca.ipynb): seven methods, five conditions, starts 56025-56049, at most five hours. Same four inputs as notebook 15, GPU T4 x2 and Internet, Save & Run All. Büşra runs starts 56000-56024 with her notebook 20. It replaces notebook 17. Notebook 18 has completed, including scores and calibration.
+
 ## Square training completed; scores/calibration still in progress
 
 The notebook-18 intermediate report verifies step-13888 Square weights at 10/10 fresh confirmation versus parent 0/10. [Evidence](../reports/2026-12-27-square-baseline-confirmation/README.md). Keep the currently running score fit; do not reimport/restart to fix ZIP packaging. The original archive filter omitted per-seed MP4s; future exports are fixed, and the existing run can use the [single final export cell](../docs/SQUARE_REPORT_EXPORT.md) after all stages finish. Actual weights and videos require the full saved output, not the old small ZIP.

@@ -1,3 +1,13 @@
+## 2026-12-28 / Square scores and calibration completed; main comparison split (Gonca)
+
+Imported the final notebook-18 archive: 1186 inventory entries and 31 source hashes match, and refitting the band from the archived scores reproduces it. Scores: logpZO validation/fit AUROC 0.689, RND 0.994 (memorisation). Calibration: 200 successes in 256 attempts, quantile 4.452; 43 of 56 failures alarmed. One shape success (seed 45074) widens the late band; the band is kept as prespecified. [Report](../reports/2026-12-28-square-scores-calibration/README.md). The Kaggle page stopped updating at 224 attempts while collection continued normally.
+
+Added `notebooks/20_can_main_gonca.ipynb`: Büşra's notebook 20 with `MODE='main'`, 25 starts from 56025, otherwise identical code. The plan was checked without a GPU; it has no result yet. Decided not to run notebook 17. Found that merging `fix-disturbances` with 9c57ced breaks `CorrectedDisturbances` through positional arguments; not fixed yet.
+
+Added [EXPERIMENT_SUMMARY.md](EXPERIMENT_SUMMARY.md), a plain summary of every experiment and its result.
+
+**Next:** collect both halves of notebook 20, audit them, then write the report, slides and demo.
+
 ## Gonca / Square baseline independently confirmed and video-export omission repaired
 
 Audited the intermediate notebook-18 archive: 389 original files, all 388 inventory entries and 31 runtime-source hashes match. The selected Square EMA is step 13888, advertised SHA 11378d5761638113de3daa9717df797f836f9c00aa526a64ce64b74455a853f9. Five recorded replays passed; 12888 real updates applied with none skipped. Same ten fresh starts: parent step 1000 succeeds 0/10, selected policy 10/10, no errors or missing pairs. Verified 515 periodic training rows, 100 live record/CSV pairs and 29179 physical CSV rows; repeated selection starts are not independent test samples. The producer's empirical all-win bootstrap interval is degenerate and is not population certainty. Square logpZO epoch 1/200 is subsequently reported, but this archive has no completed score fit/band/recovery benchmark.

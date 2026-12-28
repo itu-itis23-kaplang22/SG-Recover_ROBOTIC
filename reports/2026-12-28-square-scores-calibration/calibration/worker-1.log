@@ -1,0 +1,290 @@
+
+============= Initialized Observation Utils with Obs Spec =============
+
+using obs modality: low_dim with keys: ['robot0_eef_quat', 'robot0_gripper_qpos', 'robot0_eef_pos']
+using obs modality: rgb with keys: ['agentview_image', 'robot0_eye_in_hand_image']
+using obs modality: depth with keys: []
+using obs modality: scan with keys: []
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=None`.
+  warnings.warn(msg)
+Diffusion params: 2.556120e+08
+Vision params: 2.239418e+07
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+[robosuite WARNING] Could not import robosuite_models. Some robots may not be available. If you want to use these robots, please install robosuite_models from source (https://github.com/ARISE-Initiative/robosuite_models) or through pip install. (__init__.py:30)
+[robosuite WARNING] Could not load the mink-based whole-body IK. Make sure you install related import properly, otherwise you will not be able to use the default IK controller setting for GR1 robot. (__init__.py:40)
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45000 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45003 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45005 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45007 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45009 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45010 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45011 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45013 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45014 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45016 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45017 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45019 completed False
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45021 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45023 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45024 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45025 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45027 completed False
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45029 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45031 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45033 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45035 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45037 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45039 completed False
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45043 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45044 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45046 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45048 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45050 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45052 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45054 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45056 completed False
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45059 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45060 completed False
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45063 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45064 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45066 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45068 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45069 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45070 completed False
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45073 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45075 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45077 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45078 completed False
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45081 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45083 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45085 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45087 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45089 completed False
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45092 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45094 completed False
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45096 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45098 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45099 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45100 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45102 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45104 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45105 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45107 completed False
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45109 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45111 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45112 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45113 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45115 completed False
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45117 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45119 completed False
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45121 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45123 completed False
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45126 completed False
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45129 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45131 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45132 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45134 completed False
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45137 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45139 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45141 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45143 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45146 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45148 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45149 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45150 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45152 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45154 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45156 completed False
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45158 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45160 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45162 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45164 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45166 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45167 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45169 completed False
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45171 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45172 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45174 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45176 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45178 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45180 completed False
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45184 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45185 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45186 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45188 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45190 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45192 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45194 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45196 completed False
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45198 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45200 completed False
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45203 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45205 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45207 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45208 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45209 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45212 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45214 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45216 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45217 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45218 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45221 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45222 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45224 completed False
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45226 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45228 completed False
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45231 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45233 completed False
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45235 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45237 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45238 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45239 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45242 completed False
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45245 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45246 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45248 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45249 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45251 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45253 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45254 completed True
+[robosuite INFO] Loading controller configuration from: /tmp/sg-recover-square-20261227T172609426929Z/venv/lib/python3.13/site-packages/robosuite/controllers/config/default/composite/basic.json (composite_controller_factory.py:121)
+45256 completed False
