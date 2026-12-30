@@ -49,7 +49,7 @@ No integrated recovery advantage has been demonstrated. The baseline model's rep
 
 The owner explicitly reopened Square and the remaining parameter experiments. The new Square baseline/score/calibration pipeline is prepared; the eventual Square recovery benchmark still depends on a successful model and separate valid artifacts. Active Can configs are not silently treated as two-task execution. [Scope update](../decisions/0007-reopen-square-and-parameter-experiments.md). The original two-task proposal is not complete. No new percentage is assigned: component readiness, executed results and remaining gates are more useful than notebook count.
 
-See the final report draft, [proposal commitment audit](PROPOSAL_PROGRESS_AUDIT.md) and historical status snapshots. Earlier percentages, old-policy 0/3 results and separate contributor task assignments remain historical records.
+See the final report draft, proposal commitment audit and historical status snapshots. Earlier percentages, old-policy 0/3 results and separate contributor task assignments remain historical records.
 
 
 ## Pending corrected experiments and presentation clip

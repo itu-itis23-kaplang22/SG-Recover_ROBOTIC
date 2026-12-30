@@ -14,5 +14,3 @@
 experiments/*/evidence/** -text -whitespace
 experiments/*/results/** -text -whitespace
 docs/history/validation/** -text -whitespace
-# Original upstream documents are archival evidence as well.
-docs/proposal/** -text -whitespace

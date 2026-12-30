@@ -113,7 +113,7 @@ Trained weights are too large for Git and stay in the saved Kaggle outputs. Thei
 | `scripts/` | Programs that the notebooks run, and `notebook_builders/`, which generates the notebooks |
 | `tests/` | Automatic tests |
 | `configs/`, `environments/` | Experiment protocol and package versions |
-| `docs/` | [Architecture](docs/ARCHITECTURE.md), [design decisions](docs/README.md), proposal and project history |
+| `docs/` | [Architecture](docs/ARCHITECTURE.md), [design decisions](docs/README.md) and project history |
 | `assets/` | Images and the demo video |
 
 ## Built on

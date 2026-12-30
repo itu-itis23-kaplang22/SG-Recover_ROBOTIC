@@ -2,7 +2,6 @@
 
 - [Architecture](ARCHITECTURE.md): recovery loop, clocks and action conventions
 - [Upstream audit](UPSTREAM_AUDIT.md): what comes from FAIL-Detect
-- [Proposal](proposal/proposal.pdf): the original project plan
 
 ## Design decisions
 

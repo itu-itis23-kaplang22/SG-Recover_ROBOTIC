@@ -14,7 +14,7 @@ An alarm or a low score does not guarantee failure/safety. The research question
 
 ## Current evidence
 
-Latest notebook 12: human controls 3/3, frozen Can policy 0/3 with no grasp, all from matched starts. Stored/live RGB inputs differ in predicted-action precision. [Verified result](../../experiments/2_can_policy/evidence/2026-12-23-can-matched-policy/README.md). The [full proposal audit](PROPOSAL_PROGRESS_AUDIT.md) records the 45% work estimate, exact remaining commitments and methodological deviations; earlier milestone statements below remain historical.
+Latest notebook 12: human controls 3/3, frozen Can policy 0/3 with no grasp, all from matched starts. Stored/live RGB inputs differ in predicted-action precision. [Verified result](../../experiments/2_can_policy/evidence/2026-12-23-can-matched-policy/README.md). The full proposal audit records the 45% work estimate, exact remaining commitments and methodological deviations; earlier milestone statements below remain historical.
 
 - Data preparation, source/file identities, trajectory separation and streaming inputs have passed recorded checks.
 - Both modern simulator tasks passed camera/physics pose-hold checks.

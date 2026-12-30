@@ -6,7 +6,7 @@ The release uses English throughout authored documentation, reports, notebook te
 
 ## Versioned files
 
-Code, tests, scripts, configurations, notebook sources, environment specifications, original proposal documents and small milestone evidence belong in Git. The actual checkout is the desktop `robotikproj/SG-Recover_ROBOTIC` folder.
+Code, tests, scripts, configurations, notebook sources, environment specifications and small milestone evidence belong in Git. The actual checkout is the desktop `robotikproj/SG-Recover_ROBOTIC` folder.
 
 ## Large artifacts
 
